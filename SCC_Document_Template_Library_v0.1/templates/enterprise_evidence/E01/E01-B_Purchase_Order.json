@@ -1,0 +1,307 @@
+{
+  "schema_version": "1.0",
+  "template_id": "E01-B",
+  "profile_id": "E01",
+  "variant_code": "B",
+  "category": "enterprise_evidence",
+  "title": "Purchase Order",
+  "theme": "finance",
+  "intended_context": "Service order; service identifiers use the mapped product_id field; verify source data schema",
+  "fields": {
+    "f01": {
+      "data_key": "issuer_name",
+      "label": "Issuing organization",
+      "type": "text",
+      "optional": false
+    },
+    "f02": {
+      "data_key": "contract_id",
+      "label": "Agreement no.",
+      "type": "text",
+      "optional": false
+    },
+    "f03": {
+      "data_key": "supplier_id",
+      "label": "Supplier ID",
+      "type": "text",
+      "optional": false
+    },
+    "f04": {
+      "data_key": "buyer_id",
+      "label": "Buyer ID",
+      "type": "text",
+      "optional": false
+    },
+    "f05": {
+      "data_key": "po_id",
+      "label": "PO no.",
+      "type": "text",
+      "optional": false
+    },
+    "f06": {
+      "data_key": "po_date",
+      "label": "Po date",
+      "type": "text",
+      "optional": false
+    },
+    "f07": {
+      "data_key": "site_id",
+      "label": "Site",
+      "type": "text",
+      "optional": false
+    },
+    "f08": {
+      "data_key": "currency",
+      "label": "Currency",
+      "type": "text",
+      "optional": false
+    },
+    "f09": {
+      "data_key": "price_schedule_id",
+      "label": "Price schedule id",
+      "type": "text",
+      "optional": false
+    },
+    "f10": {
+      "data_key": "supplier_name",
+      "label": "Supplier / issuer legal name",
+      "type": "text",
+      "optional": true
+    },
+    "f11": {
+      "data_key": "supplier_address",
+      "label": "Supplier / issuer address",
+      "type": "text",
+      "optional": true
+    },
+    "f12": {
+      "data_key": "buyer_name",
+      "label": "Buyer / customer legal name",
+      "type": "text",
+      "optional": true
+    },
+    "f13": {
+      "data_key": "buyer_address",
+      "label": "Buyer / customer address",
+      "type": "text",
+      "optional": true
+    },
+    "f14": {
+      "data_key": "ship_to_address",
+      "label": "Ship-to address",
+      "type": "text",
+      "optional": true
+    },
+    "f15": {
+      "data_key": "buyer_contact",
+      "label": "Purchasing contact",
+      "type": "text",
+      "optional": true
+    },
+    "f16": {
+      "data_key": "service_description",
+      "label": "Service description",
+      "type": "text",
+      "optional": true
+    },
+    "f17": {
+      "data_key": "service_period",
+      "label": "Service period",
+      "type": "text",
+      "optional": true
+    },
+    "f18": {
+      "data_key": "acceptance_reference",
+      "label": "Acceptance reference",
+      "type": "text",
+      "optional": true
+    },
+    "f19": {
+      "data_key": "net_total",
+      "label": "Net total",
+      "type": "text",
+      "optional": true
+    },
+    "f20": {
+      "data_key": "tax_total",
+      "label": "Tax total",
+      "type": "text",
+      "optional": true
+    },
+    "f21": {
+      "data_key": "gross_total",
+      "label": "Gross total",
+      "type": "text",
+      "optional": true
+    },
+    "f22": {
+      "data_key": "record_status",
+      "label": "Record status",
+      "type": "text",
+      "optional": true
+    },
+    "f23": {
+      "data_key": "record_timestamp",
+      "label": "Record timestamp",
+      "type": "text",
+      "optional": true
+    },
+    "f24": {
+      "data_key": "prepared_by_name",
+      "label": "Prepared by Name",
+      "type": "text",
+      "optional": true
+    },
+    "f25": {
+      "data_key": "prepared_by_designation",
+      "label": "Prepared by Position",
+      "type": "text",
+      "optional": true
+    },
+    "f26": {
+      "data_key": "prepared_by_date",
+      "label": "Prepared by Date",
+      "type": "text",
+      "optional": true
+    },
+    "f27": {
+      "data_key": "prepared_by_status",
+      "label": "Prepared by Decision / status",
+      "type": "text",
+      "optional": true
+    },
+    "f28": {
+      "data_key": "reviewed_by_name",
+      "label": "Reviewed by Name",
+      "type": "text",
+      "optional": true
+    },
+    "f29": {
+      "data_key": "reviewed_by_designation",
+      "label": "Reviewed by Position",
+      "type": "text",
+      "optional": true
+    },
+    "f30": {
+      "data_key": "reviewed_by_date",
+      "label": "Reviewed by Date",
+      "type": "text",
+      "optional": true
+    },
+    "f31": {
+      "data_key": "reviewed_by_status",
+      "label": "Reviewed by Decision / status",
+      "type": "text",
+      "optional": true
+    }
+  },
+  "sections": [
+    {
+      "token": "s01",
+      "data_key": "remarks",
+      "heading": "Commercial references and remarks",
+      "optional": true,
+      "kind": "record_narrative",
+      "block_rule": "remove immediately preceding heading and marker paragraph if omitted; otherwise replace marker with styled paragraphs"
+    },
+    {
+      "token": "s02",
+      "data_key": "evidence_attachments",
+      "heading": "Supporting records / attachments",
+      "optional": true,
+      "kind": "record_narrative",
+      "block_rule": "remove immediately preceding heading and marker paragraph if omitted; otherwise replace marker with styled paragraphs"
+    }
+  ],
+  "tables": [
+    {
+      "table_id": "t01",
+      "data_key": "lines",
+      "heading": "Service scope and authorization",
+      "columns": [
+        {
+          "token": "t01r01",
+          "field": "po_line_id",
+          "label": "PO line"
+        },
+        {
+          "token": "t01r02",
+          "field": "product_id",
+          "label": "Item / part"
+        },
+        {
+          "token": "t01r03",
+          "field": "part_revision",
+          "label": "Part rev."
+        },
+        {
+          "token": "t01r04",
+          "field": "ordered_qty",
+          "label": "Order qty"
+        },
+        {
+          "token": "t01r05",
+          "field": "uom",
+          "label": "UOM"
+        },
+        {
+          "token": "t01r06",
+          "field": "unit_price",
+          "label": "Unit price"
+        },
+        {
+          "token": "t01r07",
+          "field": "delivery_due",
+          "label": "Delivery due"
+        },
+        {
+          "token": "t01r08",
+          "field": "net_amount",
+          "label": "Net amount"
+        }
+      ],
+      "optional": false,
+      "repeat_row_index": 1,
+      "repeat_header": true,
+      "rule": "clone prototype row per supplied record; replace each short token with column field; remove heading and table if optional and empty"
+    }
+  ],
+  "maturity": "layout_ready_content_not_bound",
+  "variant_name": "Service purchase order",
+  "source_system": "ERP Procurement",
+  "rule_ids": [
+    "GD01",
+    "GD02",
+    "GD03",
+    "GD05"
+  ],
+  "source_header_fields": [
+    "contract_id",
+    "supplier_id",
+    "buyer_id",
+    "po_id",
+    "po_date",
+    "site_id",
+    "currency",
+    "price_schedule_id"
+  ],
+  "source_line_fields": [
+    "po_line_id",
+    "product_id",
+    "part_revision",
+    "ordered_qty",
+    "uom",
+    "unit_price",
+    "delivery_due",
+    "net_amount"
+  ],
+  "omitted_source_line_fields": [],
+  "extra_presentation_fields": [
+    "service_description",
+    "service_period",
+    "acceptance_reference"
+  ],
+  "note": "Record fields are observed source evidence, not contractual ground truth. Added display fields and field omissions need adapter review.",
+  "path": "templates/enterprise_evidence/E01/E01-B_Purchase_Order.docx",
+  "sha256": "ee2690107e9478a343833d09e44bd3168a2536b5ca7538aded9e0b8a7698c322"
+}

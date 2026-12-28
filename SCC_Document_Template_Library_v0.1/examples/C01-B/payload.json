@@ -1,0 +1,48 @@
+{
+  "fields": {
+    "issuer_name": "Meridian Industrial Systems",
+    "buyer_name": "Meridian Industrial Systems",
+    "supplier_name": "Northfield Components",
+    "buyer_address": "Plant A, Industrial Estate",
+    "supplier_address": "Unit 7, Engineering Park",
+    "document_version": "1",
+    "effective_from": "1 January 2026",
+    "effective_to": "31 December 2026",
+    "issued_on": "1 January 2026",
+    "for_the_buyer_name": "A. Rao",
+    "for_the_buyer_designation": "Procurement representative",
+    "for_the_buyer_date": "1 January 2026",
+    "for_the_buyer_status": "Approved",
+    "for_the_supplier_name": "R. Shah",
+    "for_the_supplier_designation": "Commercial representative",
+    "for_the_supplier_date": "1 January 2026",
+    "for_the_supplier_status": "Approved",
+    "document_id": "G-PRICE / PS-BRG",
+    "parent_contract_id": "G-MSA"
+  },
+  "sections": {
+    "incorporation_and_scope": [
+      "This pricing schedule applies to the R2 bearing at PLANT-A under the master supply agreement."
+    ],
+    "price_applicability_event": [
+      "For each order issued during an approved validity window, the applicable net unit price in schedule PS-BRG shall govern. Prices are expressed in INR per EA; subsequent price revisions do not change previously issued orders unless expressly agreed."
+    ],
+    "approval_and_version_control": [
+      "The approved original schedule is valid from 1 January through 31 December 2026."
+    ]
+  },
+  "tables": {
+    "schedule": [
+      {
+        "product_id": "BRG-A100",
+        "part_revision": "R2",
+        "site_id": "PLANT-A",
+        "uom": "EA",
+        "unit_price": "2,500.00",
+        "currency": "INR",
+        "valid_from": "01 Jan 2026",
+        "valid_to": "31 Dec 2026"
+      }
+    ]
+  }
+}

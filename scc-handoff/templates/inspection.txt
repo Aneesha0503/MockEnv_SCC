@@ -1,0 +1,7 @@
+# INCOMING QUALITY INSPECTION REPORT
+$title | $date
+Receipt: $receipt_id | PO line: $po_line_id
+Received: $received | Accepted: $accepted | Rejected: $rejected
+Disposition reason: $reason
+Quality representative: Fictional Quality Supervisor
+The disposition refers to the lot quantity, not a sample count.

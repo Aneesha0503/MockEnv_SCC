@@ -1,0 +1,228 @@
+[
+  {
+    "profile_id": "E01",
+    "template_id": "E01-A",
+    "contract_context": {
+      "issuer_name": "Kaveri Auto Works Private Limited",
+      "buyer_name": "Kaveri Auto Works Private Limited",
+      "supplier_name": "Apex Precision Bearings Private Limited",
+      "supplier_id": "SUP-APEX-01",
+      "contract_id": "G-MSA"
+    },
+    "event_record": {
+      "event_record_id": "PO-2026-0701",
+      "doc_id": "PO-2026-0701",
+      "fields": {
+        "po_id": "PO-2026-0701",
+        "po_date": "2026-07-01",
+        "buyer_id": "KAW-BUY-01",
+        "site_id": "PLANT-A",
+        "currency": "INR",
+        "price_schedule_id": "G-PRICE"
+      },
+      "sections": {
+        "commercial_notes": [
+          "Issued under Master Supply Agreement G-MSA and Product and Pricing Schedule G-PRICE as amended by G-AMEND effective 01 Jul 2026."
+        ]
+      },
+      "tables": {
+        "lines": [
+          {
+            "po_line_id": "POL-1",
+            "product_id": "BRG-A100",
+            "part_revision": "R2",
+            "ordered_qty": "1000",
+            "uom": "EA",
+            "unit_price": "2400.00",
+            "delivery_due": "2026-07-15",
+            "net_amount": "2400000.00"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "profile_id": "E04",
+    "template_id": "E04-A",
+    "contract_context": {
+      "issuer_name": "Kaveri Auto Works Private Limited",
+      "supplier_id": "SUP-APEX-01"
+    },
+    "event_record": {
+      "event_record_id": "GRN-2026-0715",
+      "doc_id": "GRN-2026-0715",
+      "fields": {
+        "grn_id": "GRN-2026-0715",
+        "receipt_datetime": "2026-07-15 10:30 IST",
+        "site_id": "PLANT-A",
+        "po_id": "PO-2026-0701",
+        "asn_id": "ASN-2026-0714",
+        "received_by": "D. Balasubramanian"
+      },
+      "tables": {
+        "lines": [
+          {
+            "grn_line_id": "GRL-1",
+            "po_line_id": "POL-1",
+            "product_id": "BRG-A100",
+            "batch_no": "B-2607-A1",
+            "received_qty": "1000",
+            "uom": "EA",
+            "receipt_status": "RECEIVED"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "profile_id": "E05",
+    "template_id": "E05-A",
+    "contract_context": {
+      "issuer_name": "Kaveri Auto Works Private Limited"
+    },
+    "event_record": {
+      "event_record_id": "QI-2026-0716",
+      "doc_id": "QI-2026-0716",
+      "fields": {
+        "inspection_id": "QI-2026-0716",
+        "grn_id": "GRN-2026-0715",
+        "site_id": "PLANT-A",
+        "inspection_date": "2026-07-16",
+        "inspection_plan_id": "IP-BRG-R2",
+        "inspector_id": "INS-104",
+        "disposition_approval": "Approved — Quality Lead"
+      },
+      "tables": {
+        "lines": [
+          {
+            "inspection_line_id": "QIL-1",
+            "grn_line_id": "GRL-1",
+            "product_id": "BRG-A100",
+            "batch_no": "B-2607-A1",
+            "inspected_qty": "1000",
+            "accepted_qty": "950",
+            "rejected_qty": "50",
+            "held_qty": "0",
+            "uom": "EA",
+            "defect_code": "DIM-BORE-OUT",
+            "disposition": "PARTIAL_ACCEPT"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "profile_id": "E11",
+    "template_id": "E11-B",
+    "contract_context": {
+      "issuer_name": "Apex Precision Bearings Private Limited",
+      "supplier_id": "SUP-APEX-01",
+      "contract_id": "G-MSA"
+    },
+    "event_record": {
+      "event_record_id": "INV-2026-0720",
+      "doc_id": "INV-2026-0720",
+      "fields": {
+        "invoice_id": "INV-2026-0720",
+        "po_id": "PO-2026-0701",
+        "invoice_date": "2026-07-20",
+        "currency": "INR",
+        "billing_model": "UNIT_PRICE",
+        "net_total": "2,500,000.00",
+        "tax_total": "0.00",
+        "gross_total": "2,500,000.00"
+      },
+      "sections": {
+        "summary_notes": [
+          "Invoice rendered faithfully from submitted supplier billing data (1,000 EA at INR 2,500.00 per unit). No automated rate correction has been applied."
+        ]
+      },
+      "tables": {
+        "lines": [
+          {
+            "invoice_line_id": "INVL-1",
+            "po_line_id": "POL-1",
+            "service_entry_line_id": "",
+            "product_or_activity_id": "BRG-A100",
+            "quantity": "1000",
+            "uom": "EA",
+            "unit_rate": "2500.00",
+            "net_amount": "2500000.00",
+            "tax_amount": "0.00"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "profile_id": "E13",
+    "template_id": "E13-A",
+    "contract_context": {
+      "issuer_name": "Apex Precision Bearings Private Limited",
+      "supplier_id": "SUP-APEX-01"
+    },
+    "event_record": {
+      "event_record_id": "CM-2027-0115",
+      "doc_id": "CM-2027-0115",
+      "fields": {
+        "credit_memo_id": "CM-2027-0115",
+        "related_invoice_id": "INV-2026-0720",
+        "claim_id": "CLM-REB-2026",
+        "issue_date": "2027-01-15",
+        "posting_date": "2027-01-16",
+        "currency": "INR",
+        "status": "ISSUED",
+        "credit_total": "400,000.00"
+      },
+      "tables": {
+        "lines": [
+          {
+            "credit_line_id": "CML-1",
+            "original_line_id": "INVL-1",
+            "reason_code": "ANNUAL_REBATE_2026",
+            "net_credit": "400000.00",
+            "tax_credit": "0.00",
+            "applied_amount": "0.00",
+            "settlement_date": ""
+          }
+        ]
+      }
+    }
+  },
+  {
+    "profile_id": "E18",
+    "template_id": "E18-A",
+    "contract_context": {
+      "issuer_name": "Vanguard Industrial Maintenance Services LLP"
+    },
+    "event_record": {
+      "event_record_id": "TS-2026-W28-01",
+      "doc_id": "TS-2026-W28-01",
+      "fields": {
+        "timesheet_id": "TS-2026-W28-01",
+        "worker_id": "WRK-TECH-04",
+        "provider_id": "SUP-VANGUARD-02",
+        "role_code": "TECH",
+        "period_start": "2026-07-06",
+        "period_end": "2026-07-10",
+        "approved_by": "S. Menon",
+        "approval_date": "2026-07-11"
+      },
+      "tables": {
+        "lines": [
+          {
+            "time_entry_id": "TE-901",
+            "work_order_id": "WO-2026-041",
+            "activity_id": "ACT-PM-01",
+            "work_date": "2026-07-06",
+            "start_time": "08:00",
+            "end_time": "16:30",
+            "break_minutes": "30",
+            "billable_hours": "8.00",
+            "approval_status": "APPROVED"
+          }
+        ]
+      }
+    }
+  }
+]

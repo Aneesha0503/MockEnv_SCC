@@ -1,0 +1,263 @@
+{
+  "schema_version": "1.0",
+  "template_id": "C01-B",
+  "profile_id": "C01",
+  "variant_code": "B",
+  "category": "contract",
+  "title": "Product and Pricing Schedule",
+  "theme": "schedule",
+  "intended_context": "Site-, part- and revision-scoped rates",
+  "fields": {
+    "f01": {
+      "data_key": "issuer_name",
+      "label": "Issuing organization",
+      "type": "text",
+      "optional": false
+    },
+    "f02": {
+      "data_key": "document_id",
+      "label": "Agreement / document no.",
+      "type": "text",
+      "optional": false
+    },
+    "f03": {
+      "data_key": "document_version",
+      "label": "Revision",
+      "type": "text",
+      "optional": false
+    },
+    "f04": {
+      "data_key": "parent_contract_id",
+      "label": "Parent / framework reference",
+      "type": "text",
+      "optional": true
+    },
+    "f05": {
+      "data_key": "issued_on",
+      "label": "Issue date",
+      "type": "text",
+      "optional": false
+    },
+    "f06": {
+      "data_key": "effective_from",
+      "label": "Effective from",
+      "type": "text",
+      "optional": false
+    },
+    "f07": {
+      "data_key": "effective_to",
+      "label": "Effective to",
+      "type": "text",
+      "optional": true
+    },
+    "f08": {
+      "data_key": "buyer_name",
+      "label": "Buyer / customer legal name",
+      "type": "text",
+      "optional": false
+    },
+    "f09": {
+      "data_key": "buyer_address",
+      "label": "Buyer / customer address",
+      "type": "text",
+      "optional": true
+    },
+    "f10": {
+      "data_key": "supplier_name",
+      "label": "Supplier legal name",
+      "type": "text",
+      "optional": false
+    },
+    "f11": {
+      "data_key": "supplier_address",
+      "label": "Supplier address",
+      "type": "text",
+      "optional": true
+    },
+    "f12": {
+      "data_key": "for_the_buyer_name",
+      "label": "For the buyer Name",
+      "type": "text",
+      "optional": true
+    },
+    "f13": {
+      "data_key": "for_the_buyer_designation",
+      "label": "For the buyer Position",
+      "type": "text",
+      "optional": true
+    },
+    "f14": {
+      "data_key": "for_the_buyer_date",
+      "label": "For the buyer Date",
+      "type": "text",
+      "optional": true
+    },
+    "f15": {
+      "data_key": "for_the_buyer_status",
+      "label": "For the buyer Decision / status",
+      "type": "text",
+      "optional": true
+    },
+    "f16": {
+      "data_key": "for_the_supplier_name",
+      "label": "For the supplier Name",
+      "type": "text",
+      "optional": true
+    },
+    "f17": {
+      "data_key": "for_the_supplier_designation",
+      "label": "For the supplier Position",
+      "type": "text",
+      "optional": true
+    },
+    "f18": {
+      "data_key": "for_the_supplier_date",
+      "label": "For the supplier Date",
+      "type": "text",
+      "optional": true
+    },
+    "f19": {
+      "data_key": "for_the_supplier_status",
+      "label": "For the supplier Decision / status",
+      "type": "text",
+      "optional": true
+    }
+  },
+  "sections": [
+    {
+      "token": "s01",
+      "data_key": "incorporation_and_scope",
+      "heading": "1. Incorporation and scope",
+      "optional": true,
+      "kind": "contract_section",
+      "block_rule": "remove immediately preceding heading and marker paragraph if omitted; otherwise replace marker with styled paragraphs"
+    },
+    {
+      "token": "s02",
+      "data_key": "price_applicability_event",
+      "heading": "2. Price applicability event",
+      "optional": true,
+      "kind": "contract_section",
+      "block_rule": "remove immediately preceding heading and marker paragraph if omitted; otherwise replace marker with styled paragraphs"
+    },
+    {
+      "token": "s03",
+      "data_key": "currency_and_units",
+      "heading": "3. Currency and units",
+      "optional": true,
+      "kind": "contract_section",
+      "block_rule": "remove immediately preceding heading and marker paragraph if omitted; otherwise replace marker with styled paragraphs"
+    },
+    {
+      "token": "s04",
+      "data_key": "approval_and_version_control",
+      "heading": "4. Approval and version control",
+      "optional": true,
+      "kind": "contract_section",
+      "block_rule": "remove immediately preceding heading and marker paragraph if omitted; otherwise replace marker with styled paragraphs"
+    }
+  ],
+  "tables": [
+    {
+      "table_id": "t01",
+      "data_key": "schedule",
+      "heading": "Approved part prices",
+      "columns": [
+        {
+          "token": "t01r01",
+          "field": "product_id",
+          "label": "Item / part"
+        },
+        {
+          "token": "t01r02",
+          "field": "part_revision",
+          "label": "Part rev."
+        },
+        {
+          "token": "t01r03",
+          "field": "site_id",
+          "label": "Site"
+        },
+        {
+          "token": "t01r04",
+          "field": "uom",
+          "label": "UOM"
+        },
+        {
+          "token": "t01r05",
+          "field": "unit_price",
+          "label": "Unit price"
+        },
+        {
+          "token": "t01r06",
+          "field": "currency",
+          "label": "Currency"
+        },
+        {
+          "token": "t01r07",
+          "field": "valid_from",
+          "label": "Valid from"
+        },
+        {
+          "token": "t01r08",
+          "field": "valid_to",
+          "label": "Valid to"
+        }
+      ],
+      "optional": false,
+      "repeat_row_index": 1,
+      "repeat_header": true,
+      "rule": "clone prototype row per supplied record; replace each short token with column field; remove heading and table if optional and empty"
+    },
+    {
+      "table_id": "t02",
+      "data_key": "exceptions",
+      "heading": "Applicability exceptions",
+      "columns": [
+        {
+          "token": "t02r01",
+          "field": "scope_id",
+          "label": "Scope id"
+        },
+        {
+          "token": "t02r02",
+          "field": "price_basis_event",
+          "label": "Price basis event"
+        },
+        {
+          "token": "t02r03",
+          "field": "approval_ref",
+          "label": "Approval ref"
+        }
+      ],
+      "optional": true,
+      "repeat_row_index": 1,
+      "repeat_header": true,
+      "rule": "clone prototype row per supplied record; replace each short token with column field; remove heading and table if optional and empty"
+    }
+  ],
+  "maturity": "layout_ready_content_not_bound",
+  "variant_name": "Site and revision price matrix",
+  "knowledge_profile_id": "C01",
+  "candidate_family_ids": [
+    "GD01",
+    "GD02",
+    "RC07"
+  ],
+  "refined_variant_ids": [
+    "GD01-V01",
+    "GD01-V02",
+    "RC07-V01",
+    "RC07-V02",
+    "GD02-V01"
+  ],
+  "structure_focus_variant_ids": [
+    "GD01-V01",
+    "GD01-V02",
+    "RC07-V01"
+  ],
+  "selection_note": "Document-level candidates/focus are advisory, not allowed-combination rules. The engine selects explicit compatible clauses, binds and routes them to sections. Focus does not authorize unverified variants.",
+  "source_profile_status": "pilot_content_specified",
+  "path": "templates/contracts/C01/C01-B_Product_and_Pricing_Schedule.docx",
+  "sha256": "6a6459855ef48a8c840e1aef4d2ca8cf41a002ecb6ebf06b85915f7ed07576d5"
+}

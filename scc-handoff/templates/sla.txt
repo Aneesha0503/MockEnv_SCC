@@ -1,0 +1,5 @@
+# SERVICE LEVEL SCHEDULE (optional Stage 06)
+$title | $date
+Agreement: $contract_id | Asset: $asset_id
+Availability target: $target
+Availability = (applicable operating hours minus eligible downtime hours) divided by applicable operating hours. Count overlapping downtime only once; exclude documented agreed maintenance windows if stated. No automatic credit unless expressly specified.

@@ -1,0 +1,186 @@
+{
+  "schema_version": "1.0",
+  "template_id": "E03-A",
+  "profile_id": "E03",
+  "variant_code": "A",
+  "category": "enterprise_evidence",
+  "title": "Advance Shipment Notice and Packing List",
+  "theme": "operations",
+  "intended_context": "Supplier logistics record",
+  "fields": {
+    "f01": {
+      "data_key": "issuer_name",
+      "label": "Issuing organization",
+      "type": "text",
+      "optional": false
+    },
+    "f02": {
+      "data_key": "asn_id",
+      "label": "ASN no.",
+      "type": "text",
+      "optional": false
+    },
+    "f03": {
+      "data_key": "po_id",
+      "label": "PO no.",
+      "type": "text",
+      "optional": false
+    },
+    "f04": {
+      "data_key": "supplier_id",
+      "label": "Supplier ID",
+      "type": "text",
+      "optional": false
+    },
+    "f05": {
+      "data_key": "shipment_date",
+      "label": "Shipment date",
+      "type": "text",
+      "optional": false
+    },
+    "f06": {
+      "data_key": "transport_ref",
+      "label": "Transport ref",
+      "type": "text",
+      "optional": false
+    },
+    "f07": {
+      "data_key": "ship_to_site",
+      "label": "Ship to site",
+      "type": "text",
+      "optional": false
+    },
+    "f08": {
+      "data_key": "record_status",
+      "label": "Record status",
+      "type": "text",
+      "optional": true
+    },
+    "f09": {
+      "data_key": "record_timestamp",
+      "label": "Record timestamp",
+      "type": "text",
+      "optional": true
+    },
+    "f10": {
+      "data_key": "prepared_issued_by_name",
+      "label": "Prepared / issued by Name",
+      "type": "text",
+      "optional": true
+    },
+    "f11": {
+      "data_key": "prepared_issued_by_designation",
+      "label": "Prepared / issued by Position",
+      "type": "text",
+      "optional": true
+    },
+    "f12": {
+      "data_key": "prepared_issued_by_date",
+      "label": "Prepared / issued by Date",
+      "type": "text",
+      "optional": true
+    },
+    "f13": {
+      "data_key": "prepared_issued_by_status",
+      "label": "Prepared / issued by Decision / status",
+      "type": "text",
+      "optional": true
+    }
+  },
+  "sections": [
+    {
+      "token": "s01",
+      "data_key": "observations",
+      "heading": "Shipment and handling remarks",
+      "optional": true,
+      "kind": "record_narrative",
+      "block_rule": "remove immediately preceding heading and marker paragraph if omitted; otherwise replace marker with styled paragraphs"
+    },
+    {
+      "token": "s02",
+      "data_key": "evidence_attachments",
+      "heading": "Supporting records / attachments",
+      "optional": true,
+      "kind": "record_narrative",
+      "block_rule": "remove immediately preceding heading and marker paragraph if omitted; otherwise replace marker with styled paragraphs"
+    }
+  ],
+  "tables": [
+    {
+      "table_id": "t01",
+      "data_key": "lines",
+      "heading": "Line details",
+      "columns": [
+        {
+          "token": "t01r01",
+          "field": "asn_line_id",
+          "label": "Asn line id"
+        },
+        {
+          "token": "t01r02",
+          "field": "po_line_id",
+          "label": "PO line"
+        },
+        {
+          "token": "t01r03",
+          "field": "product_id",
+          "label": "Item / part"
+        },
+        {
+          "token": "t01r04",
+          "field": "batch_no",
+          "label": "Batch no"
+        },
+        {
+          "token": "t01r05",
+          "field": "pack_count",
+          "label": "Pack count"
+        },
+        {
+          "token": "t01r06",
+          "field": "shipped_qty",
+          "label": "Shipped qty"
+        },
+        {
+          "token": "t01r07",
+          "field": "uom",
+          "label": "UOM"
+        }
+      ],
+      "optional": false,
+      "repeat_row_index": 1,
+      "repeat_header": true,
+      "rule": "clone prototype row per supplied record; replace each short token with column field; remove heading and table if optional and empty"
+    }
+  ],
+  "maturity": "layout_ready_content_not_bound",
+  "variant_name": "Standard record",
+  "source_system": "Supplier logistics",
+  "rule_ids": [
+    "GD02",
+    "GD03",
+    "GD08"
+  ],
+  "source_header_fields": [
+    "asn_id",
+    "po_id",
+    "supplier_id",
+    "shipment_date",
+    "transport_ref",
+    "ship_to_site"
+  ],
+  "source_line_fields": [
+    "asn_line_id",
+    "po_line_id",
+    "product_id",
+    "batch_no",
+    "pack_count",
+    "shipped_qty",
+    "uom"
+  ],
+  "omitted_source_line_fields": [],
+  "extra_presentation_fields": [],
+  "note": "Record fields are observed source evidence, not contractual ground truth. Added display fields and field omissions need adapter review.",
+  "path": "templates/enterprise_evidence/E03/E03-A_Advance_Shipment_Notice_and_Packing_List.docx",
+  "sha256": "fb1bf01a4c17c6ae6ff5f1a4c58a5f7c93951c46cb5912823a81de713772df3e"
+}

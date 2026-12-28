@@ -1,0 +1,26 @@
+{
+  "families": 36,
+  "refined_families": 20,
+  "retained_not_refined": 16,
+  "semantic_variants": 37,
+  "wording_variants": 74,
+  "pilot_clause_instances": 16,
+  "variant_maturity": {
+    "pilot": 15,
+    "candidate_variant_unverified": 18,
+    "deferred": 4
+  },
+  "contract_profiles": 26,
+  "pilot_packs": 3,
+  "p0_check_specifications": 15,
+  "extension_check_specifications": 5,
+  "evidence_relationship_mappings": 16,
+  "research_trace_anchors": 18,
+  "date_boundary_examples": 3,
+  "normalized_fixtures": 53,
+  "normalized_fixtures_passed": 53,
+  "normalized_fixture_failures": [],
+  "checks_exercised": 15,
+  "adapter_acceptance_cases_not_executed": 15,
+  "scope": "Structural checks, date boundary checks, normalized arithmetic/status only. No actual source joins, extraction, clause semantic equivalence, business process simulator or production engine tested."
+}

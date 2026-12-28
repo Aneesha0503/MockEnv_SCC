@@ -1,0 +1,6 @@
+# SUPPLIER CREDIT NOTE
+$title | Issued $date
+Credit ID: $credit_id | Supplier: $supplier_id
+Amount: INR $amount
+Reason: $reason
+This is an issued instrument. Application to an invoice is recorded separately.

@@ -1,0 +1,1430 @@
+[
+  {
+    "rule_id": "GD01",
+    "title": "Contract price",
+    "domain": "goods",
+    "original_clause_template": "{{supplier_name}} shall charge the applicable unit price stated in {{price_schedule_id}}. Unless expressly varied in an approved amendment, the rate in force on {{price_basis_event}} governs the order line.",
+    "parameters": [
+      {
+        "name": "product_id",
+        "type": "id"
+      },
+      {
+        "name": "uom",
+        "type": "string"
+      },
+      {
+        "name": "unit_price",
+        "type": "decimal"
+      },
+      {
+        "name": "currency",
+        "type": "currency"
+      },
+      {
+        "name": "effective_from",
+        "type": "date"
+      },
+      {
+        "name": "effective_to",
+        "type": "date"
+      },
+      {
+        "name": "price_basis_event",
+        "type": "enum"
+      }
+    ],
+    "evidence": "PO line, invoice line, price schedule, approved amendments",
+    "verification_design": "Select effective approved price by specified basis and product/UOM/currency; compare to invoiced net unit price. Unknown scope or approval => review.",
+    "research_refs": [
+      "R01",
+      "R02",
+      "R15",
+      "X02",
+      "X03",
+      "X04"
+    ],
+    "priority": "P0",
+    "clause_placeholders": [
+      "price_basis_event",
+      "price_schedule_id",
+      "supplier_name"
+    ],
+    "context_placeholders": [
+      "price_schedule_id",
+      "supplier_name"
+    ],
+    "v02_semantic_variants": [
+      "GD01-V01",
+      "GD01-V02"
+    ],
+    "coverage_status": "refined"
+  },
+  {
+    "rule_id": "GD02",
+    "title": "Ordered quantity",
+    "domain": "goods",
+    "original_clause_template": "The quantity on each accepted call-off constitutes the authorized quantity for the relevant delivery line. Over-deliveries beyond {{overdelivery_tolerance_pct}}% require written acceptance before billing.",
+    "parameters": [
+      {
+        "name": "order_line_id",
+        "type": "id"
+      },
+      {
+        "name": "ordered_qty",
+        "type": "decimal"
+      },
+      {
+        "name": "overdelivery_tolerance_pct",
+        "type": "decimal"
+      },
+      {
+        "name": "uom",
+        "type": "string"
+      }
+    ],
+    "evidence": "Accepted PO line, receipts, approval",
+    "verification_design": "Aggregate receipt allocations without double-counting; compare quantity and approved tolerance.",
+    "research_refs": [
+      "R01",
+      "R08",
+      "R09"
+    ],
+    "priority": "P1/P2",
+    "clause_placeholders": [
+      "overdelivery_tolerance_pct"
+    ],
+    "context_placeholders": [],
+    "v02_semantic_variants": [
+      "GD02-V01"
+    ],
+    "coverage_status": "refined"
+  },
+  {
+    "rule_id": "GD03",
+    "title": "Delivery deadline",
+    "domain": "goods",
+    "original_clause_template": "The supplier shall deliver the listed materials by the date on the confirmed release. Any extension must be approved before the revised date is applied.",
+    "parameters": [
+      {
+        "name": "delivery_due",
+        "type": "datetime"
+      },
+      {
+        "name": "receipt_basis",
+        "type": "enum"
+      },
+      {
+        "name": "grace_days",
+        "type": "integer"
+      }
+    ],
+    "evidence": "PO schedule, arrival/receipt evidence, authorized amendment",
+    "verification_design": "Compare applicable arrival time to approved due date plus grace; missing arrival is not automatically confirmed lateness.",
+    "research_refs": [
+      "R08",
+      "R09"
+    ],
+    "priority": "P1/P2",
+    "clause_placeholders": [],
+    "context_placeholders": [],
+    "v02_semantic_variants": [
+      "GD03-V01"
+    ],
+    "coverage_status": "refined"
+  },
+  {
+    "rule_id": "GD04",
+    "title": "On-time delivery KPI",
+    "domain": "goods",
+    "original_clause_template": "Monthly delivery performance shall reach {{otd_target_pct}}%, measured against the eligible schedule lines due in the period. Orders cancelled or rescheduled by approved agreement before the due date are treated as set out in the performance schedule.",
+    "parameters": [
+      {
+        "name": "otd_target_pct",
+        "type": "decimal"
+      },
+      {
+        "name": "period",
+        "type": "enum"
+      },
+      {
+        "name": "denominator_definition",
+        "type": "string"
+      },
+      {
+        "name": "exception_policy",
+        "type": "string"
+      }
+    ],
+    "evidence": "Schedule lines, receipts, cancellations and revisions",
+    "verification_design": "Count eligible line outcomes after exception policy; undefined denominator => not evaluated.",
+    "research_refs": [
+      "R08",
+      "R09",
+      "R17"
+    ],
+    "priority": "P1/P2",
+    "clause_placeholders": [
+      "otd_target_pct"
+    ],
+    "context_placeholders": [],
+    "v02_semantic_variants": [],
+    "coverage_status": "retained_v01_candidate_not_refined"
+  },
+  {
+    "rule_id": "GD05",
+    "title": "Invoice accepted materials",
+    "domain": "goods",
+    "original_clause_template": "Physical delivery does not by itself establish final acceptance. The supplier may bill quantities released through inspection, including only deviations expressly accepted by an authorized quality representative.",
+    "parameters": [
+      {
+        "name": "acceptance_basis",
+        "type": "enum"
+      },
+      {
+        "name": "approved_deviation_billable",
+        "type": "boolean"
+      },
+      {
+        "name": "quantity_tolerance",
+        "type": "decimal"
+      }
+    ],
+    "evidence": "PO, goods receipt, lot disposition, invoice and accepted deviations",
+    "verification_design": "Eligible qty = accepted disposition plus approved expressly billable deviations, without overlap. Match invoice allocations; avoid treating missing disposition as rejection.",
+    "research_refs": [
+      "R02",
+      "R06",
+      "R11",
+      "X07"
+    ],
+    "priority": "P0",
+    "clause_placeholders": [],
+    "context_placeholders": [],
+    "v02_semantic_variants": [
+      "GD05-V01",
+      "GD05-V02",
+      "GD05-V03"
+    ],
+    "coverage_status": "refined"
+  },
+  {
+    "rule_id": "GD06",
+    "title": "Replacement deadline",
+    "domain": "goods",
+    "original_clause_template": "Following confirmed supplier-attributable nonconformity, replacement of the affected quantity shall be completed within {{replacement_due_days}} calendar days after acknowledged notice, except where another remedy is approved.",
+    "parameters": [
+      {
+        "name": "replacement_due_days",
+        "type": "integer"
+      },
+      {
+        "name": "trigger",
+        "type": "enum"
+      },
+      {
+        "name": "replacement_qty",
+        "type": "decimal"
+      },
+      {
+        "name": "approved_alternative_remedy",
+        "type": "string"
+      }
+    ],
+    "evidence": "NCR, acknowledged rejection, replacement receipts, remedy approval",
+    "verification_design": "Track open quantity and due date; link each replacement to original rejection.",
+    "research_refs": [
+      "R04",
+      "R05",
+      "R06"
+    ],
+    "priority": "P0",
+    "clause_placeholders": [
+      "replacement_due_days"
+    ],
+    "context_placeholders": [],
+    "v02_semantic_variants": [
+      "GD06-V01",
+      "GD06-V02"
+    ],
+    "coverage_status": "refined"
+  },
+  {
+    "rule_id": "GD07",
+    "title": "No charge for eligible replacement",
+    "domain": "goods",
+    "original_clause_template": "Where replacement is the approved remedy for supplier-attributable defects, no further material charge may be billed; freight shall be borne by {{freight_responsibility}}.",
+    "parameters": [
+      {
+        "name": "replacement_charge_allowed",
+        "type": "boolean"
+      },
+      {
+        "name": "freight_responsibility",
+        "type": "enum"
+      }
+    ],
+    "evidence": "Original rejection, replacement PO/receipt and new invoice",
+    "verification_design": "Flag disallowed additional charges; account for previously agreed credits or alternative remedies.",
+    "research_refs": [
+      "R02",
+      "R04",
+      "R05"
+    ],
+    "priority": "P0",
+    "clause_placeholders": [
+      "freight_responsibility"
+    ],
+    "context_placeholders": [],
+    "v02_semantic_variants": [
+      "GD07-V01",
+      "GD07-V02"
+    ],
+    "coverage_status": "refined"
+  },
+  {
+    "rule_id": "GD08",
+    "title": "Required product certificate",
+    "domain": "goods",
+    "original_clause_template": "For the products listed in the quality schedule, the supplier shall provide {{certificate_type}} for the applicable batch before the acceptance gate. The certificate shall identify the lot and relevant specification revision.",
+    "parameters": [
+      {
+        "name": "certificate_type",
+        "type": "enum"
+      },
+      {
+        "name": "product_scope",
+        "type": "list"
+      },
+      {
+        "name": "gate",
+        "type": "enum"
+      },
+      {
+        "name": "expiry_required",
+        "type": "boolean"
+      }
+    ],
+    "evidence": "Batch, certificate, specification and gate status",
+    "verification_design": "Match certificate to applicable batch/version/period; distinguish missing evidence from demonstrated noncompliance.",
+    "research_refs": [
+      "R06",
+      "R07",
+      "R19"
+    ],
+    "priority": "P0",
+    "clause_placeholders": [
+      "certificate_type"
+    ],
+    "context_placeholders": [],
+    "v02_semantic_variants": [
+      "GD08-V01",
+      "GD08-V02"
+    ],
+    "coverage_status": "refined"
+  },
+  {
+    "rule_id": "GD09",
+    "title": "Defect KPI",
+    "domain": "goods",
+    "original_clause_template": "For each completed reporting period, the number of defective units attributable to the supplier shall not exceed {{ppm_limit}} per million eligible units, using the disposition method in the quality schedule.",
+    "parameters": [
+      {
+        "name": "ppm_limit",
+        "type": "decimal"
+      },
+      {
+        "name": "period",
+        "type": "enum"
+      },
+      {
+        "name": "denominator_definition",
+        "type": "string"
+      },
+      {
+        "name": "attribution_policy",
+        "type": "string"
+      }
+    ],
+    "evidence": "QMS inspection disposition and received units",
+    "verification_design": "Defective eligible units / eligible received units × 1,000,000; no denominator => N/A.",
+    "research_refs": [
+      "R06",
+      "R17"
+    ],
+    "priority": "P1/P2",
+    "clause_placeholders": [
+      "ppm_limit"
+    ],
+    "context_placeholders": [],
+    "v02_semantic_variants": [],
+    "coverage_status": "retained_v01_candidate_not_refined"
+  },
+  {
+    "rule_id": "GD10",
+    "title": "Corrective action",
+    "domain": "goods",
+    "original_clause_template": "A containment response is due within {{containment_hours}} hours of receipt of a confirmed complaint; the corrective-action report shall be provided by the agreed action date and remain open until buyer verification.",
+    "parameters": [
+      {
+        "name": "containment_hours",
+        "type": "integer"
+      },
+      {
+        "name": "report_due_days",
+        "type": "integer"
+      },
+      {
+        "name": "verification_required",
+        "type": "boolean"
+      }
+    ],
+    "evidence": "Complaint, acknowledgment, 8D, verification and closure",
+    "verification_design": "Check receipt and approved revised due dates; closure requires verified action evidence.",
+    "research_refs": [
+      "R10",
+      "R21",
+      "R22"
+    ],
+    "priority": "P1/P2",
+    "clause_placeholders": [
+      "containment_hours"
+    ],
+    "context_placeholders": [],
+    "v02_semantic_variants": [],
+    "coverage_status": "retained_v01_candidate_not_refined"
+  },
+  {
+    "rule_id": "SV01",
+    "title": "Service rates",
+    "domain": "service",
+    "original_clause_template": "Charges for time-based work shall use the role and activity rates in {{rate_card_id}} applicable on the date of performance. Different rates require documented authorization.",
+    "parameters": [
+      {
+        "name": "role_code",
+        "type": "string"
+      },
+      {
+        "name": "activity_code",
+        "type": "string"
+      },
+      {
+        "name": "rate",
+        "type": "decimal"
+      },
+      {
+        "name": "currency",
+        "type": "currency"
+      },
+      {
+        "name": "uom",
+        "type": "string"
+      },
+      {
+        "name": "rate_effective_from",
+        "type": "date"
+      },
+      {
+        "name": "rate_effective_to",
+        "type": "date"
+      }
+    ],
+    "evidence": "Rate card, work order, timesheet, invoice",
+    "verification_design": "Compare effective net role/activity rate; do not apply to fixed-price work.",
+    "research_refs": [
+      "R15",
+      "R23",
+      "X09"
+    ],
+    "priority": "P0",
+    "clause_placeholders": [
+      "rate_card_id"
+    ],
+    "context_placeholders": [
+      "rate_card_id"
+    ],
+    "v02_semantic_variants": [
+      "SV01-V01",
+      "SV01-V02"
+    ],
+    "coverage_status": "refined"
+  },
+  {
+    "rule_id": "SV02",
+    "title": "Supported service hours",
+    "domain": "service",
+    "original_clause_template": "Billable hours are limited to completed, approved activities recorded against an authorized work request. Authorized substitute personnel and approved off-site activities qualify only where documented.",
+    "parameters": [
+      {
+        "name": "billing_model",
+        "type": "enum"
+      },
+      {
+        "name": "approval_required",
+        "type": "boolean"
+      },
+      {
+        "name": "allow_substitutes",
+        "type": "boolean"
+      },
+      {
+        "name": "allow_offsite",
+        "type": "boolean"
+      },
+      {
+        "name": "rounding_increment_minutes",
+        "type": "integer"
+      }
+    ],
+    "evidence": "Work order, approved timesheets, SES, substitute and offsite approvals",
+    "verification_design": "Allocate unique qualifying time intervals to invoice lines, apply approved rounding, compare billed hours. Missing evidence => investigate before confirmed overbilling.",
+    "research_refs": [
+      "R23",
+      "R25",
+      "X06",
+      "X09"
+    ],
+    "priority": "P0",
+    "clause_placeholders": [],
+    "context_placeholders": [],
+    "v02_semantic_variants": [
+      "SV02-V01",
+      "SV02-V02"
+    ],
+    "coverage_status": "refined"
+  },
+  {
+    "rule_id": "SV03",
+    "title": "Preventive maintenance",
+    "domain": "service",
+    "original_clause_template": "The provider shall carry out the activities in the asset maintenance schedule at the stated intervals. Completion requires the designated asset owner’s acceptance of the maintenance report.",
+    "parameters": [
+      {
+        "name": "asset_scope",
+        "type": "list"
+      },
+      {
+        "name": "frequency",
+        "type": "enum"
+      },
+      {
+        "name": "due_window_days",
+        "type": "integer"
+      },
+      {
+        "name": "acceptance_required",
+        "type": "boolean"
+      }
+    ],
+    "evidence": "Asset registry, maintenance schedule, work order and signed completion",
+    "verification_design": "Compare due instances to accepted work completion; approved reschedule supersedes due date.",
+    "research_refs": [
+      "R23",
+      "R24",
+      "R25",
+      "X06"
+    ],
+    "priority": "P1/P2",
+    "clause_placeholders": [],
+    "context_placeholders": [],
+    "v02_semantic_variants": [],
+    "coverage_status": "retained_v01_candidate_not_refined"
+  },
+  {
+    "rule_id": "SV04",
+    "title": "Breakdown response time",
+    "domain": "service",
+    "original_clause_template": "For a breakdown of severity {{severity}}, the provider must begin the contracted response within {{response_hours}} hours of the recorded notification, using the service calendar and excluded intervals in the SLA.",
+    "parameters": [
+      {
+        "name": "severity",
+        "type": "enum"
+      },
+      {
+        "name": "response_hours",
+        "type": "decimal"
+      },
+      {
+        "name": "calendar_id",
+        "type": "id"
+      },
+      {
+        "name": "response_event",
+        "type": "enum"
+      },
+      {
+        "name": "exclusions",
+        "type": "string"
+      }
+    ],
+    "evidence": "Ticket, notification and response timestamps",
+    "verification_design": "Response event minus notice, excluding authorized windows and out-of-calendar hours as defined.",
+    "research_refs": [
+      "R17",
+      "R23",
+      "R24"
+    ],
+    "priority": "P1/P2",
+    "clause_placeholders": [
+      "response_hours",
+      "severity"
+    ],
+    "context_placeholders": [],
+    "v02_semantic_variants": [],
+    "coverage_status": "retained_v01_candidate_not_refined"
+  },
+  {
+    "rule_id": "SV05",
+    "title": "Breakdown resolution time",
+    "domain": "service",
+    "original_clause_template": "Restoration of the service shall occur within {{resolution_hours}} hours for the specified severity, subject to the documented exclusions and permitted clock stops in the SLA.",
+    "parameters": [
+      {
+        "name": "severity",
+        "type": "enum"
+      },
+      {
+        "name": "resolution_hours",
+        "type": "decimal"
+      },
+      {
+        "name": "calendar_id",
+        "type": "id"
+      },
+      {
+        "name": "resolution_event",
+        "type": "enum"
+      },
+      {
+        "name": "exclusions",
+        "type": "string"
+      }
+    ],
+    "evidence": "Ticket, restoration event, exclusions",
+    "verification_design": "Calculate contracted elapsed time; open tickets assessed as-of report time.",
+    "research_refs": [
+      "R17",
+      "R23",
+      "R24"
+    ],
+    "priority": "P1/P2",
+    "clause_placeholders": [
+      "resolution_hours"
+    ],
+    "context_placeholders": [],
+    "v02_semantic_variants": [],
+    "coverage_status": "retained_v01_candidate_not_refined"
+  },
+  {
+    "rule_id": "SV06",
+    "title": "Equipment availability",
+    "domain": "service",
+    "original_clause_template": "Availability over each measurement period shall be at least {{availability_target_pct}}% of contracted operating time. Approved excluded periods shall be removed from the denominator and overlapping downtime shall be counted only once.",
+    "parameters": [
+      {
+        "name": "availability_target_pct",
+        "type": "decimal"
+      },
+      {
+        "name": "period",
+        "type": "enum"
+      },
+      {
+        "name": "asset_scope",
+        "type": "list"
+      },
+      {
+        "name": "operating_calendar_id",
+        "type": "id"
+      },
+      {
+        "name": "exclusion_policy",
+        "type": "string"
+      }
+    ],
+    "evidence": "Operating calendar, downtime events and outage approvals",
+    "verification_design": "(eligible planned hours minus eligible unplanned downtime) / eligible planned hours; undefined denominator => not evaluated.",
+    "research_refs": [
+      "R17",
+      "R23",
+      "R24"
+    ],
+    "priority": "P0",
+    "clause_placeholders": [
+      "availability_target_pct"
+    ],
+    "context_placeholders": [],
+    "v02_semantic_variants": [
+      "SV06-V01",
+      "SV06-V02"
+    ],
+    "coverage_status": "refined"
+  },
+  {
+    "rule_id": "SV07",
+    "title": "Staffing coverage",
+    "domain": "service",
+    "original_clause_template": "Each covered shift requires at least the qualified resource counts prescribed in the staffing schedule. Substitution may be made only in accordance with the authorization process.",
+    "parameters": [
+      {
+        "name": "role_code",
+        "type": "string"
+      },
+      {
+        "name": "minimum_count",
+        "type": "integer"
+      },
+      {
+        "name": "shift_id",
+        "type": "id"
+      },
+      {
+        "name": "substitution_allowed",
+        "type": "boolean"
+      }
+    ],
+    "evidence": "Shift roster, assignments, attendance and substitution approvals",
+    "verification_design": "Evaluate covered shift by role, qualified attendance and approved substitutions.",
+    "research_refs": [
+      "R14",
+      "R23",
+      "X06"
+    ],
+    "priority": "P0",
+    "clause_placeholders": [],
+    "context_placeholders": [],
+    "v02_semantic_variants": [
+      "SV07-V01",
+      "SV07-V02"
+    ],
+    "coverage_status": "refined"
+  },
+  {
+    "rule_id": "SV08",
+    "title": "Qualification of personnel",
+    "domain": "service",
+    "original_clause_template": "Personnel assigned to restricted activities shall hold the specified training or authorization valid on the activity date.",
+    "parameters": [
+      {
+        "name": "activity_code",
+        "type": "string"
+      },
+      {
+        "name": "qualification_type",
+        "type": "string"
+      },
+      {
+        "name": "expiry_required",
+        "type": "boolean"
+      }
+    ],
+    "evidence": "Qualification register, assignment and work date",
+    "verification_design": "Check role scope, validity and approval; missing credential evidence is a gap.",
+    "research_refs": [
+      "R14",
+      "R23",
+      "X06"
+    ],
+    "priority": "P1/P2",
+    "clause_placeholders": [],
+    "context_placeholders": [],
+    "v02_semantic_variants": [],
+    "coverage_status": "retained_v01_candidate_not_refined"
+  },
+  {
+    "rule_id": "SV09",
+    "title": "Additional charges",
+    "domain": "service",
+    "original_clause_template": "Work outside the agreed scope, including separately chargeable parts or overtime, requires an authorized change or work approval and shall be charged only on the agreed basis.",
+    "parameters": [
+      {
+        "name": "additional_charge_types",
+        "type": "list"
+      },
+      {
+        "name": "approval_required",
+        "type": "boolean"
+      },
+      {
+        "name": "approval_event",
+        "type": "enum"
+      }
+    ],
+    "evidence": "Change order, service rate card, spare issues, invoice",
+    "verification_design": "Match each extra charge to approval, quantity, price and scope; apply coverage exclusions.",
+    "research_refs": [
+      "R15",
+      "R18",
+      "R23",
+      "X06"
+    ],
+    "priority": "P1/P2",
+    "clause_placeholders": [],
+    "context_placeholders": [],
+    "v02_semantic_variants": [],
+    "coverage_status": "retained_v01_candidate_not_refined"
+  },
+  {
+    "rule_id": "SV10",
+    "title": "Milestone acceptance",
+    "domain": "service",
+    "original_clause_template": "A milestone payment becomes eligible only when the deliverable acceptance criteria are met and authorized acceptance of the applicable milestone has been recorded.",
+    "parameters": [
+      {
+        "name": "milestone_id",
+        "type": "id"
+      },
+      {
+        "name": "milestone_amount",
+        "type": "decimal"
+      },
+      {
+        "name": "currency",
+        "type": "currency"
+      },
+      {
+        "name": "acceptance_criteria",
+        "type": "string"
+      }
+    ],
+    "evidence": "SOW, milestone record, acceptance certificate, invoice",
+    "verification_design": "Compare billed amount to accepted milestone and residual entitlement; no hourly-rule substitution.",
+    "research_refs": [
+      "R14",
+      "R15",
+      "R16"
+    ],
+    "priority": "P1/P2",
+    "clause_placeholders": [],
+    "context_placeholders": [],
+    "v02_semantic_variants": [
+      "SV10-V01"
+    ],
+    "coverage_status": "refined"
+  },
+  {
+    "rule_id": "RC01",
+    "title": "Volume rebate",
+    "domain": "recovery",
+    "original_clause_template": "If eligible net paid purchases in {{measurement_period}} reach {{rebate_threshold}} {{currency}}, a rebate of {{rebate_pct}}% of the eligible spend is earned, using the specified retrospective or incremental calculation method.",
+    "parameters": [
+      {
+        "name": "measurement_period",
+        "type": "enum"
+      },
+      {
+        "name": "rebate_threshold",
+        "type": "decimal"
+      },
+      {
+        "name": "rebate_pct",
+        "type": "decimal"
+      },
+      {
+        "name": "currency",
+        "type": "currency"
+      },
+      {
+        "name": "method",
+        "type": "enum"
+      },
+      {
+        "name": "exclusions",
+        "type": "list"
+      }
+    ],
+    "evidence": "Paid invoices, returns, credits, spend allocation",
+    "verification_design": "Aggregate eligible paid net spend once; apply negotiated tier method; exclude taxes/freight/returns per terms.",
+    "research_refs": [
+      "X01"
+    ],
+    "priority": "P0",
+    "clause_placeholders": [
+      "currency",
+      "measurement_period",
+      "rebate_pct",
+      "rebate_threshold"
+    ],
+    "context_placeholders": [],
+    "v02_semantic_variants": [
+      "RC01-V01",
+      "RC01-V02",
+      "RC01-V03"
+    ],
+    "coverage_status": "refined"
+  },
+  {
+    "rule_id": "RC02",
+    "title": "Earned rebate credit",
+    "domain": "recovery",
+    "original_clause_template": "The supplier shall issue the agreed credit memorandum within {{settlement_due_days}} calendar days following the qualifying period end. Any prior settlement for the same entitlement shall reduce the balance outstanding.",
+    "parameters": [
+      {
+        "name": "settlement_due_days",
+        "type": "integer"
+      },
+      {
+        "name": "settlement_method",
+        "type": "enum"
+      }
+    ],
+    "evidence": "Rebate calculation, approved claim, credit memo, settlement application",
+    "verification_design": "Due date from period end; distinguish claim, posted credit and applied settlement.",
+    "research_refs": [
+      "X01",
+      "R04"
+    ],
+    "priority": "P0",
+    "clause_placeholders": [
+      "settlement_due_days"
+    ],
+    "context_placeholders": [],
+    "v02_semantic_variants": [
+      "RC02-V01",
+      "RC02-V02"
+    ],
+    "coverage_status": "refined"
+  },
+  {
+    "rule_id": "RC03",
+    "title": "Warranty eligibility",
+    "domain": "recovery",
+    "original_clause_template": "Coverage for specified equipment extends for {{warranty_months}} months from {{warranty_start_event}}. Use outside authorized operating conditions, unauthorized changes and failure to carry out prescribed maintenance are excluded as stated in the warranty schedule.",
+    "parameters": [
+      {
+        "name": "warranty_months",
+        "type": "integer"
+      },
+      {
+        "name": "warranty_start_event",
+        "type": "enum"
+      },
+      {
+        "name": "covered_asset_scope",
+        "type": "list"
+      },
+      {
+        "name": "excluded_causes",
+        "type": "list"
+      },
+      {
+        "name": "notice_days",
+        "type": "integer"
+      }
+    ],
+    "evidence": "Agreement, asset commissioning, failure report, maintenance record, notice",
+    "verification_design": "Confirm effective coverage, attribution, notice and exclusions; in-period failure alone is not liability.",
+    "research_refs": [
+      "R04",
+      "R05",
+      "R24"
+    ],
+    "priority": "P0",
+    "clause_placeholders": [
+      "warranty_months",
+      "warranty_start_event"
+    ],
+    "context_placeholders": [],
+    "v02_semantic_variants": [
+      "RC03-V01",
+      "RC03-V02",
+      "RC03-V03"
+    ],
+    "coverage_status": "refined"
+  },
+  {
+    "rule_id": "RC04",
+    "title": "Warranty remedy",
+    "domain": "recovery",
+    "original_clause_template": "Where a covered supplier-attributable failure is confirmed, the supplier shall provide the agreed repair or replacement remedy within {{remedy_due_days}} calendar days of approved claim acknowledgment unless a revised plan is agreed.",
+    "parameters": [
+      {
+        "name": "remedy_type",
+        "type": "enum"
+      },
+      {
+        "name": "remedy_due_days",
+        "type": "integer"
+      },
+      {
+        "name": "trigger",
+        "type": "enum"
+      }
+    ],
+    "evidence": "Approved claim, acknowledgment, repair report, replacement and acceptance",
+    "verification_design": "Track units or work completed, due date and verified fulfillment; do not double-count alternate remedy.",
+    "research_refs": [
+      "R04",
+      "R05",
+      "R24"
+    ],
+    "priority": "P0",
+    "clause_placeholders": [
+      "remedy_due_days"
+    ],
+    "context_placeholders": [],
+    "v02_semantic_variants": [
+      "RC04-V01"
+    ],
+    "coverage_status": "refined"
+  },
+  {
+    "rule_id": "RC05",
+    "title": "Quality cost recovery",
+    "domain": "recovery",
+    "original_clause_template": "Documented costs in the agreed recovery categories may be claimed only to the extent attributable to confirmed supplier nonconformity, subject to the applicable limitation and review process.",
+    "parameters": [
+      {
+        "name": "eligible_cost_categories",
+        "type": "list"
+      },
+      {
+        "name": "attribution_required",
+        "type": "boolean"
+      },
+      {
+        "name": "cap_amount",
+        "type": "decimal"
+      },
+      {
+        "name": "currency",
+        "type": "currency"
+      }
+    ],
+    "evidence": "NCR, attributable cost ledger, remedy history, approval",
+    "verification_design": "Review documented eligible costs minus offsets and existing settlements; cap as contracted.",
+    "research_refs": [
+      "R04",
+      "R05",
+      "R06"
+    ],
+    "priority": "P1/P2",
+    "clause_placeholders": [],
+    "context_placeholders": [],
+    "v02_semantic_variants": [],
+    "coverage_status": "retained_v01_candidate_not_refined"
+  },
+  {
+    "rule_id": "RC06",
+    "title": "Service credit",
+    "domain": "recovery",
+    "original_clause_template": "When measured availability falls in a credit band specified in the SLA, the contractual credit is calculated on the applicable base service fee, subject to approved exclusions and the agreed period cap.",
+    "parameters": [
+      {
+        "name": "credit_metric",
+        "type": "enum"
+      },
+      {
+        "name": "credit_bands",
+        "type": "list"
+      },
+      {
+        "name": "fee_basis",
+        "type": "enum"
+      },
+      {
+        "name": "period_cap_pct",
+        "type": "decimal"
+      }
+    ],
+    "evidence": "SLA, measured performance, fee and settlement",
+    "verification_design": "Choose one applicable band; apply eligible base fee and cap; review before approved credit.",
+    "research_refs": [
+      "R17",
+      "R23",
+      "R24"
+    ],
+    "priority": "P1/P2",
+    "clause_placeholders": [],
+    "context_placeholders": [],
+    "v02_semantic_variants": [
+      "RC06-V01"
+    ],
+    "coverage_status": "refined"
+  },
+  {
+    "rule_id": "RC07",
+    "title": "Effective price amendment",
+    "domain": "recovery",
+    "original_clause_template": "The amended prices stated in the approved schedule replace the corresponding identified prior prices from {{amendment_effective_from}}, using the expressly specified applicability event. All unaffected provisions remain unchanged.",
+    "parameters": [
+      {
+        "name": "parent_contract_id",
+        "type": "id"
+      },
+      {
+        "name": "prior_version_id",
+        "type": "id"
+      },
+      {
+        "name": "amendment_effective_from",
+        "type": "date"
+      },
+      {
+        "name": "applicability_event",
+        "type": "enum"
+      },
+      {
+        "name": "affected_lines",
+        "type": "list"
+      }
+    ],
+    "evidence": "Signed amendment, prior and revised schedule, transaction dates",
+    "verification_design": "Evaluate version in force by basis event; do not retroactively affect earlier lines absent explicit terms.",
+    "research_refs": [
+      "R18",
+      "X03",
+      "X04"
+    ],
+    "priority": "P0",
+    "clause_placeholders": [
+      "amendment_effective_from"
+    ],
+    "context_placeholders": [],
+    "v02_semantic_variants": [
+      "RC07-V01",
+      "RC07-V02"
+    ],
+    "coverage_status": "refined"
+  },
+  {
+    "rule_id": "RC08",
+    "title": "Index-linked pricing",
+    "domain": "recovery",
+    "original_clause_template": "At each contractual review, an adjustment may be made by applying the index ratio to the agreed cost component weight. Any movement is limited by the stated cap and takes effect only upon documented approval.",
+    "parameters": [
+      {
+        "name": "index_id",
+        "type": "id"
+      },
+      {
+        "name": "base_index",
+        "type": "decimal"
+      },
+      {
+        "name": "base_price",
+        "type": "decimal"
+      },
+      {
+        "name": "cost_weight_pct",
+        "type": "decimal"
+      },
+      {
+        "name": "cap_pct",
+        "type": "decimal"
+      },
+      {
+        "name": "review_interval",
+        "type": "enum"
+      },
+      {
+        "name": "approval_required",
+        "type": "boolean"
+      }
+    ],
+    "evidence": "Index observation, base schedule, approved price amendment, invoice",
+    "verification_design": "Use contract-defined baseline and rounding; adjustment = weight × (index/base − 1), bounded by caps if this formula selected.",
+    "research_refs": [
+      "R15",
+      "X04",
+      "X05"
+    ],
+    "priority": "P1/P2",
+    "clause_placeholders": [],
+    "context_placeholders": [],
+    "v02_semantic_variants": [
+      "RC08-V01"
+    ],
+    "coverage_status": "refined"
+  },
+  {
+    "rule_id": "RC09",
+    "title": "Commercial discount",
+    "domain": "recovery",
+    "original_clause_template": "Eligible purchases meeting the specified discount condition shall receive the negotiated discount at the rate and within the period in the commercial schedule. The discount may not be applied twice to the same base amount.",
+    "parameters": [
+      {
+        "name": "discount_type",
+        "type": "enum"
+      },
+      {
+        "name": "discount_pct",
+        "type": "decimal"
+      },
+      {
+        "name": "eligible_scope",
+        "type": "list"
+      },
+      {
+        "name": "eligibility_condition",
+        "type": "string"
+      },
+      {
+        "name": "measurement_period",
+        "type": "enum"
+      }
+    ],
+    "evidence": "Invoice, payment, confirmed discount conditions",
+    "verification_design": "Determine qualifying base and rate; subtract discount already applied; resolve stacking policy.",
+    "research_refs": [
+      "R15"
+    ],
+    "priority": "P1/P2",
+    "clause_placeholders": [],
+    "context_placeholders": [],
+    "v02_semantic_variants": [],
+    "coverage_status": "retained_v01_candidate_not_refined"
+  },
+  {
+    "rule_id": "RC10",
+    "title": "Outstanding approved settlement",
+    "domain": "recovery",
+    "original_clause_template": "Amounts or non-financial remedies agreed by the parties shall be tracked against the documented settlement schedule. Partial fulfillment shall reduce only the corresponding outstanding obligation.",
+    "parameters": [
+      {
+        "name": "settlement_id",
+        "type": "id"
+      },
+      {
+        "name": "settlement_type",
+        "type": "enum"
+      },
+      {
+        "name": "agreed_value",
+        "type": "decimal"
+      },
+      {
+        "name": "currency",
+        "type": "currency"
+      },
+      {
+        "name": "settlement_due",
+        "type": "date"
+      }
+    ],
+    "evidence": "Approved settlement, credit/repair/replacement records",
+    "verification_design": "Match unique fulfillment to settlement line; separate monetary and nonmonetary balances and status.",
+    "research_refs": [
+      "R04",
+      "R05",
+      "X01"
+    ],
+    "priority": "P0",
+    "clause_placeholders": [],
+    "context_placeholders": [],
+    "v02_semantic_variants": [
+      "RC10-V01",
+      "RC10-V02"
+    ],
+    "coverage_status": "refined"
+  },
+  {
+    "rule_id": "EX01",
+    "title": "Valid certifications",
+    "domain": "external",
+    "original_clause_template": "The supplier shall maintain the certifications applicable to the supplied products and sites throughout the agreement and notify the buyer before expiration or material change.",
+    "parameters": [
+      {
+        "name": "certificate_type",
+        "type": "string"
+      },
+      {
+        "name": "site_scope",
+        "type": "list"
+      },
+      {
+        "name": "expiry_date",
+        "type": "date"
+      },
+      {
+        "name": "advance_notice_days",
+        "type": "integer"
+      }
+    ],
+    "evidence": "Certificate metadata, applicability and renewal evidence",
+    "verification_design": "Check required valid certificate on as-of date; verify scope; flag expiry and missing evidence separately.",
+    "research_refs": [
+      "R06",
+      "R07",
+      "R19"
+    ],
+    "priority": "P1/P2",
+    "clause_placeholders": [],
+    "context_placeholders": [],
+    "v02_semantic_variants": [],
+    "coverage_status": "retained_v01_candidate_not_refined"
+  },
+  {
+    "rule_id": "EX02",
+    "title": "Regulatory change notice",
+    "domain": "external",
+    "original_clause_template": "A party becoming aware of a material regulatory change affecting performance shall notify the other party within {{notice_days}} calendar days, identifying impacted products or services and proposed adjustments.",
+    "parameters": [
+      {
+        "name": "notice_days",
+        "type": "integer"
+      },
+      {
+        "name": "event_scope",
+        "type": "list"
+      },
+      {
+        "name": "trigger_basis",
+        "type": "enum"
+      }
+    ],
+    "evidence": "Simulated external notice, affected scope, acknowledged correspondence",
+    "verification_design": "Verify applicability and notice timing using documented awareness trigger; do not infer legal liability.",
+    "research_refs": [
+      "R13"
+    ],
+    "priority": "P1/P2",
+    "clause_placeholders": [
+      "notice_days"
+    ],
+    "context_placeholders": [],
+    "v02_semantic_variants": [],
+    "coverage_status": "retained_v01_candidate_not_refined"
+  },
+  {
+    "rule_id": "EX03",
+    "title": "Tariff adjustment",
+    "domain": "external",
+    "original_clause_template": "A tariff-related surcharge is permitted only to the extent and on the cost base specified in the commercial schedule, following the notice, proof and approval requirements therein.",
+    "parameters": [
+      {
+        "name": "tariff_reference",
+        "type": "string"
+      },
+      {
+        "name": "eligible_cost_base",
+        "type": "enum"
+      },
+      {
+        "name": "pass_through_pct",
+        "type": "decimal"
+      },
+      {
+        "name": "effective_from",
+        "type": "date"
+      },
+      {
+        "name": "approval_required",
+        "type": "boolean"
+      }
+    ],
+    "evidence": "Synthetic tariff observation, affected goods classification, price approval",
+    "verification_design": "Calculate permitted adjustment on eligible base after approval; do not infer policy or tariff applicability from headlines.",
+    "research_refs": [
+      "R15",
+      "X05"
+    ],
+    "priority": "P1/P2",
+    "clause_placeholders": [],
+    "context_placeholders": [],
+    "v02_semantic_variants": [],
+    "coverage_status": "retained_v01_candidate_not_refined"
+  },
+  {
+    "rule_id": "EX04",
+    "title": "FX adjustment",
+    "domain": "external",
+    "original_clause_template": "For orders within the currency-adjustment schedule, the agreed reference exchange rate and cost share shall determine any permitted price adjustment on the review date.",
+    "parameters": [
+      {
+        "name": "fx_pair",
+        "type": "string"
+      },
+      {
+        "name": "base_rate",
+        "type": "decimal"
+      },
+      {
+        "name": "fx_weight_pct",
+        "type": "decimal"
+      },
+      {
+        "name": "cap_pct",
+        "type": "decimal"
+      },
+      {
+        "name": "review_interval",
+        "type": "enum"
+      }
+    ],
+    "evidence": "Synthetic FX observations, price schedule and approved adjustment",
+    "verification_design": "Apply configured quote direction and formula, caps and rounding.",
+    "research_refs": [
+      "R15",
+      "X04",
+      "X05"
+    ],
+    "priority": "P1/P2",
+    "clause_placeholders": [],
+    "context_placeholders": [],
+    "v02_semantic_variants": [],
+    "coverage_status": "retained_v01_candidate_not_refined"
+  },
+  {
+    "rule_id": "EX05",
+    "title": "Supply disruption notification",
+    "domain": "external",
+    "original_clause_template": "The supplier shall provide notice of known disruptions affecting its ability to meet confirmed commitments and submit a proposed recovery plan within the contractually agreed window.",
+    "parameters": [
+      {
+        "name": "notice_hours",
+        "type": "integer"
+      },
+      {
+        "name": "event_scope",
+        "type": "list"
+      },
+      {
+        "name": "recovery_plan_due_hours",
+        "type": "integer"
+      }
+    ],
+    "evidence": "Disruption evidence, correspondence, recovery plan",
+    "verification_design": "Check timestamp and scope; notification does not establish entitlement to relief.",
+    "research_refs": [
+      "R08",
+      "R10"
+    ],
+    "priority": "P1/P2",
+    "clause_placeholders": [],
+    "context_placeholders": [],
+    "v02_semantic_variants": [],
+    "coverage_status": "retained_v01_candidate_not_refined"
+  },
+  {
+    "rule_id": "EX06",
+    "title": "Periodic performance report",
+    "domain": "external",
+    "original_clause_template": "The supplier shall submit the performance report by the agreed due date for each period, with supporting data sufficient to reconcile the defined contractual metrics.",
+    "parameters": [
+      {
+        "name": "report_frequency",
+        "type": "enum"
+      },
+      {
+        "name": "report_due_days",
+        "type": "integer"
+      },
+      {
+        "name": "required_metrics",
+        "type": "list"
+      }
+    ],
+    "evidence": "Performance report, underlying transactions, receipt timestamp",
+    "verification_design": "Check reporting period, required data and submission date.",
+    "research_refs": [
+      "R17",
+      "R10"
+    ],
+    "priority": "P1/P2",
+    "clause_placeholders": [],
+    "context_placeholders": [],
+    "v02_semantic_variants": [],
+    "coverage_status": "retained_v01_candidate_not_refined"
+  }
+]

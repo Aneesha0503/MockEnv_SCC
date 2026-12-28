@@ -1,0 +1,1048 @@
+[
+  {
+    "template_id": "G01",
+    "title": "Master Supply Agreement",
+    "original_template_path_in_v01": "03_scc_templates/contracts/G01_Master_Supply_Agreement.md",
+    "candidate_family_ids": [
+      "GD01",
+      "GD02",
+      "GD03",
+      "GD05",
+      "GD06",
+      "GD07",
+      "EX01"
+    ],
+    "refined_variant_ids": [
+      "GD01-V01",
+      "GD01-V02",
+      "GD05-V01",
+      "GD05-V02",
+      "GD05-V03",
+      "GD06-V01",
+      "GD06-V02",
+      "GD07-V01",
+      "GD07-V02",
+      "GD03-V01",
+      "GD02-V01"
+    ],
+    "required_sections": [
+      "Goods schedule",
+      "contract order and precedence",
+      "agreed term",
+      "acceptance and payment",
+      "quality and warranty",
+      "authorized change"
+    ],
+    "schedule": {
+      "name": "Goods schedule",
+      "columns": [
+        "product_id",
+        "description",
+        "uom",
+        "price_schedule_id",
+        "delivery_basis",
+        "quality_schedule_id"
+      ]
+    },
+    "selection_rule": "Only include explicitly selected, compatible scoped variants; underlying v0.1 candidate clauses are not automatically inserted.",
+    "status": "pilot_content_specified"
+  },
+  {
+    "template_id": "G02",
+    "title": "Direct Material Supply Agreement",
+    "original_template_path_in_v01": "03_scc_templates/contracts/G02_Direct_Material_Supply_Agreement.md",
+    "candidate_family_ids": [
+      "GD01",
+      "GD02",
+      "GD03",
+      "GD05",
+      "GD08",
+      "GD09",
+      "GD10"
+    ],
+    "refined_variant_ids": [
+      "GD01-V01",
+      "GD01-V02",
+      "GD05-V01",
+      "GD05-V02",
+      "GD05-V03",
+      "GD08-V01",
+      "GD08-V02",
+      "GD03-V01",
+      "GD02-V01"
+    ],
+    "required_sections": [
+      "Production specifications",
+      "planning",
+      "lot traceability",
+      "inspection",
+      "change authorization"
+    ],
+    "schedule": {
+      "name": "Part schedule",
+      "columns": [
+        "product_id",
+        "part_revision",
+        "material_grade",
+        "site_id",
+        "lead_time_days",
+        "minimum_order_qty",
+        "certificate_type"
+      ]
+    },
+    "selection_rule": "Only include explicitly selected, compatible scoped variants; underlying v0.1 candidate clauses are not automatically inserted.",
+    "status": "pilot_content_specified"
+  },
+  {
+    "template_id": "G03",
+    "title": "Indirect Material Supply Agreement",
+    "original_template_path_in_v01": "03_scc_templates/contracts/G03_Indirect_Material_Supply_Agreement.md",
+    "candidate_family_ids": [
+      "GD01",
+      "GD02",
+      "GD03",
+      "GD05",
+      "RC03"
+    ],
+    "refined_variant_ids": [
+      "GD01-V01",
+      "GD01-V02",
+      "GD05-V01",
+      "GD05-V02",
+      "GD05-V03",
+      "RC03-V01",
+      "RC03-V02",
+      "RC03-V03",
+      "GD03-V01",
+      "GD02-V01"
+    ],
+    "required_sections": [
+      "Catalogue",
+      "substitutions",
+      "availability",
+      "price",
+      "warranty scope",
+      "approved extras"
+    ],
+    "schedule": {
+      "name": "Catalogue",
+      "columns": [
+        "sku_id",
+        "description",
+        "uom",
+        "unit_price",
+        "currency",
+        "valid_from",
+        "valid_to",
+        "warranty_scope"
+      ]
+    },
+    "selection_rule": "Only include explicitly selected, compatible scoped variants; underlying v0.1 candidate clauses are not automatically inserted.",
+    "status": "candidate_template_not_pilot_validated"
+  },
+  {
+    "template_id": "G04",
+    "title": "Long-Term Supply Agreement",
+    "original_template_path_in_v01": "03_scc_templates/contracts/G04_Long_Term_Supply_Agreement.md",
+    "candidate_family_ids": [
+      "GD01",
+      "GD02",
+      "GD03",
+      "GD04",
+      "GD06",
+      "RC07",
+      "RC08"
+    ],
+    "refined_variant_ids": [
+      "GD01-V01",
+      "GD01-V02",
+      "GD06-V01",
+      "GD06-V02",
+      "RC07-V01",
+      "RC07-V02",
+      "RC08-V01",
+      "GD03-V01",
+      "GD02-V01"
+    ],
+    "required_sections": [
+      "Commitment period",
+      "forecast vs firm release",
+      "capacity",
+      "pricing review",
+      "supply continuity"
+    ],
+    "schedule": {
+      "name": "Planning and prices",
+      "columns": [
+        "product_id",
+        "period",
+        "forecast_qty",
+        "firm_qty",
+        "capacity_qty",
+        "price_schedule_id"
+      ]
+    },
+    "selection_rule": "Only include explicitly selected, compatible scoped variants; underlying v0.1 candidate clauses are not automatically inserted.",
+    "status": "candidate_template_not_pilot_validated"
+  },
+  {
+    "template_id": "G05",
+    "title": "Equipment Purchase Agreement",
+    "original_template_path_in_v01": "03_scc_templates/contracts/G05_Equipment_Purchase_Agreement.md",
+    "candidate_family_ids": [
+      "GD01",
+      "GD02",
+      "GD05",
+      "SV10",
+      "RC03",
+      "RC04"
+    ],
+    "refined_variant_ids": [
+      "GD01-V01",
+      "GD01-V02",
+      "GD05-V01",
+      "GD05-V02",
+      "GD05-V03",
+      "RC03-V01",
+      "RC03-V02",
+      "RC03-V03",
+      "RC04-V01",
+      "GD02-V01",
+      "SV10-V01"
+    ],
+    "required_sections": [
+      "Equipment scope",
+      "delivery",
+      "installation",
+      "acceptance test",
+      "commissioning",
+      "warranty",
+      "handover"
+    ],
+    "schedule": {
+      "name": "Equipment schedule",
+      "columns": [
+        "asset_id",
+        "model",
+        "serial_number",
+        "site_id",
+        "install_due",
+        "acceptance_criteria",
+        "warranty_months"
+      ]
+    },
+    "selection_rule": "Only include explicitly selected, compatible scoped variants; underlying v0.1 candidate clauses are not automatically inserted.",
+    "status": "pilot_content_specified"
+  },
+  {
+    "template_id": "G06",
+    "title": "Supplier Quality Assurance Agreement",
+    "original_template_path_in_v01": "03_scc_templates/contracts/G06_Supplier_Quality_Assurance_Agreement.md",
+    "candidate_family_ids": [
+      "GD05",
+      "GD06",
+      "GD07",
+      "GD08",
+      "GD09",
+      "GD10",
+      "EX01"
+    ],
+    "refined_variant_ids": [
+      "GD05-V01",
+      "GD05-V02",
+      "GD05-V03",
+      "GD06-V01",
+      "GD06-V02",
+      "GD07-V01",
+      "GD07-V02",
+      "GD08-V01",
+      "GD08-V02"
+    ],
+    "required_sections": [
+      "Product specification",
+      "lot records",
+      "inspections",
+      "deviations",
+      "corrective action",
+      "supplier attribution"
+    ],
+    "schedule": {
+      "name": "Quality schedule",
+      "columns": [
+        "product_id",
+        "revision",
+        "inspection_plan_id",
+        "certificate_type",
+        "defect_threshold",
+        "disposition_requirement"
+      ]
+    },
+    "selection_rule": "Only include explicitly selected, compatible scoped variants; underlying v0.1 candidate clauses are not automatically inserted.",
+    "status": "pilot_content_specified"
+  },
+  {
+    "template_id": "G07",
+    "title": "Supplier Logistics Agreement",
+    "original_template_path_in_v01": "03_scc_templates/contracts/G07_Supplier_Logistics_Agreement.md",
+    "candidate_family_ids": [
+      "GD02",
+      "GD03",
+      "GD04",
+      "EX05",
+      "EX06"
+    ],
+    "refined_variant_ids": [
+      "GD03-V01",
+      "GD02-V01"
+    ],
+    "required_sections": [
+      "Call-off and schedule",
+      "delivery convention",
+      "packaging",
+      "transport handoff",
+      "documentation",
+      "escalation"
+    ],
+    "schedule": {
+      "name": "Logistics schedule",
+      "columns": [
+        "site_id",
+        "product_id",
+        "delivery_point",
+        "incoterm",
+        "lead_time_days",
+        "packaging_requirement"
+      ]
+    },
+    "selection_rule": "Only include explicitly selected, compatible scoped variants; underlying v0.1 candidate clauses are not automatically inserted.",
+    "status": "candidate_template_not_pilot_validated"
+  },
+  {
+    "template_id": "G08",
+    "title": "Tooling Agreement",
+    "original_template_path_in_v01": "03_scc_templates/contracts/G08_Tooling_Agreement.md",
+    "candidate_family_ids": [
+      "GD01",
+      "GD05",
+      "SV10",
+      "RC03"
+    ],
+    "refined_variant_ids": [
+      "GD01-V01",
+      "GD01-V02",
+      "GD05-V01",
+      "GD05-V02",
+      "GD05-V03",
+      "RC03-V01",
+      "RC03-V02",
+      "RC03-V03",
+      "SV10-V01"
+    ],
+    "required_sections": [
+      "Tool identification",
+      "ownership and custody",
+      "acceptance",
+      "permitted use",
+      "maintenance",
+      "return"
+    ],
+    "schedule": {
+      "name": "Tool register",
+      "columns": [
+        "tool_id",
+        "owner_id",
+        "custodian_id",
+        "location",
+        "acceptance_date",
+        "maintenance_frequency",
+        "return_condition"
+      ]
+    },
+    "selection_rule": "Only include explicitly selected, compatible scoped variants; underlying v0.1 candidate clauses are not automatically inserted.",
+    "status": "candidate_template_not_pilot_validated"
+  },
+  {
+    "template_id": "S01",
+    "title": "Master Services Agreement",
+    "original_template_path_in_v01": "03_scc_templates/contracts/S01_Master_Services_Agreement.md",
+    "candidate_family_ids": [
+      "SV09",
+      "SV10",
+      "EX06"
+    ],
+    "refined_variant_ids": [
+      "SV10-V01"
+    ],
+    "required_sections": [
+      "SOW incorporation",
+      "service obligations",
+      "charges",
+      "acceptance",
+      "approval",
+      "change",
+      "term"
+    ],
+    "schedule": {
+      "name": "Service engagement",
+      "columns": [
+        "sow_id",
+        "service_category",
+        "pricing_model",
+        "site_id",
+        "acceptance_authority",
+        "rate_card_id"
+      ]
+    },
+    "selection_rule": "Only include explicitly selected, compatible scoped variants; underlying v0.1 candidate clauses are not automatically inserted.",
+    "status": "pilot_content_specified"
+  },
+  {
+    "template_id": "S02",
+    "title": "Statement of Work",
+    "original_template_path_in_v01": "03_scc_templates/contracts/S02_Statement_of_Work.md",
+    "candidate_family_ids": [
+      "SV03",
+      "SV07",
+      "SV08",
+      "SV09",
+      "SV10"
+    ],
+    "refined_variant_ids": [
+      "SV07-V01",
+      "SV07-V02",
+      "SV10-V01"
+    ],
+    "required_sections": [
+      "Objectives",
+      "activities in/out of scope",
+      "asset population",
+      "deliverables",
+      "dependencies",
+      "sign-off"
+    ],
+    "schedule": {
+      "name": "Deliverable schedule",
+      "columns": [
+        "deliverable_id",
+        "asset_id",
+        "activity_code",
+        "due_date",
+        "acceptance_criteria",
+        "pricing_model"
+      ]
+    },
+    "selection_rule": "Only include explicitly selected, compatible scoped variants; underlying v0.1 candidate clauses are not automatically inserted.",
+    "status": "pilot_content_specified"
+  },
+  {
+    "template_id": "S03",
+    "title": "Service Level Agreement",
+    "original_template_path_in_v01": "03_scc_templates/contracts/S03_Service_Level_Agreement.md",
+    "candidate_family_ids": [
+      "SV04",
+      "SV05",
+      "SV06",
+      "RC06",
+      "EX06"
+    ],
+    "refined_variant_ids": [
+      "SV06-V01",
+      "SV06-V02",
+      "RC06-V01"
+    ],
+    "required_sections": [
+      "Metric definition",
+      "calendars",
+      "exclusions",
+      "data owners",
+      "review periods",
+      "credit bands",
+      "dispute handling"
+    ],
+    "schedule": {
+      "name": "KPI schedule",
+      "columns": [
+        "metric_id",
+        "target",
+        "unit",
+        "period",
+        "measurement_source",
+        "exclusions",
+        "credit_band",
+        "cap"
+      ]
+    },
+    "selection_rule": "Only include explicitly selected, compatible scoped variants; underlying v0.1 candidate clauses are not automatically inserted.",
+    "status": "pilot_content_specified"
+  },
+  {
+    "template_id": "S04",
+    "title": "Comprehensive Maintenance Contract",
+    "original_template_path_in_v01": "03_scc_templates/contracts/S04_Comprehensive_Maintenance_Contract.md",
+    "candidate_family_ids": [
+      "SV03",
+      "SV04",
+      "SV05",
+      "SV06",
+      "SV08",
+      "SV09",
+      "RC04"
+    ],
+    "refined_variant_ids": [
+      "SV06-V01",
+      "SV06-V02",
+      "RC04-V01"
+    ],
+    "required_sections": [
+      "Asset list",
+      "included labor/parts",
+      "PM visits",
+      "breakdown",
+      "spare exclusions",
+      "service record",
+      "fee",
+      "renewal"
+    ],
+    "schedule": {
+      "name": "Covered assets",
+      "columns": [
+        "asset_id",
+        "site_id",
+        "pm_interval",
+        "covered_parts",
+        "excluded_parts",
+        "annual_fee",
+        "currency"
+      ]
+    },
+    "selection_rule": "Only include explicitly selected, compatible scoped variants; underlying v0.1 candidate clauses are not automatically inserted.",
+    "status": "candidate_template_not_pilot_validated"
+  },
+  {
+    "template_id": "S05",
+    "title": "Non-Comprehensive Maintenance Contract",
+    "original_template_path_in_v01": "03_scc_templates/contracts/S05_Non_Comprehensive_Maintenance_Contract.md",
+    "candidate_family_ids": [
+      "SV01",
+      "SV02",
+      "SV03",
+      "SV04",
+      "SV09"
+    ],
+    "refined_variant_ids": [
+      "SV01-V01",
+      "SV01-V02",
+      "SV02-V01",
+      "SV02-V02"
+    ],
+    "required_sections": [
+      "Covered work",
+      "labor",
+      "visits",
+      "breakdown",
+      "excluded spares",
+      "prior approval",
+      "payment certification"
+    ],
+    "schedule": {
+      "name": "Maintenance rates",
+      "columns": [
+        "asset_class",
+        "activity_code",
+        "rate",
+        "uom",
+        "spares_basis",
+        "approval_required"
+      ]
+    },
+    "selection_rule": "Only include explicitly selected, compatible scoped variants; underlying v0.1 candidate clauses are not automatically inserted.",
+    "status": "pilot_content_specified"
+  },
+  {
+    "template_id": "S06",
+    "title": "Time and Materials Services Agreement",
+    "original_template_path_in_v01": "03_scc_templates/contracts/S06_Time_and_Materials_Services_Agreement.md",
+    "candidate_family_ids": [
+      "SV01",
+      "SV02",
+      "SV07",
+      "SV08",
+      "SV09"
+    ],
+    "refined_variant_ids": [
+      "SV01-V01",
+      "SV01-V02",
+      "SV02-V01",
+      "SV02-V02",
+      "SV07-V01",
+      "SV07-V02"
+    ],
+    "required_sections": [
+      "Billable activities",
+      "roles",
+      "time approval",
+      "substitutions",
+      "off-site",
+      "overtime",
+      "exclusions",
+      "invoice evidence"
+    ],
+    "schedule": {
+      "name": "Rate and eligibility table",
+      "columns": [
+        "role_code",
+        "activity_code",
+        "rate",
+        "uom",
+        "approval_gate",
+        "overtime_rule"
+      ]
+    },
+    "selection_rule": "Only include explicitly selected, compatible scoped variants; underlying v0.1 candidate clauses are not automatically inserted.",
+    "status": "pilot_content_specified"
+  },
+  {
+    "template_id": "S07",
+    "title": "Fixed-Price Services Agreement",
+    "original_template_path_in_v01": "03_scc_templates/contracts/S07_Fixed_Price_Services_Agreement.md",
+    "candidate_family_ids": [
+      "SV09",
+      "SV10"
+    ],
+    "refined_variant_ids": [
+      "SV10-V01"
+    ],
+    "required_sections": [
+      "Deliverables and dependencies",
+      "fixed fee",
+      "milestone acceptance",
+      "change control",
+      "payment gates"
+    ],
+    "schedule": {
+      "name": "Milestone schedule",
+      "columns": [
+        "milestone_id",
+        "deliverable_id",
+        "acceptance_criteria",
+        "target_date",
+        "fee",
+        "currency"
+      ]
+    },
+    "selection_rule": "Only include explicitly selected, compatible scoped variants; underlying v0.1 candidate clauses are not automatically inserted.",
+    "status": "candidate_template_not_pilot_validated"
+  },
+  {
+    "template_id": "S08",
+    "title": "Manpower Services Agreement",
+    "original_template_path_in_v01": "03_scc_templates/contracts/S08_Manpower_Services_Agreement.md",
+    "candidate_family_ids": [
+      "SV01",
+      "SV02",
+      "SV07",
+      "SV08",
+      "SV09"
+    ],
+    "refined_variant_ids": [
+      "SV01-V01",
+      "SV01-V02",
+      "SV02-V01",
+      "SV02-V02",
+      "SV07-V01",
+      "SV07-V02"
+    ],
+    "required_sections": [
+      "Roles and shifts",
+      "attendance",
+      "skill levels",
+      "substitute approval",
+      "time approval",
+      "billed rates"
+    ],
+    "schedule": {
+      "name": "Coverage roster",
+      "columns": [
+        "site_id",
+        "role_code",
+        "shift_id",
+        "minimum_count",
+        "qualification_type",
+        "rate_card_id"
+      ]
+    },
+    "selection_rule": "Only include explicitly selected, compatible scoped variants; underlying v0.1 candidate clauses are not automatically inserted.",
+    "status": "candidate_template_not_pilot_validated"
+  },
+  {
+    "template_id": "C01",
+    "title": "Product and Pricing Schedule",
+    "original_template_path_in_v01": "03_scc_templates/contracts/C01_Product_and_Pricing_Schedule.md",
+    "candidate_family_ids": [
+      "GD01",
+      "GD02",
+      "RC07"
+    ],
+    "refined_variant_ids": [
+      "GD01-V01",
+      "GD01-V02",
+      "RC07-V01",
+      "RC07-V02",
+      "GD02-V01"
+    ],
+    "required_sections": [
+      "Parent agreement",
+      "product/part/UOM",
+      "rate currency",
+      "validity",
+      "price basis",
+      "approval"
+    ],
+    "schedule": {
+      "name": "Price schedule",
+      "columns": [
+        "product_id",
+        "part_revision",
+        "uom",
+        "unit_price",
+        "currency",
+        "valid_from",
+        "valid_to",
+        "price_basis_event"
+      ]
+    },
+    "selection_rule": "Only include explicitly selected, compatible scoped variants; underlying v0.1 candidate clauses are not automatically inserted.",
+    "status": "pilot_content_specified"
+  },
+  {
+    "template_id": "C02",
+    "title": "Service Rate Card",
+    "original_template_path_in_v01": "03_scc_templates/contracts/C02_Service_Rate_Card.md",
+    "candidate_family_ids": [
+      "SV01",
+      "SV02",
+      "SV09"
+    ],
+    "refined_variant_ids": [
+      "SV01-V01",
+      "SV01-V02",
+      "SV02-V01",
+      "SV02-V02"
+    ],
+    "required_sections": [
+      "Service role",
+      "activity",
+      "UOM",
+      "currency",
+      "overtime",
+      "validity",
+      "authorizers"
+    ],
+    "schedule": {
+      "name": "Rate card",
+      "columns": [
+        "role_code",
+        "activity_code",
+        "rate",
+        "uom",
+        "currency",
+        "valid_from",
+        "valid_to",
+        "overtime_rule"
+      ]
+    },
+    "selection_rule": "Only include explicitly selected, compatible scoped variants; underlying v0.1 candidate clauses are not automatically inserted.",
+    "status": "pilot_content_specified"
+  },
+  {
+    "template_id": "C03",
+    "title": "Volume Rebate Agreement",
+    "original_template_path_in_v01": "03_scc_templates/contracts/C03_Volume_Rebate_Agreement.md",
+    "candidate_family_ids": [
+      "RC01",
+      "RC02",
+      "RC10"
+    ],
+    "refined_variant_ids": [
+      "RC01-V01",
+      "RC01-V02",
+      "RC01-V03",
+      "RC02-V01",
+      "RC02-V02",
+      "RC10-V01",
+      "RC10-V02"
+    ],
+    "required_sections": [
+      "Period and eligible spend",
+      "exclusions",
+      "tier formula",
+      "settlement type and due date"
+    ],
+    "schedule": {
+      "name": "Rebate tiers",
+      "columns": [
+        "lower_inclusive",
+        "upper_exclusive",
+        "rate_pct",
+        "calculation_method",
+        "eligible_scope"
+      ]
+    },
+    "selection_rule": "Only include explicitly selected, compatible scoped variants; underlying v0.1 candidate clauses are not automatically inserted.",
+    "status": "pilot_content_specified"
+  },
+  {
+    "template_id": "C04",
+    "title": "Price Adjustment Agreement",
+    "original_template_path_in_v01": "03_scc_templates/contracts/C04_Price_Adjustment_Agreement.md",
+    "candidate_family_ids": [
+      "RC07",
+      "RC08",
+      "EX03",
+      "EX04"
+    ],
+    "refined_variant_ids": [
+      "RC07-V01",
+      "RC07-V02",
+      "RC08-V01"
+    ],
+    "required_sections": [
+      "Base date and amount",
+      "index observation",
+      "weight",
+      "caps",
+      "review",
+      "approval",
+      "effective date"
+    ],
+    "schedule": {
+      "name": "Adjustment schedule",
+      "columns": [
+        "product_id",
+        "index_id",
+        "base_index",
+        "base_price",
+        "weight_pct",
+        "cap_pct",
+        "review_date"
+      ]
+    },
+    "selection_rule": "Only include explicitly selected, compatible scoped variants; underlying v0.1 candidate clauses are not automatically inserted.",
+    "status": "candidate_template_not_pilot_validated"
+  },
+  {
+    "template_id": "C05",
+    "title": "Warranty and Cost Recovery Agreement",
+    "original_template_path_in_v01": "03_scc_templates/contracts/C05_Warranty_and_Cost_Recovery_Agreement.md",
+    "candidate_family_ids": [
+      "RC03",
+      "RC04",
+      "RC05",
+      "RC10"
+    ],
+    "refined_variant_ids": [
+      "RC03-V01",
+      "RC03-V02",
+      "RC03-V03",
+      "RC04-V01",
+      "RC10-V01",
+      "RC10-V02"
+    ],
+    "required_sections": [
+      "Coverage events",
+      "scope",
+      "exclusions",
+      "attribution",
+      "notice",
+      "claim approval",
+      "capped remedy",
+      "closure"
+    ],
+    "schedule": {
+      "name": "Warranty matrix",
+      "columns": [
+        "asset_or_product_id",
+        "start_event",
+        "duration_months",
+        "covered_causes",
+        "exclusions",
+        "remedy_type",
+        "notice_days"
+      ]
+    },
+    "selection_rule": "Only include explicitly selected, compatible scoped variants; underlying v0.1 candidate clauses are not automatically inserted.",
+    "status": "pilot_content_specified"
+  },
+  {
+    "template_id": "C06",
+    "title": "Discount and Incentive Agreement",
+    "original_template_path_in_v01": "03_scc_templates/contracts/C06_Discount_and_Incentive_Agreement.md",
+    "candidate_family_ids": [
+      "RC09",
+      "RC10"
+    ],
+    "refined_variant_ids": [
+      "RC10-V01",
+      "RC10-V02"
+    ],
+    "required_sections": [
+      "Discount eligibility",
+      "net base",
+      "rate",
+      "settlement",
+      "non-stacking",
+      "measurement"
+    ],
+    "schedule": {
+      "name": "Discount schedule",
+      "columns": [
+        "discount_id",
+        "type",
+        "eligibility_condition",
+        "eligible_scope",
+        "rate_pct",
+        "valid_from",
+        "valid_to"
+      ]
+    },
+    "selection_rule": "Only include explicitly selected, compatible scoped variants; underlying v0.1 candidate clauses are not automatically inserted.",
+    "status": "candidate_template_not_pilot_validated"
+  },
+  {
+    "template_id": "L01",
+    "title": "Contract Amendment",
+    "original_template_path_in_v01": "03_scc_templates/contracts/L01_Contract_Amendment.md",
+    "candidate_family_ids": [
+      "RC07"
+    ],
+    "refined_variant_ids": [
+      "RC07-V01",
+      "RC07-V02"
+    ],
+    "required_sections": [
+      "Original agreement/version",
+      "changed clauses/schedules",
+      "effective date",
+      "transaction applicability",
+      "untouched terms",
+      "approval"
+    ],
+    "schedule": {
+      "name": "Amendment details",
+      "columns": [
+        "amended_clause_ref",
+        "prior_value",
+        "new_value",
+        "applicability_event",
+        "effective_from"
+      ]
+    },
+    "selection_rule": "Only include explicitly selected, compatible scoped variants; underlying v0.1 candidate clauses are not automatically inserted.",
+    "status": "pilot_content_specified"
+  },
+  {
+    "template_id": "L02",
+    "title": "Contract Renewal Agreement",
+    "original_template_path_in_v01": "03_scc_templates/contracts/L02_Contract_Renewal_Agreement.md",
+    "candidate_family_ids": [
+      "RC07"
+    ],
+    "refined_variant_ids": [
+      "RC07-V01",
+      "RC07-V02"
+    ],
+    "required_sections": [
+      "Parent contract",
+      "previous end date",
+      "renewed dates",
+      "carryover and replaced terms",
+      "approval"
+    ],
+    "schedule": {
+      "name": "Renewed items",
+      "columns": [
+        "clause_ref",
+        "carry_forward",
+        "prior_value",
+        "new_value",
+        "effective_from"
+      ]
+    },
+    "selection_rule": "Only include explicitly selected, compatible scoped variants; underlying v0.1 candidate clauses are not automatically inserted.",
+    "status": "candidate_template_not_pilot_validated"
+  },
+  {
+    "template_id": "L03",
+    "title": "Technical Change Agreement",
+    "original_template_path_in_v01": "03_scc_templates/contracts/L03_Technical_Change_Agreement.md",
+    "candidate_family_ids": [
+      "GD05",
+      "GD08",
+      "SV09",
+      "RC07"
+    ],
+    "refined_variant_ids": [
+      "GD05-V01",
+      "GD05-V02",
+      "GD05-V03",
+      "GD08-V01",
+      "GD08-V02",
+      "RC07-V01",
+      "RC07-V02"
+    ],
+    "required_sections": [
+      "Change reason",
+      "revision",
+      "impacted products/assets",
+      "acceptance",
+      "commercial impact",
+      "cutover"
+    ],
+    "schedule": {
+      "name": "Technical change",
+      "columns": [
+        "change_id",
+        "product_or_asset_id",
+        "from_revision",
+        "to_revision",
+        "approval_status",
+        "effective_date"
+      ]
+    },
+    "selection_rule": "Only include explicitly selected, compatible scoped variants; underlying v0.1 candidate clauses are not automatically inserted.",
+    "status": "candidate_template_not_pilot_validated"
+  },
+  {
+    "template_id": "L04",
+    "title": "Supplier Compliance Declaration",
+    "original_template_path_in_v01": "03_scc_templates/contracts/L04_Supplier_Compliance_Declaration.md",
+    "candidate_family_ids": [
+      "EX01",
+      "EX02",
+      "EX05",
+      "EX06"
+    ],
+    "refined_variant_ids": [],
+    "required_sections": [
+      "Declarant",
+      "certificates",
+      "scope",
+      "validity",
+      "change notice",
+      "buyer review"
+    ],
+    "schedule": {
+      "name": "Certificate schedule",
+      "columns": [
+        "certificate_id",
+        "certificate_type",
+        "issuing_body",
+        "site_id",
+        "expiry_date",
+        "document_ref"
+      ]
+    },
+    "selection_rule": "Only include explicitly selected, compatible scoped variants; underlying v0.1 candidate clauses are not automatically inserted.",
+    "status": "candidate_template_not_pilot_validated"
+  }
+]

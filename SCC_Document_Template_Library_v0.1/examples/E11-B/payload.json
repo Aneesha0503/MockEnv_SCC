@@ -1,0 +1,50 @@
+{
+  "fields": {
+    "issuer_name": "Northfield Components",
+    "buyer_name": "Meridian Industrial Systems",
+    "supplier_name": "Northfield Components",
+    "buyer_address": "Plant A, Industrial Estate",
+    "supplier_address": "Unit 7, Engineering Park",
+    "invoice_id": "INV-2026-0715",
+    "supplier_id": "SYN-COMP-01",
+    "contract_id": "G-MSA",
+    "po_id": "PO-2026-0701",
+    "invoice_date": "15 Jul 2026",
+    "currency": "INR",
+    "billing_model": "Goods",
+    "net_total": "2,500,000.00",
+    "tax_total": "0.00",
+    "gross_total": "2,500,000.00",
+    "delivery_reference": "GRN-2026-0714",
+    "record_status": "Submitted"
+  },
+  "sections": {
+    "remarks": [
+      "Invoice issued for delivered goods."
+    ]
+  },
+  "tables": {
+    "lines": [
+      {
+        "invoice_line_id": "10",
+        "po_line_id": "10",
+        "product_or_activity_id": "BRG-A100 / R2",
+        "quantity": "600",
+        "uom": "EA",
+        "unit_rate": "2,500.00",
+        "net_amount": "1,500,000.00",
+        "tax_amount": "0.00"
+      },
+      {
+        "invoice_line_id": "20",
+        "po_line_id": "20",
+        "product_or_activity_id": "BRG-A100 / R2",
+        "quantity": "400",
+        "uom": "EA",
+        "unit_rate": "2,500.00",
+        "net_amount": "1,000,000.00",
+        "tax_amount": "0.00"
+      }
+    ]
+  }
+}

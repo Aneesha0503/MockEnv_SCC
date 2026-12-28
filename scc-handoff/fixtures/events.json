@@ -1,0 +1,121 @@
+[
+  {
+    "key": "invoice-1002",
+    "stage": 2,
+    "event_type": "CREATE_INVOICE",
+    "due_at": "2026-12-20T09:00:00Z",
+    "payload": {
+      "id": "INV-1002",
+      "po_id": "PO-1002",
+      "invoice_on": "2026-12-20",
+      "received_on": "2026-12-20",
+      "quantity": "1000",
+      "unit_price": "2500.00",
+      "submission_channel": "EMAIL"
+    }
+  },
+  {
+    "key": "replacement-20",
+    "stage": 2,
+    "event_type": "ACCEPT_REPLACEMENT",
+    "due_at": "2026-12-20T12:00:00Z",
+    "payload": {
+      "receipt_id": "GR-1003",
+      "request_id": "RR-1002",
+      "quantity": "20"
+    }
+  },
+  {
+    "key": "replacement-30",
+    "stage": 2,
+    "event_type": "ACCEPT_REPLACEMENT",
+    "due_at": "2026-12-29T09:00:00Z",
+    "payload": {
+      "receipt_id": "GR-1004",
+      "request_id": "RR-1002",
+      "quantity": "30"
+    }
+  },
+  {
+    "key": "add-service-evidence",
+    "stage": 3,
+    "event_type": "ADD_SERVICE_APPROVALS",
+    "due_at": "2026-12-20T13:00:00Z",
+    "payload": {
+      "work_order_id": "WO-001",
+      "approvals": [
+        {
+          "id": "TE-0201",
+          "assignment_id": "ASS-006",
+          "work_on": "2026-11-23",
+          "hours": "8.00",
+          "kind": "SUBSTITUTE"
+        },
+        {
+          "id": "TE-0202",
+          "assignment_id": "ASS-006",
+          "work_on": "2026-11-24",
+          "hours": "8.00",
+          "kind": "SUBSTITUTE"
+        },
+        {
+          "id": "TE-0203",
+          "assignment_id": "ASS-001",
+          "work_on": "2026-11-25",
+          "hours": "8.00",
+          "kind": "OFFSITE"
+        }
+      ]
+    }
+  },
+  {
+    "key": "rebate-claim-approve",
+    "stage": 4,
+    "event_type": "CREATE_APPROVED_CLAIM",
+    "due_at": "2026-12-21T09:00:00Z",
+    "payload": {
+      "id": "CLM-3002",
+      "contract_version_id": "CV-005",
+      "supplier_id": "SUP-003",
+      "period_from": "2025-01-01",
+      "period_to": "2026-01-01",
+      "claimed_amount": "200000.00",
+      "approved_amount": "180000.00"
+    }
+  },
+  {
+    "key": "rebate-settlement",
+    "stage": 4,
+    "event_type": "AGREE_SETTLEMENT",
+    "due_at": "2026-12-22T09:00:00Z",
+    "payload": {
+      "id": "SET-3002",
+      "claim_id": "CLM-3002",
+      "amount": "150000.00"
+    }
+  },
+  {
+    "key": "rebate-issue-credit",
+    "stage": 4,
+    "event_type": "ISSUE_CREDIT",
+    "due_at": "2026-12-23T09:00:00Z",
+    "payload": {
+      "id": "CR-3002",
+      "settlement_id": "SET-3002",
+      "supplier_id": "SUP-003",
+      "amount": "150000.00"
+    }
+  },
+  {
+    "key": "rebate-apply-credit",
+    "stage": 4,
+    "event_type": "APPLY_CREDIT",
+    "due_at": "2026-12-24T09:00:00Z",
+    "payload": {
+      "id": "CA-3002",
+      "credit_id": "CR-3002",
+      "invoice_id": "INV-3013",
+      "amount": "120000.00"
+    }
+  }
+]

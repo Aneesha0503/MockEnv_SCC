@@ -1,0 +1,10 @@
+{
+  "templates": 82,
+  "unique_profile_ids": 51,
+  "contract_templates": 47,
+  "evidence_templates": 35,
+  "template_marker_and_table_checks_passed": 82,
+  "layout_binder_positive_cases_passed": 82,
+  "empty_input_rejected": 82,
+  "scope": "Native package readability, SHA-256, marker/manifest equality, heading anchors, repeat row structures, optional removal, two-row fill, rejection of empty input. No semantic/financial/contract decision or legal validation."
+}

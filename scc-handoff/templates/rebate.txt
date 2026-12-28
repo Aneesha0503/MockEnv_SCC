@@ -1,0 +1,17 @@
+# STEEL SUPPLY AND VOLUME REBATE AGREEMENT
+Synthetic agreement — for testing only
+Agreement: $contract_id | Version: $version_id | Executed: $date
+Buyer: $buyer | Supplier: $supplier
+Effective: $effective_from to $effective_to (end exclusive).
+
+## 1. Supply
+Supplier supplies automotive-grade steel under requested purchase orders, subject to physical receipt and quality acceptance. Schedule A identifies the item and rate.
+## 2. Commercial price
+Item: $item_id | Unit: $uom | INR per unit: $unit_price
+## 3. Retrospective rebate
+A retrospective rebate of $rate applies to $basis. Eligibility period: $period_from inclusive to $period_to exclusive. An invoiced but unpaid line is not eligible until paid within the period. Apply credits or returns affecting eligible spend only once and exclude taxes and noneligible items.
+## 4. Reconciliation and payment
+The parties reconcile eligible spend after the period. Settlement is due by $due_on. Partial settlement does not waive the balance absent a separate written agreement. A credit note is issued as an instrument; realization occurs when it is applied to an invoice or otherwise settled with evidence.
+## 5. Record retention
+Maintain invoice, payment allocation and credit application history supporting the calculation. Claims, agreed settlement and posted adjustment are separate records.
+Synthetic signature block; no genuine authorization.

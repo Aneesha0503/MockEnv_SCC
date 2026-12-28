@@ -1,0 +1,114 @@
+{
+  "pack_id": "PK-EQUIPMENT-KAW",
+  "pack_type": "EQUIPMENT",
+  "currency": "INR",
+  "timezone": "Asia/Kolkata",
+  "issuer_name": "Kaveri Auto Works Private Limited",
+  "buyer": {
+    "party_id": "KAW-BUY-01",
+    "legal_name": "Kaveri Auto Works Private Limited",
+    "address": "Plot 14, Industrial Estate, Hosur, Tamil Nadu 635126, India"
+  },
+  "supplier": {
+    "party_id": "SUP-HELIOS-03",
+    "legal_name": "Helios Industrial Drives Private Limited",
+    "address": "19 Guindy Industrial Estate, Chennai, Tamil Nadu 600032, India"
+  },
+  "buyer_signatory": {
+    "name": "Karthik Subramanian",
+    "designation": "General Manager, Capital Projects",
+    "decision_date": "2025-01-01",
+    "status": "Approved"
+  },
+  "supplier_signatory": {
+    "name": "Deepak Rao",
+    "designation": "Regional Sales Director",
+    "decision_date": "2025-01-01",
+    "status": "Approved"
+  },
+  "sites": [
+    {"site_id": "PLANT-A", "name": "Hosur Central Assembly Plant"}
+  ],
+  "equipment_assets": [
+    {
+      "asset_id": "MOTOR-HD-0045",
+      "model": "HD-450kW-IE4",
+      "serial_number": "HD450-25-0045",
+      "site_id": "PLANT-A",
+      "install_due": "2025-03-20",
+      "acceptance_criteria": "72-hour continuous load run, thermal & vibration within IEC limits",
+      "warranty_months": 24
+    }
+  ],
+  "term": {
+    "effective_from": "2025-01-01",
+    "effective_to_exclusive": "2027-01-01"
+  },
+  "documents": [
+    {
+      "doc_id": "W-PURCHASE",
+      "profile_id": "G05",
+      "template_id": "G05-B",
+      "revision": "1.0",
+      "parent_doc_id": null,
+      "approval_status": "Approved",
+      "issued_on": "2025-01-01",
+      "effective_from": "2025-01-01",
+      "effective_to_exclusive": "2027-01-01",
+      "clauses": []
+    },
+    {
+      "doc_id": "W-WARRANTY",
+      "profile_id": "C05",
+      "template_id": "C05-B",
+      "revision": "1.0",
+      "parent_doc_id": "W-PURCHASE",
+      "approval_status": "Approved",
+      "issued_on": "2025-01-01",
+      "effective_from": "2025-01-01",
+      "effective_to_exclusive": "2027-01-01",
+      "clauses": [
+        {
+          "clause_instance_id": "PK-EQUIPMENT-CL01",
+          "variant_id": "RC03-V01",
+          "scope": "MOTOR-HD-0045 commissioning-based",
+          "parameters": {"warranty_months": 24, "notice_days": 15}
+        },
+        {
+          "clause_instance_id": "PK-EQUIPMENT-CL02",
+          "variant_id": "RC04-V01",
+          "scope": "approved repair or accepted replacement",
+          "parameters": {"remedy_days": 20}
+        },
+        {
+          "clause_instance_id": "PK-EQUIPMENT-CL03",
+          "variant_id": "RC10-V01",
+          "scope": "only if a separate monetary settlement is approved",
+          "parameters": {"currency": "INR"}
+        }
+      ]
+    }
+  ],
+  "schedules": {
+    "warranty": {
+      "asset_id": "MOTOR-HD-0045",
+      "start_event": "COMMISSIONING",
+      "commissioning_ref": "To be evidenced by executed Commissioning Certificate",
+      "commissioned_on": "2025-04-01",
+      "warranty_months": 24,
+      "notice_days": 15,
+      "remedy_days": 20,
+      "remedy_type": "REPAIR_OR_REPLACE",
+      "covered_causes": ["verified supplier manufacturing defect"],
+      "excluded_causes": ["unauthorized modification", "misuse", "prescribed maintenance failure"],
+      "remedies": [
+        {
+          "remedy_type": "Approved repair or replacement",
+          "approval_role": "Plant Reliability Head",
+          "completion_basis": "Restored rated operation within 20 calendar days of acknowledgment",
+          "closure_evidence": "Signed post-remedy acceptance test record"
+        }
+      ]
+    }
+  }
+}

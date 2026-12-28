@@ -1,0 +1,6 @@
+# APPROVED TIMESHEET REGISTER
+$title | $date
+Work order: $work_order_id
+Approved hours recorded: $approved_hours
+## Entries (Entry | Resource | Work date | Hours | Status)
+$entry_lines

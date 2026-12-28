@@ -1,0 +1,4641 @@
+[
+  {
+    "stage": 1,
+    "table": "control.template_versions",
+    "values": {
+      "id": "TV-supply-1",
+      "template_key": "supply",
+      "version": 1,
+      "content": {
+        "read_template_file": "supply.txt"
+      }
+    }
+  },
+  {
+    "stage": 1,
+    "table": "control.template_versions",
+    "values": {
+      "id": "TV-amendment-1",
+      "template_key": "amendment",
+      "version": 1,
+      "content": {
+        "read_template_file": "amendment.txt"
+      }
+    }
+  },
+  {
+    "stage": 1,
+    "table": "control.template_versions",
+    "values": {
+      "id": "TV-purchase_order-1",
+      "template_key": "purchase_order",
+      "version": 1,
+      "content": {
+        "read_template_file": "purchase_order.txt"
+      }
+    }
+  },
+  {
+    "stage": 1,
+    "table": "control.template_versions",
+    "values": {
+      "id": "TV-inspection-1",
+      "template_key": "inspection",
+      "version": 1,
+      "content": {
+        "read_template_file": "inspection.txt"
+      }
+    }
+  },
+  {
+    "stage": 1,
+    "table": "control.template_versions",
+    "values": {
+      "id": "TV-invoice-1",
+      "template_key": "invoice",
+      "version": 1,
+      "content": {
+        "read_template_file": "invoice.txt"
+      }
+    }
+  },
+  {
+    "stage": 2,
+    "table": "control.template_versions",
+    "values": {
+      "id": "TV-replacement_notice-1",
+      "template_key": "replacement_notice",
+      "version": 1,
+      "content": {
+        "read_template_file": "replacement_notice.txt"
+      }
+    }
+  },
+  {
+    "stage": 2,
+    "table": "control.template_versions",
+    "values": {
+      "id": "TV-invoice_email-1",
+      "template_key": "invoice_email",
+      "version": 1,
+      "content": {
+        "read_template_file": "invoice_email.txt"
+      }
+    }
+  },
+  {
+    "stage": 3,
+    "table": "control.template_versions",
+    "values": {
+      "id": "TV-services-1",
+      "template_key": "services",
+      "version": 1,
+      "content": {
+        "read_template_file": "services.txt"
+      }
+    }
+  },
+  {
+    "stage": 3,
+    "table": "control.template_versions",
+    "values": {
+      "id": "TV-service_completion-1",
+      "template_key": "service_completion",
+      "version": 1,
+      "content": {
+        "read_template_file": "service_completion.txt"
+      }
+    }
+  },
+  {
+    "stage": 3,
+    "table": "control.template_versions",
+    "values": {
+      "id": "TV-timesheet-1",
+      "template_key": "timesheet",
+      "version": 1,
+      "content": {
+        "read_template_file": "timesheet.txt"
+      }
+    }
+  },
+  {
+    "stage": 3,
+    "table": "control.template_versions",
+    "values": {
+      "id": "TV-service_approval-1",
+      "template_key": "service_approval",
+      "version": 1,
+      "content": {
+        "read_template_file": "service_approval.txt"
+      }
+    }
+  },
+  {
+    "stage": 4,
+    "table": "control.template_versions",
+    "values": {
+      "id": "TV-rebate-1",
+      "template_key": "rebate",
+      "version": 1,
+      "content": {
+        "read_template_file": "rebate.txt"
+      }
+    }
+  },
+  {
+    "stage": 4,
+    "table": "control.template_versions",
+    "values": {
+      "id": "TV-credit-1",
+      "template_key": "credit",
+      "version": 1,
+      "content": {
+        "read_template_file": "credit.txt"
+      }
+    }
+  },
+  {
+    "stage": 6,
+    "table": "control.template_versions",
+    "values": {
+      "id": "TV-sla-1",
+      "template_key": "sla",
+      "version": 1,
+      "content": {
+        "read_template_file": "sla.txt"
+      }
+    }
+  },
+  {
+    "stage": 6,
+    "table": "control.template_versions",
+    "values": {
+      "id": "TV-warranty-1",
+      "template_key": "warranty",
+      "version": 1,
+      "content": {
+        "read_template_file": "warranty.txt"
+      }
+    }
+  },
+  {
+    "stage": 1,
+    "table": "reference.plants",
+    "values": {
+      "id": "PL-01",
+      "code": "KAW-C01",
+      "name": "Central Assembly Plant",
+      "city": "Chennai (fictional site)"
+    }
+  },
+  {
+    "stage": 1,
+    "table": "reference.plants",
+    "values": {
+      "id": "PL-02",
+      "code": "KAW-P01",
+      "name": "Powertrain Plant",
+      "city": "Pune (fictional site)"
+    }
+  },
+  {
+    "stage": 1,
+    "table": "erp.suppliers",
+    "values": {
+      "id": "SUP-001",
+      "name": "Apex Braking Components",
+      "category": "GOODS",
+      "email": "billing@apex.example",
+      "active": true
+    }
+  },
+  {
+    "stage": 3,
+    "table": "erp.suppliers",
+    "values": {
+      "id": "SUP-002",
+      "name": "Precision Plant Services",
+      "category": "SERVICES",
+      "email": "billing@precision.example",
+      "active": true
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.suppliers",
+    "values": {
+      "id": "SUP-003",
+      "name": "Titan Steel Supply",
+      "category": "GOODS",
+      "email": "billing@titan.example",
+      "active": true
+    }
+  },
+  {
+    "stage": 1,
+    "table": "reference.items",
+    "values": {
+      "id": "MAT-001",
+      "name": "Brake caliper assembly",
+      "kind": "GOODS",
+      "uom": "EA"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "reference.items",
+    "values": {
+      "id": "SVC-001",
+      "name": "Plant maintenance technician",
+      "kind": "SERVICE",
+      "uom": "HOUR"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "reference.items",
+    "values": {
+      "id": "MAT-002",
+      "name": "Automotive grade steel",
+      "kind": "GOODS",
+      "uom": "KG"
+    }
+  },
+  {
+    "stage": 1,
+    "table": "clm.contracts",
+    "values": {
+      "id": "CON-001",
+      "supplier_id": "SUP-001",
+      "plant_id": "PL-01",
+      "title": "Brake Component Supply Agreement",
+      "kind": "SUPPLY",
+      "starts_on": "2026-01-01",
+      "ends_on": "2027-01-01"
+    }
+  },
+  {
+    "stage": 1,
+    "table": "clm.contract_versions",
+    "values": {
+      "id": "CV-001",
+      "version_no": 1,
+      "executed_on": "2025-12-20",
+      "effective_from": "2026-01-01",
+      "effective_to": "2026-12-01",
+      "predecessor_id": null,
+      "status": "SUPERSEDED",
+      "contract_id": "CON-001"
+    }
+  },
+  {
+    "stage": 1,
+    "table": "control.contract_facts",
+    "values": {
+      "version_id": "CV-001",
+      "template_version_id": "TV-supply-1",
+      "facts": {
+        "item_id": "MAT-001",
+        "unit_price": "2500.00",
+        "uom": "EA",
+        "replacement_days": 10,
+        "delivery_target": "98%",
+        "payment_eligibility": "accepted quantities only",
+        "payment_days": 30
+      },
+      "facts_sha256": "4f32ccd393c2c47138c94df5b9faa8ddd0850c8a4e7f9ae68e5e0c68e7dea043"
+    }
+  },
+  {
+    "stage": 1,
+    "table": "clm.contract_versions",
+    "values": {
+      "id": "CV-002",
+      "version_no": 2,
+      "executed_on": "2026-11-25",
+      "effective_from": "2026-12-01",
+      "effective_to": "2027-01-01",
+      "predecessor_id": "CV-001",
+      "status": "EXECUTED",
+      "contract_id": "CON-001"
+    }
+  },
+  {
+    "stage": 1,
+    "table": "control.contract_facts",
+    "values": {
+      "version_id": "CV-002",
+      "template_version_id": "TV-amendment-1",
+      "facts": {
+        "item_id": "MAT-001",
+        "unit_price": "2400.00",
+        "uom": "EA",
+        "prior_price": "2500.00",
+        "prior_version": "CV-001",
+        "replacement_days": 10,
+        "delivery_target": "98%",
+        "payment_eligibility": "accepted quantities only",
+        "payment_days": 30
+      },
+      "facts_sha256": "2a98dde8d7ba6220a8210e4ee9cb60d574504dbfa7d2d2ea3812c20829e1d88e"
+    }
+  },
+  {
+    "stage": 1,
+    "table": "erp.purchase_orders",
+    "values": {
+      "id": "PO-1001",
+      "supplier_id": "SUP-001",
+      "plant_id": "PL-01",
+      "cited_version_id": "CV-001",
+      "ordered_on": "2026-12-03",
+      "currency": "INR",
+      "status": "APPROVED"
+    }
+  },
+  {
+    "stage": 1,
+    "table": "erp.po_lines",
+    "values": {
+      "id": "PO-1001-1",
+      "po_id": "PO-1001",
+      "line_no": 1,
+      "item_id": "MAT-001",
+      "quantity": "1000",
+      "uom": "EA",
+      "unit_price": "2500.00",
+      "due_on": "2026-12-10"
+    }
+  },
+  {
+    "stage": 1,
+    "table": "erp.receipts",
+    "values": {
+      "id": "GR-1001",
+      "po_line_id": "PO-1001-1",
+      "received_on": "2026-12-10",
+      "quantity": "1000"
+    }
+  },
+  {
+    "stage": 1,
+    "table": "qms.inspections",
+    "values": {
+      "id": "QI-GR-1001",
+      "receipt_id": "GR-1001",
+      "inspected_on": "2026-12-10",
+      "inspected_quantity": "1000",
+      "accepted_quantity": "1000",
+      "rejected_quantity": "0",
+      "sample_quantity": null,
+      "reason": "Accepted",
+      "approved_by": "Quality Supervisor"
+    }
+  },
+  {
+    "stage": 1,
+    "table": "erp.invoices",
+    "values": {
+      "id": "INV-1001",
+      "po_id": "PO-1001",
+      "invoice_no": "INV-1001",
+      "invoice_on": "2026-12-11",
+      "received_on": "2026-12-11",
+      "currency": "INR",
+      "status": "APPROVED",
+      "total": "2500000.00",
+      "submission_channel": "PORTAL"
+    }
+  },
+  {
+    "stage": 1,
+    "table": "erp.invoice_lines",
+    "values": {
+      "id": "INV-1001-1",
+      "invoice_id": "INV-1001",
+      "line_no": 1,
+      "po_line_id": "PO-1001-1",
+      "quantity": "1000",
+      "unit_price": "2500.00",
+      "line_total": "2500000.00"
+    }
+  },
+  {
+    "stage": 2,
+    "table": "clm.contracts",
+    "values": {
+      "id": "CON-002",
+      "supplier_id": "SUP-001",
+      "plant_id": "PL-02",
+      "title": "Brake Component Supply Agreement — Powertrain",
+      "kind": "SUPPLY",
+      "starts_on": "2026-01-01",
+      "ends_on": "2027-01-01"
+    }
+  },
+  {
+    "stage": 2,
+    "table": "clm.contract_versions",
+    "values": {
+      "id": "CV-003",
+      "version_no": 1,
+      "executed_on": "2025-12-20",
+      "effective_from": "2026-01-01",
+      "effective_to": "2027-01-01",
+      "predecessor_id": null,
+      "status": "EXECUTED",
+      "contract_id": "CON-002"
+    }
+  },
+  {
+    "stage": 2,
+    "table": "control.contract_facts",
+    "values": {
+      "version_id": "CV-003",
+      "template_version_id": "TV-supply-1",
+      "facts": {
+        "item_id": "MAT-001",
+        "unit_price": "2500.00",
+        "uom": "EA",
+        "replacement_days": 10,
+        "delivery_target": "98%",
+        "payment_eligibility": "accepted quantities only",
+        "payment_days": 30
+      },
+      "facts_sha256": "4f32ccd393c2c47138c94df5b9faa8ddd0850c8a4e7f9ae68e5e0c68e7dea043"
+    }
+  },
+  {
+    "stage": 2,
+    "table": "erp.purchase_orders",
+    "values": {
+      "id": "PO-1002",
+      "supplier_id": "SUP-001",
+      "plant_id": "PL-02",
+      "cited_version_id": "CV-003",
+      "ordered_on": "2026-12-05",
+      "currency": "INR",
+      "status": "APPROVED"
+    }
+  },
+  {
+    "stage": 2,
+    "table": "erp.po_lines",
+    "values": {
+      "id": "PO-1002-1",
+      "po_id": "PO-1002",
+      "line_no": 1,
+      "item_id": "MAT-001",
+      "quantity": "1000",
+      "uom": "EA",
+      "unit_price": "2500.00",
+      "due_on": "2026-12-15"
+    }
+  },
+  {
+    "stage": 2,
+    "table": "erp.receipts",
+    "values": {
+      "id": "GR-1002",
+      "po_line_id": "PO-1002-1",
+      "received_on": "2026-12-16",
+      "quantity": "1000"
+    }
+  },
+  {
+    "stage": 2,
+    "table": "qms.inspections",
+    "values": {
+      "id": "QI-GR-1002",
+      "receipt_id": "GR-1002",
+      "inspected_on": "2026-12-16",
+      "inspected_quantity": "1000",
+      "accepted_quantity": "950",
+      "rejected_quantity": "50",
+      "sample_quantity": null,
+      "reason": "Surface defects",
+      "approved_by": "Quality Supervisor"
+    }
+  },
+  {
+    "stage": 2,
+    "table": "qms.replacement_requests",
+    "values": {
+      "id": "RR-1002",
+      "inspection_id": "QI-GR-1002",
+      "notice_on": "2026-12-16",
+      "due_on": "2026-12-26",
+      "requested_quantity": "50"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "clm.contracts",
+    "values": {
+      "id": "CON-003",
+      "supplier_id": "SUP-002",
+      "plant_id": "PL-01",
+      "title": "Plant Maintenance Services Agreement",
+      "kind": "SERVICES",
+      "starts_on": "2026-01-01",
+      "ends_on": "2027-01-01"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "clm.contract_versions",
+    "values": {
+      "id": "CV-004",
+      "version_no": 1,
+      "executed_on": "2025-12-20",
+      "effective_from": "2026-01-01",
+      "effective_to": "2027-01-01",
+      "predecessor_id": null,
+      "status": "EXECUTED",
+      "contract_id": "CON-003"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "control.contract_facts",
+    "values": {
+      "version_id": "CV-004",
+      "template_version_id": "TV-services-1",
+      "facts": {
+        "item_id": "SVC-001",
+        "unit_price": "500.00",
+        "uom": "HOUR",
+        "payment_eligibility": "approved supported billable hours; authorized substitution and offsite work permitted",
+        "payment_days": 30,
+        "role": "Maintenance Technician"
+      },
+      "facts_sha256": "ee24ecf131d301b3be2610ba9e09abad5b24865e2c8fea822032f7c3659e5491"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "erp.purchase_orders",
+    "values": {
+      "id": "PO-2001",
+      "supplier_id": "SUP-002",
+      "plant_id": "PL-01",
+      "cited_version_id": "CV-004",
+      "ordered_on": "2026-10-25",
+      "currency": "INR",
+      "status": "APPROVED"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "erp.po_lines",
+    "values": {
+      "id": "PO-2001-1",
+      "po_id": "PO-2001",
+      "line_no": 1,
+      "item_id": "SVC-001",
+      "quantity": "880",
+      "uom": "HOUR",
+      "unit_price": "500.00",
+      "due_on": "2026-11-30"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "eam.assets",
+    "values": {
+      "id": "AS-001",
+      "plant_id": "PL-01",
+      "name": "Assembly line conveyor A",
+      "commissioned_on": "2025-01-01"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "eam.work_orders",
+    "values": {
+      "id": "WO-001",
+      "asset_id": "AS-001",
+      "po_line_id": "PO-2001-1",
+      "opened_on": "2026-11-01",
+      "closed_on": "2026-11-30",
+      "description": "Preventive maintenance and line support"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.resources",
+    "values": {
+      "id": "RES-001",
+      "supplier_id": "SUP-002",
+      "name": "Fictional Technician 1",
+      "role": "Maintenance Technician"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.assignments",
+    "values": {
+      "id": "ASS-001",
+      "resource_id": "RES-001",
+      "work_order_id": "WO-001",
+      "starts_on": "2026-11-01",
+      "ends_on": "2026-11-30"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.resources",
+    "values": {
+      "id": "RES-002",
+      "supplier_id": "SUP-002",
+      "name": "Fictional Technician 2",
+      "role": "Maintenance Technician"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.assignments",
+    "values": {
+      "id": "ASS-002",
+      "resource_id": "RES-002",
+      "work_order_id": "WO-001",
+      "starts_on": "2026-11-01",
+      "ends_on": "2026-11-30"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.resources",
+    "values": {
+      "id": "RES-003",
+      "supplier_id": "SUP-002",
+      "name": "Fictional Technician 3",
+      "role": "Maintenance Technician"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.assignments",
+    "values": {
+      "id": "ASS-003",
+      "resource_id": "RES-003",
+      "work_order_id": "WO-001",
+      "starts_on": "2026-11-01",
+      "ends_on": "2026-11-30"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.resources",
+    "values": {
+      "id": "RES-004",
+      "supplier_id": "SUP-002",
+      "name": "Fictional Technician 4",
+      "role": "Maintenance Technician"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.assignments",
+    "values": {
+      "id": "ASS-004",
+      "resource_id": "RES-004",
+      "work_order_id": "WO-001",
+      "starts_on": "2026-11-01",
+      "ends_on": "2026-11-30"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.resources",
+    "values": {
+      "id": "RES-005",
+      "supplier_id": "SUP-002",
+      "name": "Fictional Technician 5",
+      "role": "Maintenance Technician"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.assignments",
+    "values": {
+      "id": "ASS-005",
+      "resource_id": "RES-005",
+      "work_order_id": "WO-001",
+      "starts_on": "2026-11-01",
+      "ends_on": "2026-11-30"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.resources",
+    "values": {
+      "id": "RES-006",
+      "supplier_id": "SUP-002",
+      "name": "Fictional Technician 6",
+      "role": "Maintenance Technician"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.assignments",
+    "values": {
+      "id": "ASS-006",
+      "resource_id": "RES-006",
+      "work_order_id": "WO-001",
+      "starts_on": "2026-11-01",
+      "ends_on": "2026-11-30"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0001",
+      "assignment_id": "ASS-001",
+      "work_on": "2026-11-01",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0001",
+      "time_entry_id": "TE-0001",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0002",
+      "assignment_id": "ASS-002",
+      "work_on": "2026-11-01",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0002",
+      "time_entry_id": "TE-0002",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0003",
+      "assignment_id": "ASS-003",
+      "work_on": "2026-11-01",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0003",
+      "time_entry_id": "TE-0003",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0004",
+      "assignment_id": "ASS-004",
+      "work_on": "2026-11-01",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0004",
+      "time_entry_id": "TE-0004",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0005",
+      "assignment_id": "ASS-005",
+      "work_on": "2026-11-01",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0005",
+      "time_entry_id": "TE-0005",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0006",
+      "assignment_id": "ASS-001",
+      "work_on": "2026-11-02",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0006",
+      "time_entry_id": "TE-0006",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0007",
+      "assignment_id": "ASS-002",
+      "work_on": "2026-11-02",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0007",
+      "time_entry_id": "TE-0007",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0008",
+      "assignment_id": "ASS-003",
+      "work_on": "2026-11-02",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0008",
+      "time_entry_id": "TE-0008",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0009",
+      "assignment_id": "ASS-004",
+      "work_on": "2026-11-02",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0009",
+      "time_entry_id": "TE-0009",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0010",
+      "assignment_id": "ASS-005",
+      "work_on": "2026-11-02",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0010",
+      "time_entry_id": "TE-0010",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0011",
+      "assignment_id": "ASS-001",
+      "work_on": "2026-11-03",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0011",
+      "time_entry_id": "TE-0011",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0012",
+      "assignment_id": "ASS-002",
+      "work_on": "2026-11-03",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0012",
+      "time_entry_id": "TE-0012",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0013",
+      "assignment_id": "ASS-003",
+      "work_on": "2026-11-03",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0013",
+      "time_entry_id": "TE-0013",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0014",
+      "assignment_id": "ASS-004",
+      "work_on": "2026-11-03",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0014",
+      "time_entry_id": "TE-0014",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0015",
+      "assignment_id": "ASS-005",
+      "work_on": "2026-11-03",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0015",
+      "time_entry_id": "TE-0015",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0016",
+      "assignment_id": "ASS-001",
+      "work_on": "2026-11-04",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0016",
+      "time_entry_id": "TE-0016",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0017",
+      "assignment_id": "ASS-002",
+      "work_on": "2026-11-04",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0017",
+      "time_entry_id": "TE-0017",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0018",
+      "assignment_id": "ASS-003",
+      "work_on": "2026-11-04",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0018",
+      "time_entry_id": "TE-0018",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0019",
+      "assignment_id": "ASS-004",
+      "work_on": "2026-11-04",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0019",
+      "time_entry_id": "TE-0019",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0020",
+      "assignment_id": "ASS-005",
+      "work_on": "2026-11-04",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0020",
+      "time_entry_id": "TE-0020",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0021",
+      "assignment_id": "ASS-001",
+      "work_on": "2026-11-05",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0021",
+      "time_entry_id": "TE-0021",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0022",
+      "assignment_id": "ASS-002",
+      "work_on": "2026-11-05",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0022",
+      "time_entry_id": "TE-0022",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0023",
+      "assignment_id": "ASS-003",
+      "work_on": "2026-11-05",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0023",
+      "time_entry_id": "TE-0023",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0024",
+      "assignment_id": "ASS-004",
+      "work_on": "2026-11-05",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0024",
+      "time_entry_id": "TE-0024",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0025",
+      "assignment_id": "ASS-005",
+      "work_on": "2026-11-05",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0025",
+      "time_entry_id": "TE-0025",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0026",
+      "assignment_id": "ASS-001",
+      "work_on": "2026-11-06",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0026",
+      "time_entry_id": "TE-0026",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0027",
+      "assignment_id": "ASS-002",
+      "work_on": "2026-11-06",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0027",
+      "time_entry_id": "TE-0027",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0028",
+      "assignment_id": "ASS-003",
+      "work_on": "2026-11-06",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0028",
+      "time_entry_id": "TE-0028",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0029",
+      "assignment_id": "ASS-004",
+      "work_on": "2026-11-06",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0029",
+      "time_entry_id": "TE-0029",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0030",
+      "assignment_id": "ASS-005",
+      "work_on": "2026-11-06",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0030",
+      "time_entry_id": "TE-0030",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0031",
+      "assignment_id": "ASS-001",
+      "work_on": "2026-11-07",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0031",
+      "time_entry_id": "TE-0031",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0032",
+      "assignment_id": "ASS-002",
+      "work_on": "2026-11-07",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0032",
+      "time_entry_id": "TE-0032",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0033",
+      "assignment_id": "ASS-003",
+      "work_on": "2026-11-07",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0033",
+      "time_entry_id": "TE-0033",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0034",
+      "assignment_id": "ASS-004",
+      "work_on": "2026-11-07",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0034",
+      "time_entry_id": "TE-0034",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0035",
+      "assignment_id": "ASS-005",
+      "work_on": "2026-11-07",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0035",
+      "time_entry_id": "TE-0035",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0036",
+      "assignment_id": "ASS-001",
+      "work_on": "2026-11-08",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0036",
+      "time_entry_id": "TE-0036",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0037",
+      "assignment_id": "ASS-002",
+      "work_on": "2026-11-08",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0037",
+      "time_entry_id": "TE-0037",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0038",
+      "assignment_id": "ASS-003",
+      "work_on": "2026-11-08",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0038",
+      "time_entry_id": "TE-0038",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0039",
+      "assignment_id": "ASS-004",
+      "work_on": "2026-11-08",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0039",
+      "time_entry_id": "TE-0039",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0040",
+      "assignment_id": "ASS-005",
+      "work_on": "2026-11-08",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0040",
+      "time_entry_id": "TE-0040",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0041",
+      "assignment_id": "ASS-001",
+      "work_on": "2026-11-09",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0041",
+      "time_entry_id": "TE-0041",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0042",
+      "assignment_id": "ASS-002",
+      "work_on": "2026-11-09",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0042",
+      "time_entry_id": "TE-0042",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0043",
+      "assignment_id": "ASS-003",
+      "work_on": "2026-11-09",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0043",
+      "time_entry_id": "TE-0043",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0044",
+      "assignment_id": "ASS-004",
+      "work_on": "2026-11-09",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0044",
+      "time_entry_id": "TE-0044",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0045",
+      "assignment_id": "ASS-005",
+      "work_on": "2026-11-09",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0045",
+      "time_entry_id": "TE-0045",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0046",
+      "assignment_id": "ASS-001",
+      "work_on": "2026-11-10",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0046",
+      "time_entry_id": "TE-0046",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0047",
+      "assignment_id": "ASS-002",
+      "work_on": "2026-11-10",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0047",
+      "time_entry_id": "TE-0047",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0048",
+      "assignment_id": "ASS-003",
+      "work_on": "2026-11-10",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0048",
+      "time_entry_id": "TE-0048",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0049",
+      "assignment_id": "ASS-004",
+      "work_on": "2026-11-10",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0049",
+      "time_entry_id": "TE-0049",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0050",
+      "assignment_id": "ASS-005",
+      "work_on": "2026-11-10",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0050",
+      "time_entry_id": "TE-0050",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0051",
+      "assignment_id": "ASS-001",
+      "work_on": "2026-11-11",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0051",
+      "time_entry_id": "TE-0051",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0052",
+      "assignment_id": "ASS-002",
+      "work_on": "2026-11-11",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0052",
+      "time_entry_id": "TE-0052",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0053",
+      "assignment_id": "ASS-003",
+      "work_on": "2026-11-11",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0053",
+      "time_entry_id": "TE-0053",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0054",
+      "assignment_id": "ASS-004",
+      "work_on": "2026-11-11",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0054",
+      "time_entry_id": "TE-0054",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0055",
+      "assignment_id": "ASS-005",
+      "work_on": "2026-11-11",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0055",
+      "time_entry_id": "TE-0055",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0056",
+      "assignment_id": "ASS-001",
+      "work_on": "2026-11-12",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0056",
+      "time_entry_id": "TE-0056",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0057",
+      "assignment_id": "ASS-002",
+      "work_on": "2026-11-12",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0057",
+      "time_entry_id": "TE-0057",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0058",
+      "assignment_id": "ASS-003",
+      "work_on": "2026-11-12",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0058",
+      "time_entry_id": "TE-0058",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0059",
+      "assignment_id": "ASS-004",
+      "work_on": "2026-11-12",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0059",
+      "time_entry_id": "TE-0059",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0060",
+      "assignment_id": "ASS-005",
+      "work_on": "2026-11-12",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0060",
+      "time_entry_id": "TE-0060",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0061",
+      "assignment_id": "ASS-001",
+      "work_on": "2026-11-13",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0061",
+      "time_entry_id": "TE-0061",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0062",
+      "assignment_id": "ASS-002",
+      "work_on": "2026-11-13",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0062",
+      "time_entry_id": "TE-0062",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0063",
+      "assignment_id": "ASS-003",
+      "work_on": "2026-11-13",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0063",
+      "time_entry_id": "TE-0063",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0064",
+      "assignment_id": "ASS-004",
+      "work_on": "2026-11-13",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0064",
+      "time_entry_id": "TE-0064",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0065",
+      "assignment_id": "ASS-005",
+      "work_on": "2026-11-13",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0065",
+      "time_entry_id": "TE-0065",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0066",
+      "assignment_id": "ASS-001",
+      "work_on": "2026-11-14",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0066",
+      "time_entry_id": "TE-0066",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0067",
+      "assignment_id": "ASS-002",
+      "work_on": "2026-11-14",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0067",
+      "time_entry_id": "TE-0067",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0068",
+      "assignment_id": "ASS-003",
+      "work_on": "2026-11-14",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0068",
+      "time_entry_id": "TE-0068",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0069",
+      "assignment_id": "ASS-004",
+      "work_on": "2026-11-14",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0069",
+      "time_entry_id": "TE-0069",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0070",
+      "assignment_id": "ASS-005",
+      "work_on": "2026-11-14",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0070",
+      "time_entry_id": "TE-0070",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0071",
+      "assignment_id": "ASS-001",
+      "work_on": "2026-11-15",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0071",
+      "time_entry_id": "TE-0071",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0072",
+      "assignment_id": "ASS-002",
+      "work_on": "2026-11-15",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0072",
+      "time_entry_id": "TE-0072",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0073",
+      "assignment_id": "ASS-003",
+      "work_on": "2026-11-15",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0073",
+      "time_entry_id": "TE-0073",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0074",
+      "assignment_id": "ASS-004",
+      "work_on": "2026-11-15",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0074",
+      "time_entry_id": "TE-0074",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0075",
+      "assignment_id": "ASS-005",
+      "work_on": "2026-11-15",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0075",
+      "time_entry_id": "TE-0075",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0076",
+      "assignment_id": "ASS-001",
+      "work_on": "2026-11-16",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0076",
+      "time_entry_id": "TE-0076",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0077",
+      "assignment_id": "ASS-002",
+      "work_on": "2026-11-16",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0077",
+      "time_entry_id": "TE-0077",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0078",
+      "assignment_id": "ASS-003",
+      "work_on": "2026-11-16",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0078",
+      "time_entry_id": "TE-0078",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0079",
+      "assignment_id": "ASS-004",
+      "work_on": "2026-11-16",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0079",
+      "time_entry_id": "TE-0079",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0080",
+      "assignment_id": "ASS-005",
+      "work_on": "2026-11-16",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0080",
+      "time_entry_id": "TE-0080",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0081",
+      "assignment_id": "ASS-001",
+      "work_on": "2026-11-17",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0081",
+      "time_entry_id": "TE-0081",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0082",
+      "assignment_id": "ASS-002",
+      "work_on": "2026-11-17",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0082",
+      "time_entry_id": "TE-0082",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0083",
+      "assignment_id": "ASS-003",
+      "work_on": "2026-11-17",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0083",
+      "time_entry_id": "TE-0083",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0084",
+      "assignment_id": "ASS-004",
+      "work_on": "2026-11-17",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0084",
+      "time_entry_id": "TE-0084",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0085",
+      "assignment_id": "ASS-005",
+      "work_on": "2026-11-17",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0085",
+      "time_entry_id": "TE-0085",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0086",
+      "assignment_id": "ASS-001",
+      "work_on": "2026-11-18",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0086",
+      "time_entry_id": "TE-0086",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0087",
+      "assignment_id": "ASS-002",
+      "work_on": "2026-11-18",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0087",
+      "time_entry_id": "TE-0087",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0088",
+      "assignment_id": "ASS-003",
+      "work_on": "2026-11-18",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0088",
+      "time_entry_id": "TE-0088",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0089",
+      "assignment_id": "ASS-004",
+      "work_on": "2026-11-18",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0089",
+      "time_entry_id": "TE-0089",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0090",
+      "assignment_id": "ASS-005",
+      "work_on": "2026-11-18",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0090",
+      "time_entry_id": "TE-0090",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0091",
+      "assignment_id": "ASS-001",
+      "work_on": "2026-11-19",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0091",
+      "time_entry_id": "TE-0091",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0092",
+      "assignment_id": "ASS-002",
+      "work_on": "2026-11-19",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0092",
+      "time_entry_id": "TE-0092",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0093",
+      "assignment_id": "ASS-003",
+      "work_on": "2026-11-19",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0093",
+      "time_entry_id": "TE-0093",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0094",
+      "assignment_id": "ASS-004",
+      "work_on": "2026-11-19",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0094",
+      "time_entry_id": "TE-0094",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0095",
+      "assignment_id": "ASS-005",
+      "work_on": "2026-11-19",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0095",
+      "time_entry_id": "TE-0095",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0096",
+      "assignment_id": "ASS-001",
+      "work_on": "2026-11-20",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0096",
+      "time_entry_id": "TE-0096",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0097",
+      "assignment_id": "ASS-002",
+      "work_on": "2026-11-20",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0097",
+      "time_entry_id": "TE-0097",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0098",
+      "assignment_id": "ASS-003",
+      "work_on": "2026-11-20",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0098",
+      "time_entry_id": "TE-0098",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0099",
+      "assignment_id": "ASS-004",
+      "work_on": "2026-11-20",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0099",
+      "time_entry_id": "TE-0099",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0100",
+      "assignment_id": "ASS-005",
+      "work_on": "2026-11-20",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0100",
+      "time_entry_id": "TE-0100",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0101",
+      "assignment_id": "ASS-001",
+      "work_on": "2026-11-21",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0101",
+      "time_entry_id": "TE-0101",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0102",
+      "assignment_id": "ASS-002",
+      "work_on": "2026-11-21",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0102",
+      "time_entry_id": "TE-0102",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0103",
+      "assignment_id": "ASS-003",
+      "work_on": "2026-11-21",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0103",
+      "time_entry_id": "TE-0103",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0104",
+      "assignment_id": "ASS-004",
+      "work_on": "2026-11-21",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0104",
+      "time_entry_id": "TE-0104",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0105",
+      "assignment_id": "ASS-005",
+      "work_on": "2026-11-21",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0105",
+      "time_entry_id": "TE-0105",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_entries",
+    "values": {
+      "id": "TE-0106",
+      "assignment_id": "ASS-001",
+      "work_on": "2026-11-22",
+      "hours": "8.00",
+      "work_kind": "ONSITE"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "wfm.time_approvals",
+    "values": {
+      "id": "APR-TE-0106",
+      "time_entry_id": "TE-0106",
+      "approved_hours": "8.00",
+      "approved_on": "2026-11-30",
+      "approved_by": "Maintenance Supervisor",
+      "reason": "Approved on-site shift"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "eam.completions",
+    "values": {
+      "id": "COMP-001",
+      "work_order_id": "WO-001",
+      "completed_on": "2026-11-30",
+      "summary": "Maintenance tasks accepted, underlying time records retained separately",
+      "accepted_by": "Maintenance Supervisor"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "erp.service_entries",
+    "values": {
+      "id": "SES-001",
+      "po_line_id": "PO-2001-1",
+      "completion_id": "COMP-001",
+      "accepted_hours": "880.00",
+      "accepted_on": "2026-12-01",
+      "approved_by": "ERP Service Owner"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "erp.invoices",
+    "values": {
+      "id": "INV-2001",
+      "po_id": "PO-2001",
+      "invoice_no": "INV-2001",
+      "invoice_on": "2026-12-02",
+      "received_on": "2026-12-02",
+      "currency": "INR",
+      "status": "APPROVED",
+      "total": "440000.00",
+      "submission_channel": "PORTAL"
+    }
+  },
+  {
+    "stage": 3,
+    "table": "erp.invoice_lines",
+    "values": {
+      "id": "INV-2001-1",
+      "invoice_id": "INV-2001",
+      "line_no": 1,
+      "po_line_id": "PO-2001-1",
+      "quantity": "880",
+      "unit_price": "500.00",
+      "line_total": "440000.00",
+      "service_entry_id": "SES-001"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "clm.contracts",
+    "values": {
+      "id": "CON-004",
+      "supplier_id": "SUP-003",
+      "plant_id": "PL-01",
+      "title": "Steel Supply and Annual Rebate Agreement",
+      "kind": "REBATE",
+      "starts_on": "2025-01-01",
+      "ends_on": "2027-01-01"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "clm.contract_versions",
+    "values": {
+      "id": "CV-005",
+      "version_no": 1,
+      "executed_on": "2024-12-20",
+      "effective_from": "2025-01-01",
+      "effective_to": "2027-01-01",
+      "predecessor_id": null,
+      "status": "EXECUTED",
+      "contract_id": "CON-004"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "control.contract_facts",
+    "values": {
+      "version_id": "CV-005",
+      "template_version_id": "TV-rebate-1",
+      "facts": {
+        "item_id": "MAT-002",
+        "unit_price": "100.00",
+        "uom": "KG",
+        "rate": "2%",
+        "period_from": "2025-01-01",
+        "period_to": "2026-01-01",
+        "due_on": "2026-03-31",
+        "basis": "net paid eligible steel spend for period; exclude returns, credits, taxes and non-steel lines"
+      },
+      "facts_sha256": "b83b73709676ec9f93407fcb10f04f63ed043dbcc9a4cad65d398854a6bc18b3"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.purchase_orders",
+    "values": {
+      "id": "PO-3001",
+      "supplier_id": "SUP-003",
+      "plant_id": "PL-01",
+      "cited_version_id": "CV-005",
+      "ordered_on": "2025-01-01",
+      "currency": "INR",
+      "status": "APPROVED"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.po_lines",
+    "values": {
+      "id": "PO-3001-1",
+      "po_id": "PO-3001",
+      "line_no": 1,
+      "item_id": "MAT-002",
+      "quantity": "20000",
+      "uom": "KG",
+      "unit_price": "100.00",
+      "due_on": "2025-01-05"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.receipts",
+    "values": {
+      "id": "GR-3001",
+      "po_line_id": "PO-3001-1",
+      "received_on": "2025-01-05",
+      "quantity": "20000"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "qms.inspections",
+    "values": {
+      "id": "QI-GR-3001",
+      "receipt_id": "GR-3001",
+      "inspected_on": "2025-01-05",
+      "inspected_quantity": "20000",
+      "accepted_quantity": "20000",
+      "rejected_quantity": "0",
+      "sample_quantity": null,
+      "reason": "Accepted",
+      "approved_by": "Quality Supervisor"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.invoices",
+    "values": {
+      "id": "INV-3001",
+      "po_id": "PO-3001",
+      "invoice_no": "INV-3001",
+      "invoice_on": "2025-01-10",
+      "received_on": "2025-01-10",
+      "currency": "INR",
+      "status": "PAID",
+      "total": "2000000.00",
+      "submission_channel": "PORTAL"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.invoice_lines",
+    "values": {
+      "id": "INV-3001-1",
+      "invoice_id": "INV-3001",
+      "line_no": 1,
+      "po_line_id": "PO-3001-1",
+      "quantity": "20000",
+      "unit_price": "100.00",
+      "line_total": "2000000.00"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.payments",
+    "values": {
+      "id": "PAY-3001",
+      "supplier_id": "SUP-003",
+      "paid_on": "2025-01-20",
+      "currency": "INR",
+      "amount": "2000000.00"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.payment_applications",
+    "values": {
+      "id": "PAY-3001-A",
+      "payment_id": "PAY-3001",
+      "invoice_id": "INV-3001",
+      "applied_on": "2025-01-20",
+      "amount": "2000000.00"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.purchase_orders",
+    "values": {
+      "id": "PO-3002",
+      "supplier_id": "SUP-003",
+      "plant_id": "PL-01",
+      "cited_version_id": "CV-005",
+      "ordered_on": "2025-02-01",
+      "currency": "INR",
+      "status": "APPROVED"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.po_lines",
+    "values": {
+      "id": "PO-3002-1",
+      "po_id": "PO-3002",
+      "line_no": 1,
+      "item_id": "MAT-002",
+      "quantity": "20000",
+      "uom": "KG",
+      "unit_price": "100.00",
+      "due_on": "2025-02-05"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.receipts",
+    "values": {
+      "id": "GR-3002",
+      "po_line_id": "PO-3002-1",
+      "received_on": "2025-02-05",
+      "quantity": "20000"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "qms.inspections",
+    "values": {
+      "id": "QI-GR-3002",
+      "receipt_id": "GR-3002",
+      "inspected_on": "2025-02-05",
+      "inspected_quantity": "20000",
+      "accepted_quantity": "20000",
+      "rejected_quantity": "0",
+      "sample_quantity": null,
+      "reason": "Accepted",
+      "approved_by": "Quality Supervisor"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.invoices",
+    "values": {
+      "id": "INV-3002",
+      "po_id": "PO-3002",
+      "invoice_no": "INV-3002",
+      "invoice_on": "2025-02-10",
+      "received_on": "2025-02-10",
+      "currency": "INR",
+      "status": "PAID",
+      "total": "2000000.00",
+      "submission_channel": "PORTAL"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.invoice_lines",
+    "values": {
+      "id": "INV-3002-1",
+      "invoice_id": "INV-3002",
+      "line_no": 1,
+      "po_line_id": "PO-3002-1",
+      "quantity": "20000",
+      "unit_price": "100.00",
+      "line_total": "2000000.00"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.payments",
+    "values": {
+      "id": "PAY-3002",
+      "supplier_id": "SUP-003",
+      "paid_on": "2025-02-20",
+      "currency": "INR",
+      "amount": "2000000.00"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.payment_applications",
+    "values": {
+      "id": "PAY-3002-A",
+      "payment_id": "PAY-3002",
+      "invoice_id": "INV-3002",
+      "applied_on": "2025-02-20",
+      "amount": "2000000.00"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.purchase_orders",
+    "values": {
+      "id": "PO-3003",
+      "supplier_id": "SUP-003",
+      "plant_id": "PL-01",
+      "cited_version_id": "CV-005",
+      "ordered_on": "2025-03-01",
+      "currency": "INR",
+      "status": "APPROVED"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.po_lines",
+    "values": {
+      "id": "PO-3003-1",
+      "po_id": "PO-3003",
+      "line_no": 1,
+      "item_id": "MAT-002",
+      "quantity": "20000",
+      "uom": "KG",
+      "unit_price": "100.00",
+      "due_on": "2025-03-05"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.receipts",
+    "values": {
+      "id": "GR-3003",
+      "po_line_id": "PO-3003-1",
+      "received_on": "2025-03-05",
+      "quantity": "20000"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "qms.inspections",
+    "values": {
+      "id": "QI-GR-3003",
+      "receipt_id": "GR-3003",
+      "inspected_on": "2025-03-05",
+      "inspected_quantity": "20000",
+      "accepted_quantity": "20000",
+      "rejected_quantity": "0",
+      "sample_quantity": null,
+      "reason": "Accepted",
+      "approved_by": "Quality Supervisor"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.invoices",
+    "values": {
+      "id": "INV-3003",
+      "po_id": "PO-3003",
+      "invoice_no": "INV-3003",
+      "invoice_on": "2025-03-10",
+      "received_on": "2025-03-10",
+      "currency": "INR",
+      "status": "PAID",
+      "total": "2000000.00",
+      "submission_channel": "PORTAL"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.invoice_lines",
+    "values": {
+      "id": "INV-3003-1",
+      "invoice_id": "INV-3003",
+      "line_no": 1,
+      "po_line_id": "PO-3003-1",
+      "quantity": "20000",
+      "unit_price": "100.00",
+      "line_total": "2000000.00"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.payments",
+    "values": {
+      "id": "PAY-3003",
+      "supplier_id": "SUP-003",
+      "paid_on": "2025-03-20",
+      "currency": "INR",
+      "amount": "2000000.00"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.payment_applications",
+    "values": {
+      "id": "PAY-3003-A",
+      "payment_id": "PAY-3003",
+      "invoice_id": "INV-3003",
+      "applied_on": "2025-03-20",
+      "amount": "2000000.00"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.purchase_orders",
+    "values": {
+      "id": "PO-3004",
+      "supplier_id": "SUP-003",
+      "plant_id": "PL-01",
+      "cited_version_id": "CV-005",
+      "ordered_on": "2025-04-01",
+      "currency": "INR",
+      "status": "APPROVED"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.po_lines",
+    "values": {
+      "id": "PO-3004-1",
+      "po_id": "PO-3004",
+      "line_no": 1,
+      "item_id": "MAT-002",
+      "quantity": "20000",
+      "uom": "KG",
+      "unit_price": "100.00",
+      "due_on": "2025-04-05"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.receipts",
+    "values": {
+      "id": "GR-3004",
+      "po_line_id": "PO-3004-1",
+      "received_on": "2025-04-05",
+      "quantity": "20000"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "qms.inspections",
+    "values": {
+      "id": "QI-GR-3004",
+      "receipt_id": "GR-3004",
+      "inspected_on": "2025-04-05",
+      "inspected_quantity": "20000",
+      "accepted_quantity": "20000",
+      "rejected_quantity": "0",
+      "sample_quantity": null,
+      "reason": "Accepted",
+      "approved_by": "Quality Supervisor"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.invoices",
+    "values": {
+      "id": "INV-3004",
+      "po_id": "PO-3004",
+      "invoice_no": "INV-3004",
+      "invoice_on": "2025-04-10",
+      "received_on": "2025-04-10",
+      "currency": "INR",
+      "status": "PAID",
+      "total": "2000000.00",
+      "submission_channel": "PORTAL"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.invoice_lines",
+    "values": {
+      "id": "INV-3004-1",
+      "invoice_id": "INV-3004",
+      "line_no": 1,
+      "po_line_id": "PO-3004-1",
+      "quantity": "20000",
+      "unit_price": "100.00",
+      "line_total": "2000000.00"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.payments",
+    "values": {
+      "id": "PAY-3004",
+      "supplier_id": "SUP-003",
+      "paid_on": "2025-04-20",
+      "currency": "INR",
+      "amount": "2000000.00"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.payment_applications",
+    "values": {
+      "id": "PAY-3004-A",
+      "payment_id": "PAY-3004",
+      "invoice_id": "INV-3004",
+      "applied_on": "2025-04-20",
+      "amount": "2000000.00"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.purchase_orders",
+    "values": {
+      "id": "PO-3005",
+      "supplier_id": "SUP-003",
+      "plant_id": "PL-01",
+      "cited_version_id": "CV-005",
+      "ordered_on": "2025-05-01",
+      "currency": "INR",
+      "status": "APPROVED"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.po_lines",
+    "values": {
+      "id": "PO-3005-1",
+      "po_id": "PO-3005",
+      "line_no": 1,
+      "item_id": "MAT-002",
+      "quantity": "20000",
+      "uom": "KG",
+      "unit_price": "100.00",
+      "due_on": "2025-05-05"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.receipts",
+    "values": {
+      "id": "GR-3005",
+      "po_line_id": "PO-3005-1",
+      "received_on": "2025-05-05",
+      "quantity": "20000"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "qms.inspections",
+    "values": {
+      "id": "QI-GR-3005",
+      "receipt_id": "GR-3005",
+      "inspected_on": "2025-05-05",
+      "inspected_quantity": "20000",
+      "accepted_quantity": "20000",
+      "rejected_quantity": "0",
+      "sample_quantity": null,
+      "reason": "Accepted",
+      "approved_by": "Quality Supervisor"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.invoices",
+    "values": {
+      "id": "INV-3005",
+      "po_id": "PO-3005",
+      "invoice_no": "INV-3005",
+      "invoice_on": "2025-05-10",
+      "received_on": "2025-05-10",
+      "currency": "INR",
+      "status": "PAID",
+      "total": "2000000.00",
+      "submission_channel": "PORTAL"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.invoice_lines",
+    "values": {
+      "id": "INV-3005-1",
+      "invoice_id": "INV-3005",
+      "line_no": 1,
+      "po_line_id": "PO-3005-1",
+      "quantity": "20000",
+      "unit_price": "100.00",
+      "line_total": "2000000.00"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.payments",
+    "values": {
+      "id": "PAY-3005",
+      "supplier_id": "SUP-003",
+      "paid_on": "2025-05-20",
+      "currency": "INR",
+      "amount": "2000000.00"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.payment_applications",
+    "values": {
+      "id": "PAY-3005-A",
+      "payment_id": "PAY-3005",
+      "invoice_id": "INV-3005",
+      "applied_on": "2025-05-20",
+      "amount": "2000000.00"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.purchase_orders",
+    "values": {
+      "id": "PO-3006",
+      "supplier_id": "SUP-003",
+      "plant_id": "PL-01",
+      "cited_version_id": "CV-005",
+      "ordered_on": "2025-06-01",
+      "currency": "INR",
+      "status": "APPROVED"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.po_lines",
+    "values": {
+      "id": "PO-3006-1",
+      "po_id": "PO-3006",
+      "line_no": 1,
+      "item_id": "MAT-002",
+      "quantity": "20000",
+      "uom": "KG",
+      "unit_price": "100.00",
+      "due_on": "2025-06-05"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.receipts",
+    "values": {
+      "id": "GR-3006",
+      "po_line_id": "PO-3006-1",
+      "received_on": "2025-06-05",
+      "quantity": "20000"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "qms.inspections",
+    "values": {
+      "id": "QI-GR-3006",
+      "receipt_id": "GR-3006",
+      "inspected_on": "2025-06-05",
+      "inspected_quantity": "20000",
+      "accepted_quantity": "20000",
+      "rejected_quantity": "0",
+      "sample_quantity": null,
+      "reason": "Accepted",
+      "approved_by": "Quality Supervisor"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.invoices",
+    "values": {
+      "id": "INV-3006",
+      "po_id": "PO-3006",
+      "invoice_no": "INV-3006",
+      "invoice_on": "2025-06-10",
+      "received_on": "2025-06-10",
+      "currency": "INR",
+      "status": "PAID",
+      "total": "2000000.00",
+      "submission_channel": "PORTAL"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.invoice_lines",
+    "values": {
+      "id": "INV-3006-1",
+      "invoice_id": "INV-3006",
+      "line_no": 1,
+      "po_line_id": "PO-3006-1",
+      "quantity": "20000",
+      "unit_price": "100.00",
+      "line_total": "2000000.00"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.payments",
+    "values": {
+      "id": "PAY-3006",
+      "supplier_id": "SUP-003",
+      "paid_on": "2025-06-20",
+      "currency": "INR",
+      "amount": "2000000.00"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.payment_applications",
+    "values": {
+      "id": "PAY-3006-A",
+      "payment_id": "PAY-3006",
+      "invoice_id": "INV-3006",
+      "applied_on": "2025-06-20",
+      "amount": "2000000.00"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.purchase_orders",
+    "values": {
+      "id": "PO-3007",
+      "supplier_id": "SUP-003",
+      "plant_id": "PL-01",
+      "cited_version_id": "CV-005",
+      "ordered_on": "2025-07-01",
+      "currency": "INR",
+      "status": "APPROVED"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.po_lines",
+    "values": {
+      "id": "PO-3007-1",
+      "po_id": "PO-3007",
+      "line_no": 1,
+      "item_id": "MAT-002",
+      "quantity": "20000",
+      "uom": "KG",
+      "unit_price": "100.00",
+      "due_on": "2025-07-05"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.receipts",
+    "values": {
+      "id": "GR-3007",
+      "po_line_id": "PO-3007-1",
+      "received_on": "2025-07-05",
+      "quantity": "20000"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "qms.inspections",
+    "values": {
+      "id": "QI-GR-3007",
+      "receipt_id": "GR-3007",
+      "inspected_on": "2025-07-05",
+      "inspected_quantity": "20000",
+      "accepted_quantity": "20000",
+      "rejected_quantity": "0",
+      "sample_quantity": null,
+      "reason": "Accepted",
+      "approved_by": "Quality Supervisor"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.invoices",
+    "values": {
+      "id": "INV-3007",
+      "po_id": "PO-3007",
+      "invoice_no": "INV-3007",
+      "invoice_on": "2025-07-10",
+      "received_on": "2025-07-10",
+      "currency": "INR",
+      "status": "PAID",
+      "total": "2000000.00",
+      "submission_channel": "PORTAL"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.invoice_lines",
+    "values": {
+      "id": "INV-3007-1",
+      "invoice_id": "INV-3007",
+      "line_no": 1,
+      "po_line_id": "PO-3007-1",
+      "quantity": "20000",
+      "unit_price": "100.00",
+      "line_total": "2000000.00"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.payments",
+    "values": {
+      "id": "PAY-3007",
+      "supplier_id": "SUP-003",
+      "paid_on": "2025-07-20",
+      "currency": "INR",
+      "amount": "2000000.00"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.payment_applications",
+    "values": {
+      "id": "PAY-3007-A",
+      "payment_id": "PAY-3007",
+      "invoice_id": "INV-3007",
+      "applied_on": "2025-07-20",
+      "amount": "2000000.00"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.purchase_orders",
+    "values": {
+      "id": "PO-3008",
+      "supplier_id": "SUP-003",
+      "plant_id": "PL-01",
+      "cited_version_id": "CV-005",
+      "ordered_on": "2025-08-01",
+      "currency": "INR",
+      "status": "APPROVED"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.po_lines",
+    "values": {
+      "id": "PO-3008-1",
+      "po_id": "PO-3008",
+      "line_no": 1,
+      "item_id": "MAT-002",
+      "quantity": "20000",
+      "uom": "KG",
+      "unit_price": "100.00",
+      "due_on": "2025-08-05"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.receipts",
+    "values": {
+      "id": "GR-3008",
+      "po_line_id": "PO-3008-1",
+      "received_on": "2025-08-05",
+      "quantity": "20000"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "qms.inspections",
+    "values": {
+      "id": "QI-GR-3008",
+      "receipt_id": "GR-3008",
+      "inspected_on": "2025-08-05",
+      "inspected_quantity": "20000",
+      "accepted_quantity": "20000",
+      "rejected_quantity": "0",
+      "sample_quantity": null,
+      "reason": "Accepted",
+      "approved_by": "Quality Supervisor"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.invoices",
+    "values": {
+      "id": "INV-3008",
+      "po_id": "PO-3008",
+      "invoice_no": "INV-3008",
+      "invoice_on": "2025-08-10",
+      "received_on": "2025-08-10",
+      "currency": "INR",
+      "status": "PAID",
+      "total": "2000000.00",
+      "submission_channel": "PORTAL"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.invoice_lines",
+    "values": {
+      "id": "INV-3008-1",
+      "invoice_id": "INV-3008",
+      "line_no": 1,
+      "po_line_id": "PO-3008-1",
+      "quantity": "20000",
+      "unit_price": "100.00",
+      "line_total": "2000000.00"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.payments",
+    "values": {
+      "id": "PAY-3008",
+      "supplier_id": "SUP-003",
+      "paid_on": "2025-08-20",
+      "currency": "INR",
+      "amount": "2000000.00"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.payment_applications",
+    "values": {
+      "id": "PAY-3008-A",
+      "payment_id": "PAY-3008",
+      "invoice_id": "INV-3008",
+      "applied_on": "2025-08-20",
+      "amount": "2000000.00"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.purchase_orders",
+    "values": {
+      "id": "PO-3009",
+      "supplier_id": "SUP-003",
+      "plant_id": "PL-01",
+      "cited_version_id": "CV-005",
+      "ordered_on": "2025-09-01",
+      "currency": "INR",
+      "status": "APPROVED"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.po_lines",
+    "values": {
+      "id": "PO-3009-1",
+      "po_id": "PO-3009",
+      "line_no": 1,
+      "item_id": "MAT-002",
+      "quantity": "20000",
+      "uom": "KG",
+      "unit_price": "100.00",
+      "due_on": "2025-09-05"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.receipts",
+    "values": {
+      "id": "GR-3009",
+      "po_line_id": "PO-3009-1",
+      "received_on": "2025-09-05",
+      "quantity": "20000"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "qms.inspections",
+    "values": {
+      "id": "QI-GR-3009",
+      "receipt_id": "GR-3009",
+      "inspected_on": "2025-09-05",
+      "inspected_quantity": "20000",
+      "accepted_quantity": "20000",
+      "rejected_quantity": "0",
+      "sample_quantity": null,
+      "reason": "Accepted",
+      "approved_by": "Quality Supervisor"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.invoices",
+    "values": {
+      "id": "INV-3009",
+      "po_id": "PO-3009",
+      "invoice_no": "INV-3009",
+      "invoice_on": "2025-09-10",
+      "received_on": "2025-09-10",
+      "currency": "INR",
+      "status": "PAID",
+      "total": "2000000.00",
+      "submission_channel": "PORTAL"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.invoice_lines",
+    "values": {
+      "id": "INV-3009-1",
+      "invoice_id": "INV-3009",
+      "line_no": 1,
+      "po_line_id": "PO-3009-1",
+      "quantity": "20000",
+      "unit_price": "100.00",
+      "line_total": "2000000.00"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.payments",
+    "values": {
+      "id": "PAY-3009",
+      "supplier_id": "SUP-003",
+      "paid_on": "2025-09-20",
+      "currency": "INR",
+      "amount": "2000000.00"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.payment_applications",
+    "values": {
+      "id": "PAY-3009-A",
+      "payment_id": "PAY-3009",
+      "invoice_id": "INV-3009",
+      "applied_on": "2025-09-20",
+      "amount": "2000000.00"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.purchase_orders",
+    "values": {
+      "id": "PO-3010",
+      "supplier_id": "SUP-003",
+      "plant_id": "PL-01",
+      "cited_version_id": "CV-005",
+      "ordered_on": "2025-10-01",
+      "currency": "INR",
+      "status": "APPROVED"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.po_lines",
+    "values": {
+      "id": "PO-3010-1",
+      "po_id": "PO-3010",
+      "line_no": 1,
+      "item_id": "MAT-002",
+      "quantity": "20000",
+      "uom": "KG",
+      "unit_price": "100.00",
+      "due_on": "2025-10-05"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.receipts",
+    "values": {
+      "id": "GR-3010",
+      "po_line_id": "PO-3010-1",
+      "received_on": "2025-10-05",
+      "quantity": "20000"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "qms.inspections",
+    "values": {
+      "id": "QI-GR-3010",
+      "receipt_id": "GR-3010",
+      "inspected_on": "2025-10-05",
+      "inspected_quantity": "20000",
+      "accepted_quantity": "20000",
+      "rejected_quantity": "0",
+      "sample_quantity": null,
+      "reason": "Accepted",
+      "approved_by": "Quality Supervisor"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.invoices",
+    "values": {
+      "id": "INV-3010",
+      "po_id": "PO-3010",
+      "invoice_no": "INV-3010",
+      "invoice_on": "2025-10-10",
+      "received_on": "2025-10-10",
+      "currency": "INR",
+      "status": "PAID",
+      "total": "2000000.00",
+      "submission_channel": "PORTAL"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.invoice_lines",
+    "values": {
+      "id": "INV-3010-1",
+      "invoice_id": "INV-3010",
+      "line_no": 1,
+      "po_line_id": "PO-3010-1",
+      "quantity": "20000",
+      "unit_price": "100.00",
+      "line_total": "2000000.00"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.payments",
+    "values": {
+      "id": "PAY-3010",
+      "supplier_id": "SUP-003",
+      "paid_on": "2025-10-20",
+      "currency": "INR",
+      "amount": "2000000.00"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.payment_applications",
+    "values": {
+      "id": "PAY-3010-A",
+      "payment_id": "PAY-3010",
+      "invoice_id": "INV-3010",
+      "applied_on": "2025-10-20",
+      "amount": "2000000.00"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.purchase_orders",
+    "values": {
+      "id": "PO-3011",
+      "supplier_id": "SUP-003",
+      "plant_id": "PL-01",
+      "cited_version_id": "CV-005",
+      "ordered_on": "2025-11-01",
+      "currency": "INR",
+      "status": "APPROVED"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.po_lines",
+    "values": {
+      "id": "PO-3011-1",
+      "po_id": "PO-3011",
+      "line_no": 1,
+      "item_id": "MAT-002",
+      "quantity": "20000",
+      "uom": "KG",
+      "unit_price": "100.00",
+      "due_on": "2025-11-05"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.receipts",
+    "values": {
+      "id": "GR-3011",
+      "po_line_id": "PO-3011-1",
+      "received_on": "2025-11-05",
+      "quantity": "20000"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "qms.inspections",
+    "values": {
+      "id": "QI-GR-3011",
+      "receipt_id": "GR-3011",
+      "inspected_on": "2025-11-05",
+      "inspected_quantity": "20000",
+      "accepted_quantity": "20000",
+      "rejected_quantity": "0",
+      "sample_quantity": null,
+      "reason": "Accepted",
+      "approved_by": "Quality Supervisor"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.invoices",
+    "values": {
+      "id": "INV-3011",
+      "po_id": "PO-3011",
+      "invoice_no": "INV-3011",
+      "invoice_on": "2025-11-10",
+      "received_on": "2025-11-10",
+      "currency": "INR",
+      "status": "PAID",
+      "total": "2000000.00",
+      "submission_channel": "PORTAL"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.invoice_lines",
+    "values": {
+      "id": "INV-3011-1",
+      "invoice_id": "INV-3011",
+      "line_no": 1,
+      "po_line_id": "PO-3011-1",
+      "quantity": "20000",
+      "unit_price": "100.00",
+      "line_total": "2000000.00"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.payments",
+    "values": {
+      "id": "PAY-3011",
+      "supplier_id": "SUP-003",
+      "paid_on": "2025-11-20",
+      "currency": "INR",
+      "amount": "2000000.00"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.payment_applications",
+    "values": {
+      "id": "PAY-3011-A",
+      "payment_id": "PAY-3011",
+      "invoice_id": "INV-3011",
+      "applied_on": "2025-11-20",
+      "amount": "2000000.00"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.purchase_orders",
+    "values": {
+      "id": "PO-3012",
+      "supplier_id": "SUP-003",
+      "plant_id": "PL-01",
+      "cited_version_id": "CV-005",
+      "ordered_on": "2025-12-01",
+      "currency": "INR",
+      "status": "APPROVED"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.po_lines",
+    "values": {
+      "id": "PO-3012-1",
+      "po_id": "PO-3012",
+      "line_no": 1,
+      "item_id": "MAT-002",
+      "quantity": "30000",
+      "uom": "KG",
+      "unit_price": "100.00",
+      "due_on": "2025-12-05"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.receipts",
+    "values": {
+      "id": "GR-3012",
+      "po_line_id": "PO-3012-1",
+      "received_on": "2025-12-05",
+      "quantity": "30000"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "qms.inspections",
+    "values": {
+      "id": "QI-GR-3012",
+      "receipt_id": "GR-3012",
+      "inspected_on": "2025-12-05",
+      "inspected_quantity": "30000",
+      "accepted_quantity": "30000",
+      "rejected_quantity": "0",
+      "sample_quantity": null,
+      "reason": "Accepted",
+      "approved_by": "Quality Supervisor"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.invoices",
+    "values": {
+      "id": "INV-3012",
+      "po_id": "PO-3012",
+      "invoice_no": "INV-3012",
+      "invoice_on": "2025-12-10",
+      "received_on": "2025-12-10",
+      "currency": "INR",
+      "status": "PAID",
+      "total": "3000000.00",
+      "submission_channel": "PORTAL"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.invoice_lines",
+    "values": {
+      "id": "INV-3012-1",
+      "invoice_id": "INV-3012",
+      "line_no": 1,
+      "po_line_id": "PO-3012-1",
+      "quantity": "30000",
+      "unit_price": "100.00",
+      "line_total": "3000000.00"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.payments",
+    "values": {
+      "id": "PAY-3012",
+      "supplier_id": "SUP-003",
+      "paid_on": "2025-12-20",
+      "currency": "INR",
+      "amount": "3000000.00"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.payment_applications",
+    "values": {
+      "id": "PAY-3012-A",
+      "payment_id": "PAY-3012",
+      "invoice_id": "INV-3012",
+      "applied_on": "2025-12-20",
+      "amount": "3000000.00"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.purchase_orders",
+    "values": {
+      "id": "PO-3013",
+      "supplier_id": "SUP-003",
+      "plant_id": "PL-01",
+      "cited_version_id": "CV-005",
+      "ordered_on": "2026-12-01",
+      "currency": "INR",
+      "status": "APPROVED"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.po_lines",
+    "values": {
+      "id": "PO-3013-1",
+      "po_id": "PO-3013",
+      "line_no": 1,
+      "item_id": "MAT-002",
+      "quantity": "20000",
+      "uom": "KG",
+      "unit_price": "100.00",
+      "due_on": "2026-12-05"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.receipts",
+    "values": {
+      "id": "GR-3013",
+      "po_line_id": "PO-3013-1",
+      "received_on": "2026-12-05",
+      "quantity": "20000"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "qms.inspections",
+    "values": {
+      "id": "QI-GR-3013",
+      "receipt_id": "GR-3013",
+      "inspected_on": "2026-12-05",
+      "inspected_quantity": "20000",
+      "accepted_quantity": "20000",
+      "rejected_quantity": "0",
+      "sample_quantity": null,
+      "reason": "Accepted",
+      "approved_by": "Quality Supervisor"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.invoices",
+    "values": {
+      "id": "INV-3013",
+      "po_id": "PO-3013",
+      "invoice_no": "INV-3013",
+      "invoice_on": "2026-12-08",
+      "received_on": "2026-12-08",
+      "currency": "INR",
+      "status": "APPROVED",
+      "total": "2000000.00",
+      "submission_channel": "PORTAL"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.invoice_lines",
+    "values": {
+      "id": "INV-3013-1",
+      "invoice_id": "INV-3013",
+      "line_no": 1,
+      "po_line_id": "PO-3013-1",
+      "quantity": "20000",
+      "unit_price": "100.00",
+      "line_total": "2000000.00"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.claims",
+    "values": {
+      "id": "CLM-3001",
+      "contract_version_id": "CV-005",
+      "supplier_id": "SUP-003",
+      "claim_kind": "REBATE",
+      "period_from": "2025-01-01",
+      "period_to": "2026-01-01",
+      "opened_on": "2026-03-15",
+      "claimed_amount": "300000.00",
+      "approved_amount": "300000.00",
+      "status": "CLOSED"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.settlement_agreements",
+    "values": {
+      "id": "SET-3001",
+      "claim_id": "CLM-3001",
+      "agreed_on": "2026-12-09",
+      "agreed_amount": "300000.00"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.credit_notes",
+    "values": {
+      "id": "CR-3001",
+      "supplier_id": "SUP-003",
+      "settlement_id": "SET-3001",
+      "issued_on": "2026-12-10",
+      "currency": "INR",
+      "amount": "300000.00",
+      "reason": "Partial annual rebate"
+    }
+  },
+  {
+    "stage": 4,
+    "table": "erp.credit_applications",
+    "values": {
+      "id": "CA-3001",
+      "credit_id": "CR-3001",
+      "invoice_id": "INV-3013",
+      "applied_on": "2026-12-15",
+      "amount": "300000.00"
+    }
+  }
+]

@@ -1,0 +1,239 @@
+{
+  "schema_version": "1.0",
+  "template_id": "E16-A",
+  "profile_id": "E16",
+  "variant_code": "A",
+  "category": "enterprise_evidence",
+  "title": "Breakdown Ticket and Work Order",
+  "theme": "operations",
+  "intended_context": "EAM/CMMS record",
+  "fields": {
+    "f01": {
+      "data_key": "issuer_name",
+      "label": "Issuing organization",
+      "type": "text",
+      "optional": false
+    },
+    "f02": {
+      "data_key": "work_order_id",
+      "label": "Work order id",
+      "type": "text",
+      "optional": false
+    },
+    "f03": {
+      "data_key": "asset_id",
+      "label": "Asset id",
+      "type": "text",
+      "optional": false
+    },
+    "f04": {
+      "data_key": "service_contract_id",
+      "label": "Service contract id",
+      "type": "text",
+      "optional": false
+    },
+    "f05": {
+      "data_key": "provider_id",
+      "label": "Service provider",
+      "type": "text",
+      "optional": false
+    },
+    "f06": {
+      "data_key": "ticket_id",
+      "label": "Ticket id",
+      "type": "text",
+      "optional": false
+    },
+    "f07": {
+      "data_key": "severity",
+      "label": "Severity",
+      "type": "text",
+      "optional": false
+    },
+    "f08": {
+      "data_key": "notification_datetime",
+      "label": "Notification datetime",
+      "type": "text",
+      "optional": false
+    },
+    "f09": {
+      "data_key": "response_datetime",
+      "label": "Response datetime",
+      "type": "text",
+      "optional": false
+    },
+    "f10": {
+      "data_key": "restoration_datetime",
+      "label": "Restoration datetime",
+      "type": "text",
+      "optional": false
+    },
+    "f11": {
+      "data_key": "work_status",
+      "label": "Work status",
+      "type": "text",
+      "optional": false
+    },
+    "f12": {
+      "data_key": "record_status",
+      "label": "Record status",
+      "type": "text",
+      "optional": true
+    },
+    "f13": {
+      "data_key": "record_timestamp",
+      "label": "Record timestamp",
+      "type": "text",
+      "optional": true
+    },
+    "f14": {
+      "data_key": "prepared_by_name",
+      "label": "Prepared by Name",
+      "type": "text",
+      "optional": true
+    },
+    "f15": {
+      "data_key": "prepared_by_designation",
+      "label": "Prepared by Position",
+      "type": "text",
+      "optional": true
+    },
+    "f16": {
+      "data_key": "prepared_by_date",
+      "label": "Prepared by Date",
+      "type": "text",
+      "optional": true
+    },
+    "f17": {
+      "data_key": "prepared_by_status",
+      "label": "Prepared by Decision / status",
+      "type": "text",
+      "optional": true
+    },
+    "f18": {
+      "data_key": "reviewed_by_name",
+      "label": "Reviewed by Name",
+      "type": "text",
+      "optional": true
+    },
+    "f19": {
+      "data_key": "reviewed_by_designation",
+      "label": "Reviewed by Position",
+      "type": "text",
+      "optional": true
+    },
+    "f20": {
+      "data_key": "reviewed_by_date",
+      "label": "Reviewed by Date",
+      "type": "text",
+      "optional": true
+    },
+    "f21": {
+      "data_key": "reviewed_by_status",
+      "label": "Reviewed by Decision / status",
+      "type": "text",
+      "optional": true
+    }
+  },
+  "sections": [
+    {
+      "token": "s01",
+      "data_key": "observations",
+      "heading": "Reported fault and work instructions",
+      "optional": true,
+      "kind": "record_narrative",
+      "block_rule": "remove immediately preceding heading and marker paragraph if omitted; otherwise replace marker with styled paragraphs"
+    },
+    {
+      "token": "s02",
+      "data_key": "evidence_attachments",
+      "heading": "Supporting records / attachments",
+      "optional": true,
+      "kind": "record_narrative",
+      "block_rule": "remove immediately preceding heading and marker paragraph if omitted; otherwise replace marker with styled paragraphs"
+    }
+  ],
+  "tables": [
+    {
+      "table_id": "t01",
+      "data_key": "lines",
+      "heading": "Line details",
+      "columns": [
+        {
+          "token": "t01r01",
+          "field": "activity_id",
+          "label": "Activity id"
+        },
+        {
+          "token": "t01r02",
+          "field": "activity_code",
+          "label": "Activity code"
+        },
+        {
+          "token": "t01r03",
+          "field": "assigned_role",
+          "label": "Assigned role"
+        },
+        {
+          "token": "t01r04",
+          "field": "planned_start",
+          "label": "Planned start"
+        },
+        {
+          "token": "t01r05",
+          "field": "actual_start",
+          "label": "Actual start"
+        },
+        {
+          "token": "t01r06",
+          "field": "actual_finish",
+          "label": "Actual finish"
+        },
+        {
+          "token": "t01r07",
+          "field": "status",
+          "label": "Status"
+        }
+      ],
+      "optional": false,
+      "repeat_row_index": 1,
+      "repeat_header": true,
+      "rule": "clone prototype row per supplied record; replace each short token with column field; remove heading and table if optional and empty"
+    }
+  ],
+  "maturity": "layout_ready_content_not_bound",
+  "variant_name": "Standard record",
+  "source_system": "EAM/CMMS",
+  "rule_ids": [
+    "SV02",
+    "SV04",
+    "SV05",
+    "SV06"
+  ],
+  "source_header_fields": [
+    "work_order_id",
+    "asset_id",
+    "service_contract_id",
+    "provider_id",
+    "ticket_id",
+    "severity",
+    "notification_datetime",
+    "response_datetime",
+    "restoration_datetime",
+    "work_status"
+  ],
+  "source_line_fields": [
+    "activity_id",
+    "activity_code",
+    "assigned_role",
+    "planned_start",
+    "actual_start",
+    "actual_finish",
+    "status"
+  ],
+  "omitted_source_line_fields": [],
+  "extra_presentation_fields": [],
+  "note": "Record fields are observed source evidence, not contractual ground truth. Added display fields and field omissions need adapter review.",
+  "path": "templates/enterprise_evidence/E16/E16-A_Breakdown_Ticket_and_Work_Order.docx",
+  "sha256": "62588a7443a08f8363b294e5cad117fc2cc968a32ac47254ca806df0e1f44156"
+}

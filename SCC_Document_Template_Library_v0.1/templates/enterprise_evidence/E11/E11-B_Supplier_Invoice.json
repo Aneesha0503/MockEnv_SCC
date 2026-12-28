@@ -1,0 +1,265 @@
+{
+  "schema_version": "1.0",
+  "template_id": "E11-B",
+  "profile_id": "E11",
+  "variant_code": "B",
+  "category": "enterprise_evidence",
+  "title": "Supplier Invoice",
+  "theme": "finance",
+  "intended_context": "Goods-only invoice; service-entry references not displayed",
+  "fields": {
+    "f01": {
+      "data_key": "issuer_name",
+      "label": "Issuing organization",
+      "type": "text",
+      "optional": false
+    },
+    "f02": {
+      "data_key": "invoice_id",
+      "label": "Invoice no.",
+      "type": "text",
+      "optional": false
+    },
+    "f03": {
+      "data_key": "supplier_id",
+      "label": "Supplier ID",
+      "type": "text",
+      "optional": false
+    },
+    "f04": {
+      "data_key": "contract_id",
+      "label": "Agreement no.",
+      "type": "text",
+      "optional": false
+    },
+    "f05": {
+      "data_key": "po_id",
+      "label": "PO no.",
+      "type": "text",
+      "optional": false
+    },
+    "f06": {
+      "data_key": "invoice_date",
+      "label": "Invoice date",
+      "type": "text",
+      "optional": false
+    },
+    "f07": {
+      "data_key": "currency",
+      "label": "Currency",
+      "type": "text",
+      "optional": false
+    },
+    "f08": {
+      "data_key": "billing_model",
+      "label": "Billing model",
+      "type": "text",
+      "optional": false
+    },
+    "f09": {
+      "data_key": "supplier_name",
+      "label": "Supplier / issuer legal name",
+      "type": "text",
+      "optional": true
+    },
+    "f10": {
+      "data_key": "supplier_address",
+      "label": "Supplier / issuer address",
+      "type": "text",
+      "optional": true
+    },
+    "f11": {
+      "data_key": "buyer_name",
+      "label": "Bill to legal name",
+      "type": "text",
+      "optional": true
+    },
+    "f12": {
+      "data_key": "buyer_address",
+      "label": "Bill to address",
+      "type": "text",
+      "optional": true
+    },
+    "f13": {
+      "data_key": "delivery_reference",
+      "label": "Delivery reference",
+      "type": "text",
+      "optional": true
+    },
+    "f14": {
+      "data_key": "payment_terms",
+      "label": "Payment terms",
+      "type": "text",
+      "optional": true
+    },
+    "f15": {
+      "data_key": "net_total",
+      "label": "Net total",
+      "type": "text",
+      "optional": false
+    },
+    "f16": {
+      "data_key": "tax_total",
+      "label": "Tax total",
+      "type": "text",
+      "optional": false
+    },
+    "f17": {
+      "data_key": "gross_total",
+      "label": "Gross total",
+      "type": "text",
+      "optional": false
+    },
+    "f18": {
+      "data_key": "record_status",
+      "label": "Record status",
+      "type": "text",
+      "optional": true
+    },
+    "f19": {
+      "data_key": "record_timestamp",
+      "label": "Record timestamp",
+      "type": "text",
+      "optional": true
+    },
+    "f20": {
+      "data_key": "issuer_name",
+      "label": "Issuer Name",
+      "type": "text",
+      "optional": true
+    },
+    "f21": {
+      "data_key": "issuer_designation",
+      "label": "Issuer Position",
+      "type": "text",
+      "optional": true
+    },
+    "f22": {
+      "data_key": "issuer_date",
+      "label": "Issuer Date",
+      "type": "text",
+      "optional": true
+    },
+    "f23": {
+      "data_key": "issuer_status",
+      "label": "Issuer Decision / status",
+      "type": "text",
+      "optional": true
+    }
+  },
+  "sections": [
+    {
+      "token": "s01",
+      "data_key": "remarks",
+      "heading": "Commercial references and remarks",
+      "optional": true,
+      "kind": "record_narrative",
+      "block_rule": "remove immediately preceding heading and marker paragraph if omitted; otherwise replace marker with styled paragraphs"
+    },
+    {
+      "token": "s02",
+      "data_key": "evidence_attachments",
+      "heading": "Supporting records / attachments",
+      "optional": true,
+      "kind": "record_narrative",
+      "block_rule": "remove immediately preceding heading and marker paragraph if omitted; otherwise replace marker with styled paragraphs"
+    }
+  ],
+  "tables": [
+    {
+      "table_id": "t01",
+      "data_key": "lines",
+      "heading": "Goods supplied",
+      "columns": [
+        {
+          "token": "t01r01",
+          "field": "invoice_line_id",
+          "label": "Line no."
+        },
+        {
+          "token": "t01r02",
+          "field": "po_line_id",
+          "label": "PO line"
+        },
+        {
+          "token": "t01r03",
+          "field": "product_or_activity_id",
+          "label": "Item / activity"
+        },
+        {
+          "token": "t01r04",
+          "field": "quantity",
+          "label": "Quantity"
+        },
+        {
+          "token": "t01r05",
+          "field": "uom",
+          "label": "UOM"
+        },
+        {
+          "token": "t01r06",
+          "field": "unit_rate",
+          "label": "Unit rate"
+        },
+        {
+          "token": "t01r07",
+          "field": "net_amount",
+          "label": "Net amount"
+        },
+        {
+          "token": "t01r08",
+          "field": "tax_amount",
+          "label": "Tax amount"
+        }
+      ],
+      "optional": false,
+      "repeat_row_index": 1,
+      "repeat_header": true,
+      "rule": "clone prototype row per supplied record; replace each short token with column field; remove heading and table if optional and empty"
+    }
+  ],
+  "maturity": "layout_ready_content_not_bound",
+  "variant_name": "Goods commercial invoice",
+  "source_system": "ERP AP",
+  "rule_ids": [
+    "GD01",
+    "GD05",
+    "SV01",
+    "SV02",
+    "SV09",
+    "SV10"
+  ],
+  "source_header_fields": [
+    "invoice_id",
+    "supplier_id",
+    "contract_id",
+    "po_id",
+    "invoice_date",
+    "currency",
+    "billing_model",
+    "net_total",
+    "tax_total",
+    "gross_total"
+  ],
+  "source_line_fields": [
+    "invoice_line_id",
+    "po_line_id",
+    "service_entry_line_id",
+    "product_or_activity_id",
+    "quantity",
+    "uom",
+    "unit_rate",
+    "net_amount",
+    "tax_amount"
+  ],
+  "omitted_source_line_fields": [
+    "service_entry_line_id"
+  ],
+  "extra_presentation_fields": [
+    "delivery_reference",
+    "payment_terms"
+  ],
+  "note": "Record fields are observed source evidence, not contractual ground truth. Added display fields and field omissions need adapter review.",
+  "path": "templates/enterprise_evidence/E11/E11-B_Supplier_Invoice.docx",
+  "sha256": "0ec89a3c19a775c49487436d2e7de89914f1e9ae0b11f2def6c855a22ea7e9ab"
+}

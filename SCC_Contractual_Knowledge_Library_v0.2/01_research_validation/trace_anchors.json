@@ -1,0 +1,182 @@
+[
+  {
+    "anchor_id": "A01",
+    "source_id": "R01",
+    "source_url": "https://www.webasto.com/en-in/the-group/supplier-management.html",
+    "locator": "PDF pp. 1–2; framework items 1–5 and 8",
+    "paraphrased_observation": "A supplier agreement establishes shared terms; items and prices belong to individual purchase documents and a price annex. Other documents may be incorporated.",
+    "design_implication": "Master/schedule hierarchy; scope and date selection, not copying actual supplier terms.",
+    "source_status": "local_source_examined",
+    "synthetic_design_not_source_fact": true
+  },
+  {
+    "anchor_id": "A02",
+    "source_id": "R02",
+    "source_url": "https://www.webasto.com/en-in/the-group/supplier-management.html",
+    "locator": "PDF p. 4, pricing/payment provisions",
+    "paraphrased_observation": "Additional price or cost changes require express authorization in this example.",
+    "design_implication": "Effective approved rates; avoid treating invoice or PO as contractual authority.",
+    "source_status": "local_source_examined",
+    "synthetic_design_not_source_fact": true
+  },
+  {
+    "anchor_id": "A03",
+    "source_id": "R06",
+    "source_url": "https://www.webasto.com/en-in/the-group/supplier-management.html",
+    "locator": "PDF pp. 18–22, deviations and complaint handling",
+    "paraphrased_observation": "Deviations and complaint resolution have distinct processes; structured corrective action is used for specified problems.",
+    "design_implication": "Model scoped approval and corrective-action tracking; not a universal customer threshold.",
+    "source_status": "local_source_examined",
+    "synthetic_design_not_source_fact": true
+  },
+  {
+    "anchor_id": "A04",
+    "source_id": "R06",
+    "source_url": "https://www.webasto.com/en-in/the-group/supplier-management.html",
+    "locator": "PDF pp. 4, 14, 17, certificates and quality evidence",
+    "paraphrased_observation": "Quality certifications and associated product/quality evidence are distinguishable.",
+    "design_implication": "Batch-specific acceptance certificate versus supplier certificate as separate types.",
+    "source_status": "local_source_examined",
+    "synthetic_design_not_source_fact": true
+  },
+  {
+    "anchor_id": "A05",
+    "source_id": "R08",
+    "source_url": "https://www.webasto.com/en-in/the-group/supplier-management.html",
+    "locator": "PDF p. 32, supplier delivery performance",
+    "paraphrased_observation": "Delivery performance considers quantities and delivery dates.",
+    "design_implication": "Schedule-line due date and quantity; metric definition must be contract-specific.",
+    "source_status": "local_source_examined",
+    "synthetic_design_not_source_fact": true
+  },
+  {
+    "anchor_id": "A06",
+    "source_id": "R04",
+    "source_url": "https://www.webasto.com/en-in/the-group/supplier-management.html",
+    "locator": "PDF pp. 1–4, warranty and cost arrangement",
+    "paraphrased_observation": "Separate warranty and reimbursement document exists, including treatment of costs and returns.",
+    "design_implication": "Recovery categories, limits, attribution and remedy; no inferred liability.",
+    "source_status": "local_source_examined",
+    "synthetic_design_not_source_fact": true
+  },
+  {
+    "anchor_id": "A07",
+    "source_id": "R05",
+    "source_url": "https://www.webasto.com/en-in/the-group/supplier-management.html",
+    "locator": "PDF pp. 1–3, warranty return analysis",
+    "paraphrased_observation": "Warranty returns may be subject to technical analysis.",
+    "design_implication": "Failure occurrence and attribution are separate gates.",
+    "source_status": "local_source_examined",
+    "synthetic_design_not_source_fact": true
+  },
+  {
+    "anchor_id": "A08",
+    "source_id": "R15",
+    "source_url": "https://www.gov.uk/government/publications/the-mid-tier-contract-schedule-3-charges",
+    "locator": "DOCX paragraphs 8, 37–46 (paragraph sequence from python-docx); charging/indexation",
+    "paraphrased_observation": "Indexation is conditional on the agreed award and charging mechanism.",
+    "design_implication": "Only authorized price formula and schedule determine effective rate.",
+    "source_status": "local_source_examined",
+    "synthetic_design_not_source_fact": true
+  },
+  {
+    "anchor_id": "A09",
+    "source_id": "R17",
+    "source_url": "https://www.gov.uk/government/publications/the-mid-tier-contract-schedule-10-service-levels",
+    "locator": "DOCX paragraphs 6–9, 18–32 and 82–93; performance/credits/reporting",
+    "paraphrased_observation": "Performance monitoring and contract-defined credits are separate from general loss.",
+    "design_implication": "Availability metrics and caps; verify fee base, credits, eligible downtime.",
+    "source_status": "local_source_examined",
+    "synthetic_design_not_source_fact": true
+  },
+  {
+    "anchor_id": "A10",
+    "source_id": "R18",
+    "source_url": "https://www.gov.uk/government/publications/the-mid-tier-contract-schedule-21-variation-form",
+    "locator": "DOCX paragraph 2; variation form",
+    "paraphrased_observation": "The form is used to document changes via the contract change provision.",
+    "design_implication": "Approval, amended scope, effective version, and unaffected terms.",
+    "source_status": "local_source_examined",
+    "synthetic_design_not_source_fact": true
+  },
+  {
+    "anchor_id": "A11",
+    "source_id": "R23",
+    "source_url": "https://cdsco.gov.in/opencms/export/sites/CDSCO_WEB/Pdf-documents/gem2024.pdf",
+    "locator": "PDF pp. 30–32, 38–40, 44–46, AMC scope and payment/penalty",
+    "paraphrased_observation": "Maintenance scope and payment conditions may include defined preventive activities and covered repair/parts.",
+    "design_implication": "Comprehensive and separately billable services are different.",
+    "source_status": "local_source_examined",
+    "synthetic_design_not_source_fact": true
+  },
+  {
+    "anchor_id": "A12",
+    "source_id": "R24",
+    "source_url": "https://www.indembassybern.gov.in/content/Tender-document_AIIMS-CNC-New-Delhi_Mass-Spectrometers_23.02.2026.pdf",
+    "locator": "PDF pp. 51–53 and 65, uptime and CAMC contract form",
+    "paraphrased_observation": "Warranty and maintenance availability/coverage commitments are expressed with defined periods and possible remedies.",
+    "design_implication": "Coverage start, annual schedule and availability calculation; not importing thresholds.",
+    "source_status": "local_source_examined",
+    "synthetic_design_not_source_fact": true
+  },
+  {
+    "anchor_id": "A13",
+    "source_id": "R25",
+    "source_url": "https://mpcb.gov.in/sites/default/files/tenders/RFP_Doc_2025_MPCB_1171264_1.pdf",
+    "locator": "PDF pp. 37, 44–45, 95–96, receipt and supporting service evidence",
+    "paraphrased_observation": "Receipt and service/payment documents provide operational acceptance support.",
+    "design_implication": "Receipt distinct from final acceptance and invoice evidence.",
+    "source_status": "local_source_examined",
+    "synthetic_design_not_source_fact": true
+  },
+  {
+    "anchor_id": "A14",
+    "source_id": "X01",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/704440/000116169725000426/ex_10-1.htm",
+    "locator": "SEC exhibit §3.5, volume rebate",
+    "paraphrased_observation": "Paid purchases and annual thresholds are part of eligibility; credit settlement follows the specified achievement/period and terms. Some values are redacted.",
+    "design_implication": "Different spend eligibility bases, due events and credit application; numeric fixtures are invented.",
+    "source_status": "online_filing_reopened_not_archived",
+    "synthetic_design_not_source_fact": true
+  },
+  {
+    "anchor_id": "A15",
+    "source_id": "X03",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1786431/000162828023017042/reyn-2023331x10qxexx102.htm",
+    "locator": "SEC related master as reproduced in filing 1786431, 2023 exhibit 10.2, §4",
+    "paraphrased_observation": "Specific purchase schedules can take precedence only over relevant product/time scope.",
+    "design_implication": "Scoped precedence and conflict handling.",
+    "source_status": "online_filing_reopened_not_archived",
+    "synthetic_design_not_source_fact": true
+  },
+  {
+    "anchor_id": "A16",
+    "source_id": "X04",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1527508/000095017023019031/ptve-ex10_8.htm",
+    "locator": "SEC 2023 exhibit 10.8, Amendment to Purchase Schedule ¶2–4",
+    "paraphrased_observation": "A change can have a delayed effective date, an explicitly agreed historical adjustment, and untouched remaining provisions.",
+    "design_implication": "Separate prospective effective date from explicit true-up, which is deferred.",
+    "source_status": "online_filing_reopened_not_archived",
+    "synthetic_design_not_source_fact": true
+  },
+  {
+    "anchor_id": "A17",
+    "source_id": "X05",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/105770/000010577016000086/ex101exxonamendment.htm",
+    "locator": "SEC 2016 exhibit 10.1, price-adjustment paragraph",
+    "paraphrased_observation": "Commodity-linked mechanisms can use ranges, averages and notifications rather than a simple continuous formula. Some values omitted.",
+    "design_implication": "Do not treat all indices as one formula; use selected formula model, defer complex brackets.",
+    "source_status": "online_filing_reopened_not_archived",
+    "synthetic_design_not_source_fact": true
+  },
+  {
+    "anchor_id": "A18",
+    "source_id": "X09",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/926326/000104746904006851/a2130043zex-10_27.htm",
+    "locator": "SEC exhibit 10.27 §3.1–3.3",
+    "paraphrased_observation": "SOW rates, detailed timesheets and itemized service invoices can be linked; acceptance and expenses have distinct treatment.",
+    "design_implication": "Hourly rates and evidenced activities with approval separate from fixed/milestone fees.",
+    "source_status": "online_filing_reopened_not_archived",
+    "synthetic_design_not_source_fact": true
+  }
+]

@@ -1,0 +1,54 @@
+{
+  "fields": {
+    "issuer_name": "Meridian Industrial Systems",
+    "buyer_name": "Meridian Industrial Systems",
+    "supplier_name": "Northfield Components",
+    "buyer_address": "Plant A, Industrial Estate",
+    "supplier_address": "Unit 7, Engineering Park",
+    "document_version": "1",
+    "effective_from": "1 January 2026",
+    "effective_to": "31 December 2026",
+    "issued_on": "1 January 2026",
+    "for_the_buyer_name": "A. Rao",
+    "for_the_buyer_designation": "Procurement representative",
+    "for_the_buyer_date": "1 January 2026",
+    "for_the_buyer_status": "Approved",
+    "for_the_supplier_name": "R. Shah",
+    "for_the_supplier_designation": "Commercial representative",
+    "for_the_supplier_date": "1 January 2026",
+    "for_the_supplier_status": "Approved",
+    "document_id": "G-MSA",
+    "parent_contract_id": null
+  },
+  "sections": {
+    "agreement_scope_and_duration": [
+      "Meridian Industrial Systems and Northfield Components record the framework for recurring production component supply to PLANT-A. The covered item is industrial bearing BRG-A100, revision R2. This agreement covers the 2026 calendar year."
+    ],
+    "order_formation_and_releases": [
+      "Purchase orders identify the item, quantity, delivery destination and applicable terms. Commercial and technical commitments are recorded in the incorporated documents for that scope."
+    ],
+    "delivery_and_acceptance": [
+      "Receiving and quality disposition records are associated with the original purchase order and lot. The applicable acceptance and remedy terms are documented separately in G-QAA."
+    ],
+    "commercial_terms": [
+      "Product and pricing schedule PS-BRG (G-PRICE) states the approved rates. The annual rebate is governed by G-REBATE. Each referenced document applies to its identified scope."
+    ],
+    "quality_remedies_and_exceptions": [
+      "G-QAA governs the covered inspection, batch documentation, replacement and cost responsibilities."
+    ],
+    "changes_and_notices": [
+      "Any later approved amendment must identify its applicable scope and effective event. The original source instrument remains part of the agreement record."
+    ]
+  },
+  "tables": {
+    "schedule": [
+      {
+        "product_id": "BRG-A100",
+        "description": "Industrial bearing, R2",
+        "uom": "EA",
+        "site_id": "PLANT-A",
+        "price_schedule_id": "PS-BRG (G-PRICE)"
+      }
+    ]
+  }
+}

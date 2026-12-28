@@ -1,0 +1,932 @@
+[
+  {
+    "fixture_id": "F001",
+    "check_id": "CHK-01",
+    "pack_id": "PK-GOODS",
+    "description": "Post-amendment PO: 1000 × (2500−2400)",
+    "normalized_inputs": {
+      "qty": "1000",
+      "billed_rate": "2500",
+      "rate": "2400",
+      "currency": "INR",
+      "complete": true
+    },
+    "expected": {
+      "status": "FAIL",
+      "potential_excess": "100000.00"
+    }
+  },
+  {
+    "fixture_id": "F002",
+    "check_id": "CHK-01",
+    "pack_id": "PK-GOODS",
+    "description": "Pre-amendment order retains old price even when invoice is later",
+    "normalized_inputs": {
+      "qty": "1000",
+      "billed_rate": "2500",
+      "rate": "2500",
+      "currency": "INR",
+      "complete": true
+    },
+    "expected": {
+      "status": "PASS",
+      "potential_excess": "0.00"
+    }
+  },
+  {
+    "fixture_id": "F003",
+    "check_id": "CHK-01",
+    "pack_id": "PK-GOODS",
+    "description": "No unambiguous applicable price",
+    "normalized_inputs": {
+      "qty": "1000",
+      "billed_rate": "2500",
+      "rate": null,
+      "currency": "INR",
+      "complete": false
+    },
+    "expected": {
+      "status": "INSUFFICIENT_EVIDENCE"
+    }
+  },
+  {
+    "fixture_id": "F004",
+    "check_id": "CHK-01",
+    "pack_id": "PK-GOODS",
+    "description": "Underbilling is not recovery",
+    "normalized_inputs": {
+      "qty": "1000",
+      "billed_rate": "2300",
+      "rate": "2400",
+      "currency": "INR",
+      "complete": true
+    },
+    "expected": {
+      "status": "REVIEW_UNDERCHARGE",
+      "potential_excess": "0.00"
+    }
+  },
+  {
+    "fixture_id": "F005",
+    "check_id": "CHK-02",
+    "pack_id": "PK-GOODS",
+    "description": "950 accepted, 1000 invoiced at 2500; separate pre-amendment scenario",
+    "normalized_inputs": {
+      "accepted": "950",
+      "distinct_deviation": "0",
+      "prior_billed": "0",
+      "qty": "1000",
+      "rate": "2500",
+      "complete": true
+    },
+    "expected": {
+      "status": "FAIL",
+      "unsupported_qty": "50",
+      "potential_excess": "125000.00"
+    }
+  },
+  {
+    "fixture_id": "F006",
+    "check_id": "CHK-02",
+    "pack_id": "PK-GOODS",
+    "description": "Disjoint 50 expressly approved billable deviation units in alternate variant",
+    "normalized_inputs": {
+      "accepted": "950",
+      "distinct_deviation": "50",
+      "prior_billed": "0",
+      "qty": "1000",
+      "rate": "2500",
+      "complete": true
+    },
+    "expected": {
+      "status": "PASS",
+      "unsupported_qty": "0",
+      "potential_excess": "0.00"
+    }
+  },
+  {
+    "fixture_id": "F007",
+    "check_id": "CHK-02",
+    "pack_id": "PK-GOODS",
+    "description": "Inspection pending: no confirmed discrepancy",
+    "normalized_inputs": {
+      "accepted": "950",
+      "distinct_deviation": "0",
+      "prior_billed": "0",
+      "qty": "1000",
+      "rate": "2500",
+      "complete": false
+    },
+    "expected": {
+      "status": "INSUFFICIENT_EVIDENCE"
+    }
+  },
+  {
+    "fixture_id": "F008",
+    "check_id": "CHK-02",
+    "pack_id": "PK-GOODS",
+    "description": "Prior allocated accepted units consume eligibility",
+    "normalized_inputs": {
+      "accepted": "950",
+      "distinct_deviation": "0",
+      "prior_billed": "900",
+      "qty": "100",
+      "rate": "2500",
+      "complete": true
+    },
+    "expected": {
+      "status": "FAIL",
+      "unsupported_qty": "50",
+      "potential_excess": "125000.00"
+    }
+  },
+  {
+    "fixture_id": "F009",
+    "check_id": "CHK-03",
+    "pack_id": "PK-GOODS",
+    "description": "50 rejected, partial replacement of 30",
+    "normalized_inputs": {
+      "required": "50",
+      "accepted_replacement": "30",
+      "complete": true
+    },
+    "expected": {
+      "status": "OPEN",
+      "open_qty": "20"
+    }
+  },
+  {
+    "fixture_id": "F010",
+    "check_id": "CHK-03",
+    "pack_id": "PK-GOODS",
+    "description": "All 50 accepted replacements fulfilled",
+    "normalized_inputs": {
+      "required": "50",
+      "accepted_replacement": "50",
+      "complete": true
+    },
+    "expected": {
+      "status": "PASS",
+      "open_qty": "0"
+    }
+  },
+  {
+    "fixture_id": "F011",
+    "check_id": "CHK-04",
+    "pack_id": "PK-GOODS",
+    "description": "Replacement due 16 July; as of 17 July still 20 outstanding",
+    "normalized_inputs": {
+      "trigger": "2026-07-01",
+      "days": 15,
+      "as_of": "2026-07-17",
+      "required": "50",
+      "accepted_as_of": "30",
+      "accepted_by_due": "30",
+      "complete": true
+    },
+    "expected": {
+      "status": "OVERDUE",
+      "due": "2026-07-16",
+      "open_qty": "20"
+    }
+  },
+  {
+    "fixture_id": "F012",
+    "check_id": "CHK-04",
+    "pack_id": "PK-GOODS",
+    "description": "At deadline inclusive, remaining is pending not overdue",
+    "normalized_inputs": {
+      "trigger": "2026-07-01",
+      "days": 15,
+      "as_of": "2026-07-16",
+      "required": "50",
+      "accepted_as_of": "30",
+      "accepted_by_due": "30",
+      "complete": true
+    },
+    "expected": {
+      "status": "OPEN",
+      "due": "2026-07-16",
+      "open_qty": "20"
+    }
+  },
+  {
+    "fixture_id": "F013",
+    "check_id": "CHK-04",
+    "pack_id": "PK-GOODS",
+    "description": "Completed after deadline; history retained",
+    "normalized_inputs": {
+      "trigger": "2026-07-01",
+      "days": 15,
+      "as_of": "2026-07-20",
+      "required": "50",
+      "accepted_as_of": "50",
+      "accepted_by_due": "30",
+      "complete": true
+    },
+    "expected": {
+      "status": "CLOSED_LATE",
+      "due": "2026-07-16",
+      "open_qty": "0"
+    }
+  },
+  {
+    "fixture_id": "F014",
+    "check_id": "CHK-04",
+    "pack_id": "PK-GOODS",
+    "description": "Acknowledgment not known",
+    "normalized_inputs": {
+      "trigger": null,
+      "days": 15,
+      "as_of": "2026-07-20",
+      "required": "50",
+      "accepted_as_of": "0",
+      "accepted_by_due": "0",
+      "complete": false
+    },
+    "expected": {
+      "status": "INSUFFICIENT_EVIDENCE"
+    }
+  },
+  {
+    "fixture_id": "F015",
+    "check_id": "CHK-05",
+    "pack_id": "PK-GOODS",
+    "description": "Replacement material and freight incorrectly charged",
+    "normalized_inputs": {
+      "material": "12000",
+      "freight": "1500",
+      "allowed_freight": "0",
+      "complete": true
+    },
+    "expected": {
+      "status": "FAIL",
+      "potential_excess": "13500.00"
+    }
+  },
+  {
+    "fixture_id": "F016",
+    "check_id": "CHK-05",
+    "pack_id": "PK-GOODS",
+    "description": "No replacement charge",
+    "normalized_inputs": {
+      "material": "0",
+      "freight": "0",
+      "allowed_freight": "0",
+      "complete": true
+    },
+    "expected": {
+      "status": "PASS",
+      "potential_excess": "0.00"
+    }
+  },
+  {
+    "fixture_id": "F017",
+    "check_id": "CHK-05",
+    "pack_id": "PK-GOODS",
+    "description": "Alternate approved freight capped at 1000 of actual 1200",
+    "normalized_inputs": {
+      "material": "0",
+      "freight": "1500",
+      "allowed_freight": "1000",
+      "complete": true
+    },
+    "expected": {
+      "status": "FAIL",
+      "potential_excess": "500.00"
+    }
+  },
+  {
+    "fixture_id": "F018",
+    "check_id": "CHK-06",
+    "pack_id": "PK-GOODS",
+    "description": "Correct batch certificate available before release",
+    "normalized_inputs": {
+      "required": true,
+      "present": true,
+      "match": true,
+      "available_on_time": true,
+      "valid": true,
+      "search_complete": true
+    },
+    "expected": {
+      "status": "PASS"
+    }
+  },
+  {
+    "fixture_id": "F019",
+    "check_id": "CHK-06",
+    "pack_id": "PK-GOODS",
+    "description": "Certificate search incomplete",
+    "normalized_inputs": {
+      "required": true,
+      "present": false,
+      "match": null,
+      "available_on_time": null,
+      "valid": null,
+      "search_complete": false
+    },
+    "expected": {
+      "status": "INSUFFICIENT_EVIDENCE"
+    }
+  },
+  {
+    "fixture_id": "F020",
+    "check_id": "CHK-06",
+    "pack_id": "PK-GOODS",
+    "description": "Known late certificate",
+    "normalized_inputs": {
+      "required": true,
+      "present": true,
+      "match": true,
+      "available_on_time": false,
+      "valid": true,
+      "search_complete": true
+    },
+    "expected": {
+      "status": "FAIL"
+    }
+  },
+  {
+    "fixture_id": "F021",
+    "check_id": "CHK-06",
+    "pack_id": "PK-GOODS",
+    "description": "Certificate not contractually applicable",
+    "normalized_inputs": {
+      "required": false,
+      "present": false,
+      "match": null,
+      "available_on_time": null,
+      "valid": null,
+      "search_complete": true
+    },
+    "expected": {
+      "status": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "fixture_id": "F022",
+    "check_id": "CHK-06",
+    "pack_id": "PK-GOODS",
+    "description": "Required certificate confirmed absent at gate",
+    "normalized_inputs": {
+      "required": true,
+      "present": false,
+      "match": null,
+      "available_on_time": null,
+      "valid": null,
+      "search_complete": true
+    },
+    "expected": {
+      "status": "FAIL"
+    }
+  },
+  {
+    "fixture_id": "F023",
+    "check_id": "CHK-07",
+    "pack_id": "PK-SERVICE",
+    "description": "Hourly technician charged 550 vs 500 for 10 accepted hours",
+    "normalized_inputs": {
+      "base_rate": "500",
+      "multiplier": "1",
+      "billed_rate": "550",
+      "qty": "10",
+      "complete": true,
+      "model": "TIME_AND_MATERIALS"
+    },
+    "expected": {
+      "status": "FAIL",
+      "potential_excess": "500.00"
+    }
+  },
+  {
+    "fixture_id": "F024",
+    "check_id": "CHK-07",
+    "pack_id": "PK-SERVICE",
+    "description": "Fixed-fee scope not hourly",
+    "normalized_inputs": {
+      "base_rate": "500",
+      "multiplier": "1",
+      "billed_rate": "550",
+      "qty": "10",
+      "complete": true,
+      "model": "FIXED_PRICE"
+    },
+    "expected": {
+      "status": "NOT_APPLICABLE"
+    }
+  },
+  {
+    "fixture_id": "F025",
+    "check_id": "CHK-07",
+    "pack_id": "PK-SERVICE",
+    "description": "Approved premium 1.5 × 500 = 750",
+    "normalized_inputs": {
+      "base_rate": "500",
+      "multiplier": "1.5",
+      "billed_rate": "750",
+      "qty": "10",
+      "complete": true,
+      "model": "TIME_AND_MATERIALS"
+    },
+    "expected": {
+      "status": "PASS",
+      "potential_excess": "0.00"
+    }
+  },
+  {
+    "fixture_id": "F026",
+    "check_id": "CHK-08",
+    "pack_id": "PK-SERVICE",
+    "description": "880 billed, 848 supported at first review (hours represented minutes)",
+    "normalized_inputs": {
+      "billed_minutes": 52800,
+      "eligible_minutes": 50880,
+      "prior_minutes": 0,
+      "rate": "500",
+      "complete": false,
+      "model": "TIME_AND_MATERIALS"
+    },
+    "expected": {
+      "status": "PROVISIONAL",
+      "unsupported_minutes": 1920,
+      "potential_excess": "16000.00"
+    }
+  },
+  {
+    "fixture_id": "F027",
+    "check_id": "CHK-08",
+    "pack_id": "PK-SERVICE",
+    "description": "After 16 substitute and 8 offsite hours accepted, 872 supported",
+    "normalized_inputs": {
+      "billed_minutes": 52800,
+      "eligible_minutes": 52320,
+      "prior_minutes": 0,
+      "rate": "500",
+      "complete": true,
+      "model": "TIME_AND_MATERIALS"
+    },
+    "expected": {
+      "status": "FAIL",
+      "unsupported_minutes": 480,
+      "potential_excess": "4000.00"
+    }
+  },
+  {
+    "fixture_id": "F028",
+    "check_id": "CHK-08",
+    "pack_id": "PK-SERVICE",
+    "description": "All 872 billed hours now evidenced",
+    "normalized_inputs": {
+      "billed_minutes": 52320,
+      "eligible_minutes": 52320,
+      "prior_minutes": 0,
+      "rate": "500",
+      "complete": true,
+      "model": "TIME_AND_MATERIALS"
+    },
+    "expected": {
+      "status": "PASS",
+      "unsupported_minutes": 0,
+      "potential_excess": "0.00"
+    }
+  },
+  {
+    "fixture_id": "F029",
+    "check_id": "CHK-09",
+    "pack_id": "PK-SERVICE",
+    "description": "Time entry capacity 120 minutes with 90 already charged and 60 new",
+    "normalized_inputs": {
+      "current_minutes": 60,
+      "prior_effective_minutes": 90,
+      "capacity_minutes": 120,
+      "overlap_minutes": 0,
+      "complete": true
+    },
+    "expected": {
+      "status": "FAIL",
+      "duplicate_minutes": 30
+    }
+  },
+  {
+    "fixture_id": "F030",
+    "check_id": "CHK-09",
+    "pack_id": "PK-SERVICE",
+    "description": "Overlapping 15-minute segment with no aggregate overcapacity",
+    "normalized_inputs": {
+      "current_minutes": 60,
+      "prior_effective_minutes": 30,
+      "capacity_minutes": 120,
+      "overlap_minutes": 15,
+      "complete": true
+    },
+    "expected": {
+      "status": "FAIL",
+      "duplicate_minutes": 15
+    }
+  },
+  {
+    "fixture_id": "F031",
+    "check_id": "CHK-09",
+    "pack_id": "PK-SERVICE",
+    "description": "Reversal of original allocation permits allowed rebilling",
+    "normalized_inputs": {
+      "current_minutes": 60,
+      "prior_effective_minutes": 0,
+      "capacity_minutes": 120,
+      "overlap_minutes": 0,
+      "complete": true
+    },
+    "expected": {
+      "status": "PASS",
+      "duplicate_minutes": 0
+    }
+  },
+  {
+    "fixture_id": "F032",
+    "check_id": "CHK-10",
+    "pack_id": "PK-SERVICE",
+    "description": "Two required, one qualified worker",
+    "normalized_inputs": {
+      "actual": "1",
+      "minimum": "2",
+      "complete": true
+    },
+    "expected": {
+      "status": "FAIL",
+      "shortfall": "1"
+    }
+  },
+  {
+    "fixture_id": "F033",
+    "check_id": "CHK-10",
+    "pack_id": "PK-SERVICE",
+    "description": "Approved qualified substitute provides second worker",
+    "normalized_inputs": {
+      "actual": "2",
+      "minimum": "2",
+      "complete": true
+    },
+    "expected": {
+      "status": "PASS",
+      "shortfall": "0"
+    }
+  },
+  {
+    "fixture_id": "F034",
+    "check_id": "CHK-10",
+    "pack_id": "PK-SERVICE",
+    "description": "Attendance incomplete",
+    "normalized_inputs": {
+      "actual": "1",
+      "minimum": "2",
+      "complete": false
+    },
+    "expected": {
+      "status": "INSUFFICIENT_EVIDENCE"
+    }
+  },
+  {
+    "fixture_id": "F035",
+    "check_id": "CHK-11",
+    "pack_id": "PK-SERVICE",
+    "description": "95% availability misses 98% contract threshold",
+    "normalized_inputs": {
+      "eligible_minutes": 12000,
+      "downtime_minutes": 600,
+      "target_pct": "98",
+      "complete": true
+    },
+    "expected": {
+      "status": "FAIL",
+      "availability_pct": "95.00"
+    }
+  },
+  {
+    "fixture_id": "F036",
+    "check_id": "CHK-11",
+    "pack_id": "PK-SERVICE",
+    "description": "Exactly 98% passes",
+    "normalized_inputs": {
+      "eligible_minutes": 12000,
+      "downtime_minutes": 240,
+      "target_pct": "98",
+      "complete": true
+    },
+    "expected": {
+      "status": "PASS",
+      "availability_pct": "98.00"
+    }
+  },
+  {
+    "fixture_id": "F037",
+    "check_id": "CHK-11",
+    "pack_id": "PK-SERVICE",
+    "description": "No contracted operating time",
+    "normalized_inputs": {
+      "eligible_minutes": 0,
+      "downtime_minutes": 0,
+      "target_pct": "98",
+      "complete": true
+    },
+    "expected": {
+      "status": "NOT_EVALUABLE"
+    }
+  },
+  {
+    "fixture_id": "F038",
+    "check_id": "CHK-11",
+    "pack_id": "PK-SERVICE",
+    "description": "Downtime exceeds eligible window: error",
+    "normalized_inputs": {
+      "eligible_minutes": 1000,
+      "downtime_minutes": 1001,
+      "target_pct": "98",
+      "complete": true
+    },
+    "expected": {
+      "status": "DATA_ERROR"
+    }
+  },
+  {
+    "fixture_id": "F039",
+    "check_id": "CHK-12",
+    "pack_id": "PK-GOODS",
+    "description": "25m eligible net paid spend × 2%",
+    "normalized_inputs": {
+      "spend": "25000000",
+      "threshold": "20000000",
+      "rate_pct": "2",
+      "complete": true,
+      "period_closed": true
+    },
+    "expected": {
+      "status": "CALCULATED_ENTITLEMENT",
+      "entitlement": "500000.00"
+    }
+  },
+  {
+    "fixture_id": "F040",
+    "check_id": "CHK-12",
+    "pack_id": "PK-GOODS",
+    "description": "Threshold is inclusive",
+    "normalized_inputs": {
+      "spend": "20000000",
+      "threshold": "20000000",
+      "rate_pct": "2",
+      "complete": true,
+      "period_closed": true
+    },
+    "expected": {
+      "status": "CALCULATED_ENTITLEMENT",
+      "entitlement": "400000.00"
+    }
+  },
+  {
+    "fixture_id": "F041",
+    "check_id": "CHK-12",
+    "pack_id": "PK-GOODS",
+    "description": "Below threshold",
+    "normalized_inputs": {
+      "spend": "19999999.99",
+      "threshold": "20000000",
+      "rate_pct": "2",
+      "complete": true,
+      "period_closed": true
+    },
+    "expected": {
+      "status": "PASS",
+      "entitlement": "0.00"
+    }
+  },
+  {
+    "fixture_id": "F042",
+    "check_id": "CHK-12",
+    "pack_id": "PK-GOODS",
+    "description": "Unclosed measurement period: estimate only",
+    "normalized_inputs": {
+      "spend": "25000000",
+      "threshold": "20000000",
+      "rate_pct": "2",
+      "complete": true,
+      "period_closed": false
+    },
+    "expected": {
+      "status": "PROVISIONAL",
+      "entitlement": "500000.00"
+    }
+  },
+  {
+    "fixture_id": "F043",
+    "check_id": "CHK-13",
+    "pack_id": "PK-GOODS",
+    "description": "500k entitlement, 300k applied, after due date",
+    "normalized_inputs": {
+      "amount": "500000",
+      "settled": "300000",
+      "due": "2027-01-30",
+      "as_of": "2027-02-01",
+      "complete": true
+    },
+    "expected": {
+      "status": "OVERDUE",
+      "remaining": "200000.00",
+      "over_settlement": "0.00"
+    }
+  },
+  {
+    "fixture_id": "F044",
+    "check_id": "CHK-13",
+    "pack_id": "PK-GOODS",
+    "description": "Before/at due with balance open",
+    "normalized_inputs": {
+      "amount": "500000",
+      "settled": "300000",
+      "due": "2027-01-30",
+      "as_of": "2027-01-30",
+      "complete": true
+    },
+    "expected": {
+      "status": "OPEN",
+      "remaining": "200000.00",
+      "over_settlement": "0.00"
+    }
+  },
+  {
+    "fixture_id": "F045",
+    "check_id": "CHK-13",
+    "pack_id": "PK-GOODS",
+    "description": "Fully applied",
+    "normalized_inputs": {
+      "amount": "500000",
+      "settled": "500000",
+      "due": "2027-01-30",
+      "as_of": "2027-02-01",
+      "complete": true
+    },
+    "expected": {
+      "status": "PASS",
+      "remaining": "0.00",
+      "over_settlement": "0.00"
+    }
+  },
+  {
+    "fixture_id": "F046",
+    "check_id": "CHK-14",
+    "pack_id": "PK-EQUIPMENT",
+    "description": "18-month failure inside 24-month window; verified cause and timely notice",
+    "normalized_inputs": {
+      "start": "2025-04-01",
+      "months": 24,
+      "failure": "2026-10-01",
+      "discovery": "2026-10-02",
+      "notice": "2026-10-08",
+      "notice_days": 15,
+      "covered": true,
+      "attribution": true,
+      "excluded": false
+    },
+    "expected": {
+      "status": "CANDIDATE_ELIGIBLE",
+      "coverage_end_exclusive": "2027-04-01"
+    }
+  },
+  {
+    "fixture_id": "F047",
+    "check_id": "CHK-14",
+    "pack_id": "PK-EQUIPMENT",
+    "description": "Failure on exclusive warranty end date",
+    "normalized_inputs": {
+      "start": "2025-04-01",
+      "months": 24,
+      "failure": "2027-04-01",
+      "discovery": "2027-04-01",
+      "notice": "2027-04-02",
+      "notice_days": 15,
+      "covered": true,
+      "attribution": true,
+      "excluded": false
+    },
+    "expected": {
+      "status": "NOT_ELIGIBLE",
+      "coverage_end_exclusive": "2027-04-01"
+    }
+  },
+  {
+    "fixture_id": "F048",
+    "check_id": "CHK-14",
+    "pack_id": "PK-EQUIPMENT",
+    "description": "Cause unresolved, in warranty window",
+    "normalized_inputs": {
+      "start": "2025-04-01",
+      "months": 24,
+      "failure": "2026-10-01",
+      "discovery": "2026-10-02",
+      "notice": "2026-10-08",
+      "notice_days": 15,
+      "covered": true,
+      "attribution": null,
+      "excluded": null
+    },
+    "expected": {
+      "status": "NEEDS_REVIEW",
+      "coverage_end_exclusive": "2027-04-01"
+    }
+  },
+  {
+    "fixture_id": "F049",
+    "check_id": "CHK-14",
+    "pack_id": "PK-EQUIPMENT",
+    "description": "Known excluded misuse",
+    "normalized_inputs": {
+      "start": "2025-04-01",
+      "months": 24,
+      "failure": "2026-10-01",
+      "discovery": "2026-10-02",
+      "notice": "2026-10-08",
+      "notice_days": 15,
+      "covered": true,
+      "attribution": true,
+      "excluded": true
+    },
+    "expected": {
+      "status": "NOT_ELIGIBLE",
+      "coverage_end_exclusive": "2027-04-01"
+    }
+  },
+  {
+    "fixture_id": "F050",
+    "check_id": "CHK-14",
+    "pack_id": "PK-EQUIPMENT",
+    "description": "Notice exceeds 15 calendar days after discovery",
+    "normalized_inputs": {
+      "start": "2025-04-01",
+      "months": 24,
+      "failure": "2026-10-01",
+      "discovery": "2026-10-02",
+      "notice": "2026-10-18",
+      "notice_days": 15,
+      "covered": true,
+      "attribution": true,
+      "excluded": false
+    },
+    "expected": {
+      "status": "NOT_ELIGIBLE",
+      "coverage_end_exclusive": "2027-04-01"
+    }
+  },
+  {
+    "fixture_id": "F051",
+    "check_id": "CHK-15",
+    "pack_id": "PK-GOODS",
+    "description": "Illustrative approved settlement 150k with 120k applied",
+    "normalized_inputs": {
+      "amount": "150000",
+      "settled": "120000",
+      "due": "2027-03-01",
+      "as_of": "2027-03-02",
+      "complete": true
+    },
+    "expected": {
+      "status": "OVERDUE",
+      "remaining": "30000.00",
+      "over_settlement": "0.00"
+    }
+  },
+  {
+    "fixture_id": "F052",
+    "check_id": "CHK-15",
+    "pack_id": "PK-GOODS",
+    "description": "Previously applied 150k but 20k reversed; remaining reopened",
+    "normalized_inputs": {
+      "amount": "150000",
+      "settled": "130000",
+      "due": "2027-03-01",
+      "as_of": "2027-03-02",
+      "complete": true
+    },
+    "expected": {
+      "status": "OVERDUE",
+      "remaining": "20000.00",
+      "over_settlement": "0.00"
+    }
+  },
+  {
+    "fixture_id": "F053",
+    "check_id": "CHK-15",
+    "pack_id": "PK-GOODS",
+    "description": "Over-settlement: not negative recovery",
+    "normalized_inputs": {
+      "amount": "150000",
+      "settled": "160000",
+      "due": "2027-03-01",
+      "as_of": "2027-03-02",
+      "complete": true
+    },
+    "expected": {
+      "status": "REVIEW_OVER_SETTLEMENT",
+      "remaining": "0.00",
+      "over_settlement": "10000.00"
+    }
+  }
+]

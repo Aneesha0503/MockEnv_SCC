@@ -1,0 +1,579 @@
+[
+  {
+    "pack_id": "PK-GOODS",
+    "profile_name": "Production component supply and rebate",
+    "buyer_id": "MFG-SYN-01",
+    "supplier_id": "SYN-COMP-01",
+    "site_ids": [
+      "PLANT-A"
+    ],
+    "scope": {
+      "product_ids": [
+        "BRG-A100"
+      ],
+      "part_revision": "R2",
+      "currency": "INR",
+      "uom": "EA"
+    },
+    "term": {
+      "effective_from": "2026-01-01",
+      "effective_to_exclusive": "2027-01-01"
+    },
+    "status": "synthetic_fixture_only",
+    "document_versions": [
+      {
+        "doc_id": "G-MSA",
+        "template_id": "G01",
+        "parent_doc_id": null,
+        "version": 1,
+        "approval_status": "approved_mock",
+        "approved_on": "2026-01-01",
+        "effective_from": "2026-01-01",
+        "effective_to_exclusive": "2027-01-01",
+        "supersedes_doc_id": null
+      },
+      {
+        "doc_id": "G-QAA",
+        "template_id": "G06",
+        "parent_doc_id": "G-MSA",
+        "version": 1,
+        "approval_status": "approved_mock",
+        "approved_on": "2026-01-01",
+        "effective_from": "2026-01-01",
+        "effective_to_exclusive": "2027-01-01",
+        "supersedes_doc_id": null
+      },
+      {
+        "doc_id": "G-PRICE",
+        "template_id": "C01",
+        "parent_doc_id": "G-MSA",
+        "version": 1,
+        "approval_status": "approved_mock",
+        "approved_on": "2026-01-01",
+        "effective_from": "2026-01-01",
+        "effective_to_exclusive": "2027-01-01",
+        "supersedes_doc_id": null
+      },
+      {
+        "doc_id": "G-AMEND",
+        "template_id": "L01",
+        "parent_doc_id": "G-PRICE",
+        "version": 1,
+        "approval_status": "approved_mock",
+        "approved_on": "2026-07-01",
+        "effective_from": "2026-07-01",
+        "effective_to_exclusive": "2027-01-01",
+        "supersedes_doc_id": null,
+        "amends_document_row_ids": [
+          "PR-G1"
+        ],
+        "note": "Scoped row replacement only; original pricing schedule is retained as historical source."
+      },
+      {
+        "doc_id": "G-REBATE",
+        "template_id": "C03",
+        "parent_doc_id": "G-MSA",
+        "version": 1,
+        "approval_status": "approved_mock",
+        "approved_on": "2026-01-01",
+        "effective_from": "2026-01-01",
+        "effective_to_exclusive": "2027-01-01",
+        "supersedes_doc_id": null
+      }
+    ],
+    "clause_instances": [
+      {
+        "clause_instance_id": "PK-GOODS-CL01",
+        "doc_id": "G-PRICE",
+        "variant_id": "GD01-V01",
+        "wording_id": "GD01-V01-A",
+        "scope": "BRG-A100/R2/PLANT-A",
+        "parameters": {
+          "schedule_id": "PS-BRG",
+          "currency": "INR",
+          "price_uom": "EA"
+        },
+        "rendered_clause": "For each order issued during an approved validity window, the applicable net unit price in schedule PS-BRG shall govern. Prices are expressed in INR per EA; subsequent price revisions do not change previously issued orders unless expressly agreed.",
+        "source": "original_synthetic",
+        "approval_status": "approved_for_simulated_fixture_only"
+      },
+      {
+        "clause_instance_id": "PK-GOODS-CL02",
+        "doc_id": "G-AMEND",
+        "variant_id": "RC07-V01",
+        "wording_id": "RC07-V01-A",
+        "scope": "BRG-A100/R2/PLANT-A",
+        "parameters": {
+          "target_schedule_id": "PS-BRG",
+          "effective_date": "2026-07-01",
+          "applicability_event": "PO_ISSUE_DATE"
+        },
+        "rendered_clause": "The identified rows in PS-BRG are revised for transactions whose PO_ISSUE_DATE is on or after 2026-07-01. Unaffected rows and earlier applicable transactions retain their prior provisions.",
+        "source": "original_synthetic",
+        "approval_status": "approved_for_simulated_fixture_only"
+      },
+      {
+        "clause_instance_id": "PK-GOODS-CL03",
+        "doc_id": "G-QAA",
+        "variant_id": "GD05-V01",
+        "wording_id": "GD05-V01-A",
+        "scope": "BRG-A100/R2/PLANT-A",
+        "parameters": {
+          "acceptance_term": "ACCEPTED"
+        },
+        "rendered_clause": "Only quantities with the disposition ACCEPTED are billable. Receipt, inspection pending status and rejected quantities shall not confer billing entitlement. Approved deviations qualify only if included in the accepted disposition.",
+        "source": "original_synthetic",
+        "approval_status": "approved_for_simulated_fixture_only"
+      },
+      {
+        "clause_instance_id": "PK-GOODS-CL04",
+        "doc_id": "G-QAA",
+        "variant_id": "GD06-V01",
+        "wording_id": "GD06-V01-A",
+        "scope": "supplier-attributable rejected BRG-A100",
+        "parameters": {
+          "deadline_days": 15
+        },
+        "rendered_clause": "The affected quantity shall be replaced and accepted within 15 calendar days of acknowledged rejection notification, where the supplier is responsible for the nonconformity.",
+        "source": "original_synthetic",
+        "approval_status": "approved_for_simulated_fixture_only"
+      },
+      {
+        "clause_instance_id": "PK-GOODS-CL05",
+        "doc_id": "G-QAA",
+        "variant_id": "GD07-V01",
+        "wording_id": "GD07-V01-A",
+        "scope": "approved replacement remedy",
+        "parameters": {
+          "currency": "INR"
+        },
+        "rendered_clause": "Replacement materials and their freight shall be provided at zero INR when supplied under an approved supplier-responsible replacement remedy.",
+        "source": "original_synthetic",
+        "approval_status": "approved_for_simulated_fixture_only"
+      },
+      {
+        "clause_instance_id": "PK-GOODS-CL06",
+        "doc_id": "G-QAA",
+        "variant_id": "GD08-V01",
+        "wording_id": "GD08-V01-A",
+        "scope": "all BRG-A100 batches",
+        "parameters": {
+          "certificate_type": "MATERIAL_TEST_REPORT",
+          "spec_revision": "R2"
+        },
+        "rendered_clause": "Each applicable batch must be accompanied by a valid MATERIAL_TEST_REPORT identifying the batch and specification R2 prior to release for acceptance.",
+        "source": "original_synthetic",
+        "approval_status": "approved_for_simulated_fixture_only"
+      },
+      {
+        "clause_instance_id": "PK-GOODS-CL07",
+        "doc_id": "G-REBATE",
+        "variant_id": "RC01-V01",
+        "wording_id": "RC01-V01-A",
+        "scope": "eligible BRG-A100 purchases paid in period",
+        "parameters": {
+          "threshold": "20000000.00",
+          "rate_pct": "2.00",
+          "currency": "INR",
+          "period_label": "calendar year 2026"
+        },
+        "rendered_clause": "If eligible net paid purchases during calendar year 2026 reach 20000000.00 INR, a rebate of 2.00% applies to the entire qualifying spend, excluding taxes, freight, returned and credited purchases.",
+        "source": "original_synthetic",
+        "approval_status": "approved_for_simulated_fixture_only"
+      },
+      {
+        "clause_instance_id": "PK-GOODS-CL08",
+        "doc_id": "G-REBATE",
+        "variant_id": "RC02-V01",
+        "wording_id": "RC02-V01-A",
+        "scope": "2026 rebate",
+        "parameters": {
+          "settlement_days": 30
+        },
+        "rendered_clause": "Within 30 calendar days after the rebate period closes, the supplier shall provide and apply a credit to the covered purchases. An unposted or unapplied credit does not fulfill the agreed settlement obligation.",
+        "source": "original_synthetic",
+        "approval_status": "approved_for_simulated_fixture_only"
+      },
+      {
+        "clause_instance_id": "PK-GOODS-CL09",
+        "doc_id": "G-REBATE",
+        "variant_id": "RC10-V01",
+        "wording_id": "RC10-V01-A",
+        "scope": "approved financial settlement",
+        "parameters": {
+          "currency": "INR"
+        },
+        "rendered_clause": "An approved compensation amount in INR shall be reduced only by credits actually applied to that identified settlement. Partial applications reduce the remaining balance; reversed applications reinstate it.",
+        "source": "original_synthetic",
+        "approval_status": "approved_for_simulated_fixture_only"
+      }
+    ],
+    "schedules": {
+      "price_rows": [
+        {
+          "price_row_id": "PR-G1",
+          "schedule_id": "PS-BRG",
+          "scope": "BRG-A100/R2/PLANT-A",
+          "from": "2026-01-01",
+          "to_exclusive": "2026-07-01",
+          "rate": "2500.00",
+          "currency": "INR",
+          "uom": "EA",
+          "basis": "PO_ISSUE_DATE",
+          "document": "G-PRICE"
+        },
+        {
+          "price_row_id": "PR-G2",
+          "schedule_id": "PS-BRG",
+          "scope": "BRG-A100/R2/PLANT-A",
+          "from": "2026-07-01",
+          "to_exclusive": "2027-01-01",
+          "rate": "2400.00",
+          "currency": "INR",
+          "uom": "EA",
+          "basis": "PO_ISSUE_DATE",
+          "document": "G-AMEND",
+          "supersedes_row_id": "PR-G1"
+        }
+      ],
+      "rebate": {
+        "period_from": "2026-01-01",
+        "period_to_exclusive": "2027-01-01",
+        "threshold": "20000000.00",
+        "rate_pct": "2.00",
+        "eligibility": "net paid allocated product amount excludes taxes and freight, subtract eligible returned/credited purchase effects once",
+        "settlement_due": "2027-01-30",
+        "survives_expiry": true
+      },
+      "precedence": [
+        {
+          "higher": "G-AMEND",
+          "lower": "G-PRICE",
+          "scope": "PR-G2 rate only from 2026-07-01 per PO_ISSUE_DATE"
+        },
+        {
+          "higher": "G-PRICE",
+          "lower": "G-MSA",
+          "scope": "explicit scheduled price row only"
+        },
+        {
+          "higher": "G-QAA",
+          "lower": "G-MSA",
+          "scope": "inspection/replacement obligations only"
+        },
+        {
+          "higher": "G-REBATE",
+          "lower": "G-MSA",
+          "scope": "rebate/credit obligations only"
+        }
+      ]
+    }
+  },
+  {
+    "pack_id": "PK-SERVICE",
+    "profile_name": "Hourly maintenance and availability SLA",
+    "buyer_id": "MFG-SYN-01",
+    "supplier_id": "SYN-MNT-01",
+    "site_ids": [
+      "PLANT-A"
+    ],
+    "scope": {
+      "assets": [
+        "CNC-SYN01"
+      ],
+      "model": "TIME_AND_MATERIALS",
+      "currency": "INR"
+    },
+    "term": {
+      "effective_from": "2026-01-01",
+      "effective_to_exclusive": "2027-01-01"
+    },
+    "status": "synthetic_fixture_only",
+    "document_versions": [
+      {
+        "doc_id": "S-MSA",
+        "template_id": "S01",
+        "parent_doc_id": null,
+        "version": 1,
+        "approval_status": "approved_mock",
+        "approved_on": "2026-01-01",
+        "effective_from": "2026-01-01",
+        "effective_to_exclusive": "2027-01-01",
+        "supersedes_doc_id": null
+      },
+      {
+        "doc_id": "S-SOW",
+        "template_id": "S02",
+        "parent_doc_id": "S-MSA",
+        "version": 1,
+        "approval_status": "approved_mock",
+        "approved_on": "2026-01-01",
+        "effective_from": "2026-01-01",
+        "effective_to_exclusive": "2027-01-01",
+        "supersedes_doc_id": null
+      },
+      {
+        "doc_id": "S-NCAMC",
+        "template_id": "S05",
+        "parent_doc_id": "S-MSA",
+        "version": 1,
+        "approval_status": "approved_mock",
+        "approved_on": "2026-01-01",
+        "effective_from": "2026-01-01",
+        "effective_to_exclusive": "2027-01-01",
+        "supersedes_doc_id": null
+      },
+      {
+        "doc_id": "S-RATE",
+        "template_id": "C02",
+        "parent_doc_id": "S-NCAMC",
+        "version": 1,
+        "approval_status": "approved_mock",
+        "approved_on": "2026-01-01",
+        "effective_from": "2026-01-01",
+        "effective_to_exclusive": "2027-01-01",
+        "supersedes_doc_id": null
+      },
+      {
+        "doc_id": "S-SLA",
+        "template_id": "S03",
+        "parent_doc_id": "S-NCAMC",
+        "version": 1,
+        "approval_status": "approved_mock",
+        "approved_on": "2026-01-01",
+        "effective_from": "2026-01-01",
+        "effective_to_exclusive": "2027-01-01",
+        "supersedes_doc_id": null
+      }
+    ],
+    "clause_instances": [
+      {
+        "clause_instance_id": "PK-SERVICE-CL01",
+        "doc_id": "S-RATE",
+        "variant_id": "SV01-V01",
+        "wording_id": "SV01-V01-A",
+        "scope": "CNC-SYN01 hourly TECH and ENG roles",
+        "parameters": {
+          "rate_card_id": "RATE-MNT",
+          "currency": "INR"
+        },
+        "rendered_clause": "Billable work is charged hourly in INR at the authorized role and activity rate in RATE-MNT effective on the date the work occurred.",
+        "source": "original_synthetic",
+        "approval_status": "approved_for_simulated_fixture_only"
+      },
+      {
+        "clause_instance_id": "PK-SERVICE-CL02",
+        "doc_id": "S-NCAMC",
+        "variant_id": "SV02-V01",
+        "wording_id": "SV02-V01-A",
+        "scope": "CNC-SYN01 authorized maintenance work",
+        "parameters": {
+          "rounding_policy": "exact net approved minutes divided by 60; monetary totals rounded once to INR paise"
+        },
+        "rendered_clause": "Actual minutes on authorized work activities are billable when work acceptance and time approval are documented. Approved substitute workers and expressly authorized off-site activities qualify. Time is converted to hours using exact net approved minutes divided by 60; monetary totals rounded once to INR paise.",
+        "source": "original_synthetic",
+        "approval_status": "approved_for_simulated_fixture_only"
+      },
+      {
+        "clause_instance_id": "PK-SERVICE-CL03",
+        "doc_id": "S-SOW",
+        "variant_id": "SV07-V01",
+        "wording_id": "SV07-V01-A",
+        "scope": "PLANT-A SHIFT-A covered dates",
+        "parameters": {
+          "role_code": "TECH",
+          "shift_id": "SHIFT-A",
+          "minimum_count": 2
+        },
+        "rendered_clause": "For each covered SHIFT-A, at least 2 distinct qualified individuals in role TECH shall remain present for the full scheduled shift. An approved qualified substitute who fulfills the full shift may occupy a position.",
+        "source": "original_synthetic",
+        "approval_status": "approved_for_simulated_fixture_only"
+      },
+      {
+        "clause_instance_id": "PK-SERVICE-CL04",
+        "doc_id": "S-SLA",
+        "variant_id": "SV06-V01",
+        "wording_id": "SV06-V01-A",
+        "scope": "CNC-SYN01 monthly",
+        "parameters": {
+          "target_pct": "98.00",
+          "calendar_id": "CAL-CNC-A"
+        },
+        "rendered_clause": "Monthly availability of each covered asset shall be at least 98.00%. Measure scheduled operating minutes under CAL-CNC-A, excluding approved planned shutdown minutes from that window; count the union of unplanned attributable downtime within the remaining minutes.",
+        "source": "original_synthetic",
+        "approval_status": "approved_for_simulated_fixture_only"
+      }
+    ],
+    "schedules": {
+      "service_rates": [
+        {
+          "rate_id": "RT-TECH",
+          "rate_card_id": "RATE-MNT",
+          "role_code": "TECH",
+          "activity_scope": "authorized maintenance",
+          "effective_from": "2026-01-01",
+          "effective_to_exclusive": "2027-01-01",
+          "rate": "500.00",
+          "currency": "INR",
+          "uom": "HOUR"
+        },
+        {
+          "rate_id": "RT-ENG",
+          "rate_card_id": "RATE-MNT",
+          "role_code": "ENG",
+          "activity_scope": "authorized maintenance",
+          "effective_from": "2026-01-01",
+          "effective_to_exclusive": "2027-01-01",
+          "rate": "850.00",
+          "currency": "INR",
+          "uom": "HOUR"
+        }
+      ],
+      "calendar": {
+        "timezone": "Asia/Kolkata",
+        "calendar_id": "CAL-CNC-A",
+        "operating_windows": "Monday–Friday 08:00–18:00 local; exact exception dates to be explicitly seeded",
+        "exclusion": "approved planned shutdown intervals removed, eligible unplanned attributable downtime clipped to remaining operating windows",
+        "target_pct": "98.00"
+      },
+      "billing": {
+        "model": "TIME_AND_MATERIALS",
+        "overtime": "not allowed at premium unless approved amendment",
+        "spares": "separately authorized, exclude from hourly labor checks",
+        "substitutes": "approved only",
+        "offsite": "explicitly authorized only",
+        "staffing": "2 qualified full scheduled shift personnel; no double occupancy"
+      },
+      "precedence": [
+        {
+          "higher": "S-RATE",
+          "lower": "S-NCAMC",
+          "scope": "role & activity rate only"
+        },
+        {
+          "higher": "S-SOW",
+          "lower": "S-MSA",
+          "scope": "identified service scope & staffing only"
+        },
+        {
+          "higher": "S-SLA",
+          "lower": "S-NCAMC",
+          "scope": "availability measurement only"
+        }
+      ]
+    }
+  },
+  {
+    "pack_id": "PK-EQUIPMENT",
+    "profile_name": "Equipment purchase and warranty",
+    "buyer_id": "MFG-SYN-01",
+    "supplier_id": "SYN-EQP-01",
+    "site_ids": [
+      "PLANT-A"
+    ],
+    "scope": {
+      "assets": [
+        "MOTOR-SYN-0045"
+      ],
+      "currency": "INR"
+    },
+    "term": {
+      "effective_from": "2025-01-01",
+      "effective_to_exclusive": "2027-01-01"
+    },
+    "status": "synthetic_fixture_only",
+    "document_versions": [
+      {
+        "doc_id": "W-PURCHASE",
+        "template_id": "G05",
+        "parent_doc_id": null,
+        "version": 1,
+        "approval_status": "approved_mock",
+        "approved_on": "2025-01-01",
+        "effective_from": "2025-01-01",
+        "effective_to_exclusive": "2027-01-01",
+        "supersedes_doc_id": null
+      },
+      {
+        "doc_id": "W-WARRANTY",
+        "template_id": "C05",
+        "parent_doc_id": "W-PURCHASE",
+        "version": 1,
+        "approval_status": "approved_mock",
+        "approved_on": "2025-01-01",
+        "effective_from": "2025-01-01",
+        "effective_to_exclusive": "2027-01-01",
+        "supersedes_doc_id": null
+      }
+    ],
+    "clause_instances": [
+      {
+        "clause_instance_id": "PK-EQUIPMENT-CL01",
+        "doc_id": "W-WARRANTY",
+        "variant_id": "RC03-V01",
+        "wording_id": "RC03-V01-A",
+        "scope": "MOTOR-SYN-0045 commissioning-based",
+        "parameters": {
+          "warranty_months": 24,
+          "notice_days": 15
+        },
+        "rendered_clause": "The equipment warranty runs for 24 calendar months from documented commissioning, ending immediately before the corresponding anniversary. Covered defects must be supplier-attributable, without applicable exclusions, and notified within 15 calendar days after discovery.",
+        "source": "original_synthetic",
+        "approval_status": "approved_for_simulated_fixture_only"
+      },
+      {
+        "clause_instance_id": "PK-EQUIPMENT-CL02",
+        "doc_id": "W-WARRANTY",
+        "variant_id": "RC04-V01",
+        "wording_id": "RC04-V01-A",
+        "scope": "approved repair or accepted replacement",
+        "parameters": {
+          "remedy_days": 20
+        },
+        "rendered_clause": "Upon acknowledgment of an approved warranty remedy, the supplier shall complete the agreed repair or accepted replacement within 20 calendar days. Closure requires documented buyer acceptance.",
+        "source": "original_synthetic",
+        "approval_status": "approved_for_simulated_fixture_only"
+      },
+      {
+        "clause_instance_id": "PK-EQUIPMENT-CL03",
+        "doc_id": "W-WARRANTY",
+        "variant_id": "RC10-V01",
+        "wording_id": "RC10-V01-A",
+        "scope": "only if a separate monetary settlement is approved",
+        "parameters": {
+          "currency": "INR"
+        },
+        "rendered_clause": "An approved compensation amount in INR shall be reduced only by credits actually applied to that identified settlement. Partial applications reduce the remaining balance; reversed applications reinstate it.",
+        "source": "original_synthetic",
+        "approval_status": "approved_for_simulated_fixture_only"
+      }
+    ],
+    "schedules": {
+      "warranty": {
+        "asset_id": "MOTOR-SYN-0045",
+        "commissioned_on": "2025-04-01",
+        "coverage_start": "2025-04-01",
+        "coverage_end_exclusive": "2027-04-01",
+        "coverage_survives_contract_expiry": true,
+        "covered_causes": [
+          "verified supplier manufacturing defect"
+        ],
+        "excluded_causes": [
+          "unauthorized modification",
+          "misuse",
+          "prescribed maintenance failure"
+        ],
+        "notice_days": 15,
+        "remedy_days": 20,
+        "remedy": "approved repair or replacement; no automatic credit"
+      },
+      "precedence": [
+        {
+          "higher": "W-WARRANTY",
+          "lower": "W-PURCHASE",
+          "scope": "specified asset warranty and remedy only"
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,223 @@
+{
+  "schema_version": "1.0",
+  "template_id": "E08-A",
+  "profile_id": "E08",
+  "variant_code": "A",
+  "category": "enterprise_evidence",
+  "title": "Supplier Deviation Request and Approval",
+  "theme": "quality",
+  "intended_context": "QMS record",
+  "fields": {
+    "f01": {
+      "data_key": "issuer_name",
+      "label": "Issuing organization",
+      "type": "text",
+      "optional": false
+    },
+    "f02": {
+      "data_key": "deviation_id",
+      "label": "Deviation id",
+      "type": "text",
+      "optional": false
+    },
+    "f03": {
+      "data_key": "supplier_id",
+      "label": "Supplier ID",
+      "type": "text",
+      "optional": false
+    },
+    "f04": {
+      "data_key": "request_date",
+      "label": "Request date",
+      "type": "text",
+      "optional": false
+    },
+    "f05": {
+      "data_key": "decision_date",
+      "label": "Decision date",
+      "type": "text",
+      "optional": false
+    },
+    "f06": {
+      "data_key": "decision",
+      "label": "Decision",
+      "type": "text",
+      "optional": false
+    },
+    "f07": {
+      "data_key": "approver_role",
+      "label": "Approver role",
+      "type": "text",
+      "optional": false
+    },
+    "f08": {
+      "data_key": "valid_from",
+      "label": "Valid from",
+      "type": "text",
+      "optional": false
+    },
+    "f09": {
+      "data_key": "valid_until",
+      "label": "Valid until",
+      "type": "text",
+      "optional": false
+    },
+    "f10": {
+      "data_key": "record_status",
+      "label": "Record status",
+      "type": "text",
+      "optional": true
+    },
+    "f11": {
+      "data_key": "record_timestamp",
+      "label": "Record timestamp",
+      "type": "text",
+      "optional": true
+    },
+    "f12": {
+      "data_key": "prepared_by_name",
+      "label": "Prepared by Name",
+      "type": "text",
+      "optional": true
+    },
+    "f13": {
+      "data_key": "prepared_by_designation",
+      "label": "Prepared by Position",
+      "type": "text",
+      "optional": true
+    },
+    "f14": {
+      "data_key": "prepared_by_date",
+      "label": "Prepared by Date",
+      "type": "text",
+      "optional": true
+    },
+    "f15": {
+      "data_key": "prepared_by_status",
+      "label": "Prepared by Decision / status",
+      "type": "text",
+      "optional": true
+    },
+    "f16": {
+      "data_key": "reviewed_by_name",
+      "label": "Reviewed by Name",
+      "type": "text",
+      "optional": true
+    },
+    "f17": {
+      "data_key": "reviewed_by_designation",
+      "label": "Reviewed by Position",
+      "type": "text",
+      "optional": true
+    },
+    "f18": {
+      "data_key": "reviewed_by_date",
+      "label": "Reviewed by Date",
+      "type": "text",
+      "optional": true
+    },
+    "f19": {
+      "data_key": "reviewed_by_status",
+      "label": "Reviewed by Decision / status",
+      "type": "text",
+      "optional": true
+    }
+  },
+  "sections": [
+    {
+      "token": "s01",
+      "data_key": "observations",
+      "heading": "Technical rationale and review",
+      "optional": true,
+      "kind": "record_narrative",
+      "block_rule": "remove immediately preceding heading and marker paragraph if omitted; otherwise replace marker with styled paragraphs"
+    },
+    {
+      "token": "s02",
+      "data_key": "evidence_attachments",
+      "heading": "Supporting records / attachments",
+      "optional": true,
+      "kind": "record_narrative",
+      "block_rule": "remove immediately preceding heading and marker paragraph if omitted; otherwise replace marker with styled paragraphs"
+    }
+  ],
+  "tables": [
+    {
+      "table_id": "t01",
+      "data_key": "lines",
+      "heading": "Line details",
+      "columns": [
+        {
+          "token": "t01r01",
+          "field": "product_id",
+          "label": "Item / part"
+        },
+        {
+          "token": "t01r02",
+          "field": "batch_no",
+          "label": "Batch no"
+        },
+        {
+          "token": "t01r03",
+          "field": "affected_qty",
+          "label": "Affected qty"
+        },
+        {
+          "token": "t01r04",
+          "field": "characteristic",
+          "label": "Characteristic"
+        },
+        {
+          "token": "t01r05",
+          "field": "requested_deviation",
+          "label": "Requested deviation"
+        },
+        {
+          "token": "t01r06",
+          "field": "approved_limit",
+          "label": "Approved limit"
+        },
+        {
+          "token": "t01r07",
+          "field": "billable",
+          "label": "Billable"
+        }
+      ],
+      "optional": false,
+      "repeat_row_index": 1,
+      "repeat_header": true,
+      "rule": "clone prototype row per supplied record; replace each short token with column field; remove heading and table if optional and empty"
+    }
+  ],
+  "maturity": "layout_ready_content_not_bound",
+  "variant_name": "Standard record",
+  "source_system": "QMS",
+  "rule_ids": [
+    "GD05",
+    "GD08"
+  ],
+  "source_header_fields": [
+    "deviation_id",
+    "supplier_id",
+    "request_date",
+    "decision_date",
+    "decision",
+    "approver_role",
+    "valid_from",
+    "valid_until"
+  ],
+  "source_line_fields": [
+    "product_id",
+    "batch_no",
+    "affected_qty",
+    "characteristic",
+    "requested_deviation",
+    "approved_limit",
+    "billable"
+  ],
+  "omitted_source_line_fields": [],
+  "extra_presentation_fields": [],
+  "note": "Record fields are observed source evidence, not contractual ground truth. Added display fields and field omissions need adapter review.",
+  "path": "templates/enterprise_evidence/E08/E08-A_Supplier_Deviation_Request_and_Approval.docx",
+  "sha256": "a75b647f19e70ef4dc0b0be0dc8251168a428e8c372b09eec6e513e8f757ddc8"
+}

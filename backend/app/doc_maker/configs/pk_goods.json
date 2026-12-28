@@ -1,0 +1,271 @@
+{
+  "pack_id": "PK-GOODS-KAW",
+  "pack_type": "GOODS",
+  "currency": "INR",
+  "timezone": "Asia/Kolkata",
+  "issuer_name": "Kaveri Auto Works Private Limited",
+  "buyer": {
+    "party_id": "KAW-BUY-01",
+    "legal_name": "Kaveri Auto Works Private Limited",
+    "address": "Plot 14, Industrial Estate, Hosur, Tamil Nadu 635126, India"
+  },
+  "supplier": {
+    "party_id": "SUP-APEX-01",
+    "legal_name": "Apex Precision Bearings Private Limited",
+    "address": "22 MIDC Chakan Phase II, Pune, Maharashtra 410501, India"
+  },
+  "buyer_signatory": {
+    "name": "Raghavendra Nair",
+    "designation": "Vice President, Procurement",
+    "decision_date": "2026-01-01",
+    "status": "Approved"
+  },
+  "supplier_signatory": {
+    "name": "Meenakshi Kulkarni",
+    "designation": "Director, Commercial Operations",
+    "decision_date": "2026-01-01",
+    "status": "Approved"
+  },
+  "sites": [
+    {"site_id": "PLANT-A", "name": "Hosur Central Assembly Plant"}
+  ],
+  "term": {
+    "effective_from": "2026-01-01",
+    "effective_to_exclusive": "2027-01-01"
+  },
+  "products": [
+    {
+      "product_id": "BRG-A100",
+      "part_revision": "R2",
+      "description": "Deep-groove sealed wheel hub bearing assembly",
+      "uom": "EA",
+      "site_id": "PLANT-A",
+      "price_schedule_id": "G-PRICE",
+      "quality_schedule_id": "G-QAA",
+      "delivery_basis": "DAP PLANT-A",
+      "inspection_plan_id": "IP-BRG-R2",
+      "certificate_type": "MATERIAL_TEST_REPORT"
+    },
+    {
+      "product_id": "SLV-B210",
+      "part_revision": "R1",
+      "description": "Hardened steel spacer sleeve for axle housing",
+      "uom": "EA",
+      "site_id": "PLANT-A",
+      "price_schedule_id": "G-PRICE",
+      "quality_schedule_id": "G-QAA",
+      "delivery_basis": "DAP PLANT-A",
+      "inspection_plan_id": "IP-SLV-R1",
+      "certificate_type": "MATERIAL_TEST_REPORT"
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "G-MSA",
+      "profile_id": "G01",
+      "template_id": "G01-C",
+      "revision": "1.0",
+      "parent_doc_id": null,
+      "approval_status": "Approved",
+      "issued_on": "2026-01-01",
+      "effective_from": "2026-01-01",
+      "effective_to_exclusive": "2027-01-01",
+      "clauses": []
+    },
+    {
+      "doc_id": "G-QAA",
+      "profile_id": "G06",
+      "template_id": "G06-B",
+      "revision": "1.0",
+      "parent_doc_id": "G-MSA",
+      "approval_status": "Approved",
+      "issued_on": "2026-01-01",
+      "effective_from": "2026-01-01",
+      "effective_to_exclusive": "2027-01-01",
+      "clauses": [
+        {
+          "clause_instance_id": "PK-GOODS-CL03",
+          "variant_id": "GD05-V01",
+          "scope": "BRG-A100/R2/PLANT-A",
+          "parameters": {"acceptance_term": "ACCEPTED"}
+        },
+        {
+          "clause_instance_id": "PK-GOODS-CL04",
+          "variant_id": "GD06-V01",
+          "scope": "supplier-attributable rejected BRG-A100",
+          "parameters": {"deadline_days": 15}
+        },
+        {
+          "clause_instance_id": "PK-GOODS-CL05",
+          "variant_id": "GD07-V01",
+          "scope": "approved replacement remedy",
+          "parameters": {"currency": "INR"}
+        },
+        {
+          "clause_instance_id": "PK-GOODS-CL06",
+          "variant_id": "GD08-V01",
+          "scope": "all BRG-A100 batches",
+          "parameters": {"certificate_type": "MATERIAL_TEST_REPORT", "spec_revision": "R2"}
+        }
+      ]
+    },
+    {
+      "doc_id": "G-PRICE",
+      "profile_id": "C01",
+      "template_id": "C01-B",
+      "revision": "1.0",
+      "parent_doc_id": "G-MSA",
+      "approval_status": "Approved",
+      "issued_on": "2026-01-01",
+      "effective_from": "2026-01-01",
+      "effective_to_exclusive": "2027-01-01",
+      "clauses": [
+        {
+          "clause_instance_id": "PK-GOODS-CL01",
+          "variant_id": "GD01-V01",
+          "scope": "BRG-A100/R2/PLANT-A",
+          "parameters": {"schedule_id": "PS-BRG", "currency": "INR", "price_uom": "EA"}
+        }
+      ]
+    },
+    {
+      "doc_id": "G-AMEND",
+      "profile_id": "L01",
+      "template_id": "L01-B",
+      "revision": "1.0",
+      "parent_doc_id": "G-PRICE",
+      "approval_status": "Approved",
+      "issued_on": "2026-07-01",
+      "effective_from": "2026-07-01",
+      "effective_to_exclusive": "2027-01-01",
+      "applicability_event": "PO_ISSUE_DATE",
+      "amends_row_ids": ["PR-G1"],
+      "buyer_signatory": {
+        "name": "Raghavendra Nair",
+        "designation": "Vice President, Procurement",
+        "decision_date": "2026-07-01",
+        "status": "Approved"
+      },
+      "supplier_signatory": {
+        "name": "Meenakshi Kulkarni",
+        "designation": "Director, Commercial Operations",
+        "decision_date": "2026-07-01",
+        "status": "Approved"
+      },
+      "clauses": [
+        {
+          "clause_instance_id": "PK-GOODS-CL02",
+          "variant_id": "RC07-V01",
+          "scope": "BRG-A100/R2/PLANT-A",
+          "parameters": {
+            "target_schedule_id": "PS-BRG",
+            "effective_date": "2026-07-01",
+            "applicability_event": "PO_ISSUE_DATE"
+          }
+        }
+      ]
+    },
+    {
+      "doc_id": "G-REBATE",
+      "profile_id": "C03",
+      "template_id": "C03-B",
+      "revision": "1.0",
+      "parent_doc_id": "G-MSA",
+      "approval_status": "Approved",
+      "issued_on": "2026-01-01",
+      "effective_from": "2026-01-01",
+      "effective_to_exclusive": "2027-01-01",
+      "clauses": [
+        {
+          "clause_instance_id": "PK-GOODS-CL07",
+          "variant_id": "RC01-V01",
+          "scope": "eligible BRG-A100 purchases paid in period",
+          "parameters": {
+            "threshold": "20,000,000.00",
+            "rate_pct": "2.00",
+            "currency": "INR",
+            "period_label": "calendar year 2026"
+          }
+        },
+        {
+          "clause_instance_id": "PK-GOODS-CL08",
+          "variant_id": "RC02-V01",
+          "scope": "2026 rebate",
+          "parameters": {"settlement_days": 30}
+        },
+        {
+          "clause_instance_id": "PK-GOODS-CL09",
+          "variant_id": "RC10-V01",
+          "scope": "approved financial settlement",
+          "parameters": {"currency": "INR"}
+        }
+      ]
+    }
+  ],
+  "schedules": {
+    "price_rows": [
+      {
+        "price_row_id": "PR-G1",
+        "schedule_id": "PS-BRG",
+        "product_id": "BRG-A100",
+        "part_revision": "R2",
+        "site_id": "PLANT-A",
+        "from": "2026-01-01",
+        "to_exclusive": "2027-01-01",
+        "rate": "2500.00",
+        "currency": "INR",
+        "uom": "EA",
+        "basis": "PO_ISSUE_DATE",
+        "document": "G-PRICE"
+      },
+      {
+        "price_row_id": "PR-G1B",
+        "schedule_id": "PS-BRG",
+        "product_id": "SLV-B210",
+        "part_revision": "R1",
+        "site_id": "PLANT-A",
+        "from": "2026-01-01",
+        "to_exclusive": "2027-01-01",
+        "rate": "480.00",
+        "currency": "INR",
+        "uom": "EA",
+        "basis": "PO_ISSUE_DATE",
+        "document": "G-PRICE"
+      },
+      {
+        "price_row_id": "PR-G2",
+        "schedule_id": "PS-BRG",
+        "product_id": "BRG-A100",
+        "part_revision": "R2",
+        "site_id": "PLANT-A",
+        "from": "2026-07-01",
+        "to_exclusive": "2027-01-01",
+        "rate": "2400.00",
+        "currency": "INR",
+        "uom": "EA",
+        "basis": "PO_ISSUE_DATE",
+        "document": "G-AMEND",
+        "supersedes_row_id": "PR-G1"
+      }
+    ],
+    "quality_remedies": [
+      {
+        "defect_class": "Supplier-attributable dimensional or material defect",
+        "remedy_type": "Zero-charge replacement including freight",
+        "trigger_event": "Acknowledged NCR",
+        "due_days": "15",
+        "evidence_required": "Signed NCR, return ref, accepted replacement GRN"
+      }
+    ],
+    "rebate": {
+      "period_from": "2026-01-01",
+      "period_to_exclusive": "2027-01-01",
+      "threshold": "20000000.00",
+      "rate_pct": "2.00",
+      "currency": "INR",
+      "method": "RETROSPECTIVE",
+      "settlement_due": "2027-01-30",
+      "survives_expiry": true
+    }
+  }
+}

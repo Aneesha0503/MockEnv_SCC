@@ -1,0 +1,19 @@
+# MASTER SERVICES AGREEMENT AND STATEMENT OF WORK
+Synthetic agreement — for testing only
+Agreement: $contract_id | Version: $version_id | Executed: $date
+Buyer: $buyer | Supplier: $supplier
+Effective: $effective_from to $effective_to (end exclusive).
+
+## 1. Services
+Supplier performs maintenance, inspection and line support for the Buyer's plant equipment. Work must reference a valid service order and work order. The Buyer identifies equipment and work objectives.
+## 2. Staffing and performance
+Named resources are assigned to work orders. The Supplier records actual working hours and maintains time evidence. Resource substitutions and offsite activities require authorized approval. Attendance is not by itself proof of billable service.
+## 3. Service completion and acceptance
+The maintenance supervisor records task completion. The separate ERP service entry establishes administrative acceptance; it does not waive the underlying documentation requirements in this agreement.
+## 4. Commercials and billing
+Role: $role | Service: $item_id | Unit: $uom | Rate: INR $unit_price
+Eligible invoices require $payment_eligibility. The Supplier references the service order and supporting time evidence. Unsubstantiated hours may be challenged. Payment term: $payment_days days. No automatic financial service credit unless separately agreed.
+## 5. Records and changes
+The Supplier retains approved work and time records, authorization of substitutions and offsite activities. Written amendments apply only from their stated effective date. Disputes require review by the designated representatives.
+## 6. Execution
+Synthetic signature block; this document is for testing and not legally operative.

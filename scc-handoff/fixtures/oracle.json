@@ -1,0 +1,42 @@
+{
+  "private_test_only": true,
+  "G01": {
+    "invoice_id": "INV-1001",
+    "applicable_version": "CV-002",
+    "cited_version": "CV-001",
+    "expected_potential": "100000.00"
+  },
+  "G02_G03": {
+    "invoice_id": "INV-1002",
+    "applicable_version": "CV-003",
+    "initial": "125000.00",
+    "after_20": "75000.00",
+    "after_30": "0.00",
+    "replacement_due_on": "2026-12-26",
+    "last_replacement_on": "2026-12-29",
+    "historically_late": true
+  },
+  "S01_S02": {
+    "invoice_id": "INV-2001",
+    "billed_hours": "880.00",
+    "initial_approved": "848.00",
+    "after_evidence": "872.00",
+    "initial": "16000.00",
+    "after": "4000.00"
+  },
+  "R01_R03": {
+    "contract_version": "CV-005",
+    "eligible_paid_spend": "25000000.00",
+    "rate": "0.02",
+    "entitlement": "500000.00",
+    "initial_applied": "300000.00",
+    "initial_outstanding": "200000.00",
+    "new_claim": "200000.00",
+    "new_approved": "180000.00",
+    "new_agreed": "150000.00",
+    "new_issued": "150000.00",
+    "new_applied": "120000.00",
+    "new_settlement_remaining": "30000.00",
+    "overall_unrecovered_entitlement": "80000.00"
+  }
+}

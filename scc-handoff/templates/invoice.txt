@@ -1,0 +1,8 @@
+# SUPPLIER INVOICE
+$title | Issued $date
+Invoice number: $invoice_id | Purchase order: $po_id
+Bill to: Kaveri Auto Works (synthetic)
+Billed quantity: $quantity | Unit price: INR $unit_price
+Subtotal and total, pre-tax: INR $total
+Submission channel: $channel
+The presence of an invoice does not establish payment eligibility.

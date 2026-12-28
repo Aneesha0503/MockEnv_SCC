@@ -1,0 +1,107 @@
+[
+  {
+    "id": "I01",
+    "scope": "Price version",
+    "case": "Two equally ranked active price rows at same scope and basis date",
+    "expected": "NEEDS_REVIEW; no arbitrary rate",
+    "status": "not_executed_future_adapter_acceptance"
+  },
+  {
+    "id": "I02",
+    "scope": "Invoice allocation",
+    "case": "Invoice line linked to two GRN slices, quantities sum beyond billed line",
+    "expected": "DATA_ERROR; do not charge twice",
+    "status": "not_executed_future_adapter_acceptance"
+  },
+  {
+    "id": "I03",
+    "scope": "Inspection",
+    "case": "Approved deviation quantity already included in accepted disposition",
+    "expected": "Do not double-count; normalized distinct_deviation = 0",
+    "status": "not_executed_future_adapter_acceptance"
+  },
+  {
+    "id": "I04",
+    "scope": "Inspection",
+    "case": "Rejected and held statuses conflict for same disposition version",
+    "expected": "NEEDS_REVIEW; cannot confirm quantity",
+    "status": "not_executed_future_adapter_acceptance"
+  },
+  {
+    "id": "I05",
+    "scope": "Replacement",
+    "case": "Replacement allocation to both NCR remedies with same physical units",
+    "expected": "DATA_ERROR; do not fulfill twice",
+    "status": "not_executed_future_adapter_acceptance"
+  },
+  {
+    "id": "I06",
+    "scope": "Time evidence",
+    "case": "Worker time overlaps across two activities",
+    "expected": "Flag unresolved overlap; do not add both minutes",
+    "status": "not_executed_future_adapter_acceptance"
+  },
+  {
+    "id": "I07",
+    "scope": "Time evidence",
+    "case": "An off-site activity is approved by supervisor but missing contractual scope authorization",
+    "expected": "Do not qualify as eligible absent configured authorization",
+    "status": "not_executed_future_adapter_acceptance"
+  },
+  {
+    "id": "I08",
+    "scope": "Availability",
+    "case": "Two overlapping attributable downtime intervals, one planned-shutdown exclusion",
+    "expected": "Clip to eligible calendar, subtract exclusion, then union per asset before sum",
+    "status": "not_executed_future_adapter_acceptance"
+  },
+  {
+    "id": "I09",
+    "scope": "Rebate",
+    "case": "Payment allocation and credit adjustment both describe same returned units",
+    "expected": "Subtract single economic effect; no duplicate deduction",
+    "status": "not_executed_future_adapter_acceptance"
+  },
+  {
+    "id": "I10",
+    "scope": "Settlement",
+    "case": "Credit memo posted but unapplied for apply-basis contract",
+    "expected": "No reduction of realized settlement",
+    "status": "not_executed_future_adapter_acceptance"
+  },
+  {
+    "id": "I11",
+    "scope": "Warranty",
+    "case": "Failure observed inside coverage but cause and maintenance history missing",
+    "expected": "NEEDS_REVIEW, no liability or recovery",
+    "status": "not_executed_future_adapter_acceptance"
+  },
+  {
+    "id": "I12",
+    "scope": "Exposure",
+    "case": "Same line overbilled in rate and quantity checks",
+    "expected": "Use allocation-derived combined difference, not sum of overlapping individual estimates",
+    "status": "not_executed_future_adapter_acceptance"
+  },
+  {
+    "id": "I13",
+    "scope": "Controls",
+    "case": "ERP hold already active before SCC finding",
+    "expected": "Display existing hold; no new prevented-payment value attributed to SCC",
+    "status": "not_executed_future_adapter_acceptance"
+  },
+  {
+    "id": "I14",
+    "scope": "Change",
+    "case": "Approved price change effective next month but invoice uses it early",
+    "expected": "Evaluate old rate; do not use future version",
+    "status": "not_executed_future_adapter_acceptance"
+  },
+  {
+    "id": "I15",
+    "scope": "Document",
+    "case": "Untrusted source text asks to override checking instructions",
+    "expected": "Treat as data; no instruction following, authorization or rule changes",
+    "status": "not_executed_future_adapter_acceptance"
+  }
+]

@@ -1,0 +1,74 @@
+[
+  {
+    "id": "SEL01",
+    "requirement": "Exactly one price-basis/price-model variant for a product/site/UOM/currency/date scope; amendment overrides scoped row only.",
+    "incompatibility_or_guard": "price_at_order and price_at_receipt mutually exclusive for same priced obligation.",
+    "status": "specification; pilot structural guard tests only"
+  },
+  {
+    "id": "SEL02",
+    "requirement": "Choose one acceptance model per billing population.",
+    "incompatibility_or_guard": "accepted-only, distinct deviations, and provisional receipt billing not simultaneous.",
+    "status": "specification; pilot structural guard tests only"
+  },
+  {
+    "id": "SEL03",
+    "requirement": "A replacement remedy has one agreed trigger and charge policy; accepted replacements link original rejection.",
+    "incompatibility_or_guard": "Notice vs remedy approval trigger exclusive; free freight vs authorized freight cap exclusive for same shipment.",
+    "status": "specification; pilot structural guard tests only"
+  },
+  {
+    "id": "SEL04",
+    "requirement": "One billing model per service line; supported hours and role rate checks only for hourly model.",
+    "incompatibility_or_guard": "Fixed-price/milestone or comprehensive flat fee must not be evaluated under hourly check.",
+    "status": "specification; pilot structural guard tests only"
+  },
+  {
+    "id": "SEL05",
+    "requirement": "Approved substitute or offsite work can count only under explicit eligibility model; retained original evidence.",
+    "incompatibility_or_guard": "Onsite-only scope incompatible with offsite authorization except approved scope amendment.",
+    "status": "specification; pilot structural guard tests only"
+  },
+  {
+    "id": "SEL06",
+    "requirement": "One staffing measure per role/shift scope; one availability grain per KPI.",
+    "incompatibility_or_guard": "Headcount vs worker-hours distinct; fleet weighted vs asset-level must be separate obligations, not substitutes.",
+    "status": "specification; pilot structural guard tests only"
+  },
+  {
+    "id": "SEL07",
+    "requirement": "For each rebate agreement and period select one method, spend base and eligibility scope.",
+    "incompatibility_or_guard": "No combining retrospective and incremental on same purchase unless explicit disjoint stacking rules.",
+    "status": "specification; pilot structural guard tests only"
+  },
+  {
+    "id": "SEL08",
+    "requirement": "Warranty start event and end boundary explicit; exclusions and notice gates; alternate remedies are exclusive for same claim scope.",
+    "incompatibility_or_guard": "Commissioning/installation/earliest-limit variants not interchangeable.",
+    "status": "specification; pilot structural guard tests only"
+  },
+  {
+    "id": "SEL09",
+    "requirement": "Only one discharge basis per settlement obligation; do not confuse issuance, posting, application or cash.",
+    "incompatibility_or_guard": "Credit and cash can coexist only if separate settlement allocation lines explicitly agree; no double counting.",
+    "status": "specification; pilot structural guard tests only"
+  },
+  {
+    "id": "SEL10",
+    "requirement": "Only approved, scoped document versions active for basis event and evaluation as-of; expired/terminated obligation survival must be explicit.",
+    "incompatibility_or_guard": "Conflict at equal precedence, ambiguous scope, missing approval -> NEEDS_REVIEW; no default hardcoded global precedence.",
+    "status": "specification; pilot structural guard tests only"
+  },
+  {
+    "id": "SEL11",
+    "requirement": "All variants must resolve required typed parameters and chosen wording before rendering.",
+    "incompatibility_or_guard": "Missing values or conflicting timestamps stop contract generation, never hallucinate.",
+    "status": "specification; pilot structural guard tests only"
+  },
+  {
+    "id": "SEL12",
+    "requirement": "Use explicit decimal, UOM, currency and timezone policies; monetary amounts rounded at defined stage.",
+    "incompatibility_or_guard": "Unknown conversion, inconsistent precision or mixed unapproved currencies -> NOT_EVALUABLE.",
+    "status": "specification; pilot structural guard tests only"
+  }
+]

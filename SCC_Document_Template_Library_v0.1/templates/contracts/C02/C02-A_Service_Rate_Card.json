@@ -1,0 +1,256 @@
+{
+  "schema_version": "1.0",
+  "template_id": "C02-A",
+  "profile_id": "C02",
+  "variant_code": "A",
+  "category": "contract",
+  "title": "Service Rate Card",
+  "theme": "schedule",
+  "intended_context": "Service Rate Card baseline profile",
+  "fields": {
+    "f01": {
+      "data_key": "issuer_name",
+      "label": "Issuing organization",
+      "type": "text",
+      "optional": false
+    },
+    "f02": {
+      "data_key": "document_id",
+      "label": "Agreement / document no.",
+      "type": "text",
+      "optional": false
+    },
+    "f03": {
+      "data_key": "document_version",
+      "label": "Revision",
+      "type": "text",
+      "optional": false
+    },
+    "f04": {
+      "data_key": "parent_contract_id",
+      "label": "Parent / framework reference",
+      "type": "text",
+      "optional": true
+    },
+    "f05": {
+      "data_key": "issued_on",
+      "label": "Issue date",
+      "type": "text",
+      "optional": false
+    },
+    "f06": {
+      "data_key": "effective_from",
+      "label": "Effective from",
+      "type": "text",
+      "optional": false
+    },
+    "f07": {
+      "data_key": "effective_to",
+      "label": "Effective to",
+      "type": "text",
+      "optional": true
+    },
+    "f08": {
+      "data_key": "buyer_name",
+      "label": "Buyer / customer legal name",
+      "type": "text",
+      "optional": false
+    },
+    "f09": {
+      "data_key": "buyer_address",
+      "label": "Buyer / customer address",
+      "type": "text",
+      "optional": true
+    },
+    "f10": {
+      "data_key": "supplier_name",
+      "label": "Supplier legal name",
+      "type": "text",
+      "optional": false
+    },
+    "f11": {
+      "data_key": "supplier_address",
+      "label": "Supplier address",
+      "type": "text",
+      "optional": true
+    },
+    "f12": {
+      "data_key": "for_the_buyer_name",
+      "label": "For the buyer Name",
+      "type": "text",
+      "optional": true
+    },
+    "f13": {
+      "data_key": "for_the_buyer_designation",
+      "label": "For the buyer Position",
+      "type": "text",
+      "optional": true
+    },
+    "f14": {
+      "data_key": "for_the_buyer_date",
+      "label": "For the buyer Date",
+      "type": "text",
+      "optional": true
+    },
+    "f15": {
+      "data_key": "for_the_buyer_status",
+      "label": "For the buyer Decision / status",
+      "type": "text",
+      "optional": true
+    },
+    "f16": {
+      "data_key": "for_the_supplier_name",
+      "label": "For the supplier Name",
+      "type": "text",
+      "optional": true
+    },
+    "f17": {
+      "data_key": "for_the_supplier_designation",
+      "label": "For the supplier Position",
+      "type": "text",
+      "optional": true
+    },
+    "f18": {
+      "data_key": "for_the_supplier_date",
+      "label": "For the supplier Date",
+      "type": "text",
+      "optional": true
+    },
+    "f19": {
+      "data_key": "for_the_supplier_status",
+      "label": "For the supplier Decision / status",
+      "type": "text",
+      "optional": true
+    }
+  },
+  "sections": [
+    {
+      "token": "s01",
+      "data_key": "service_role",
+      "heading": "1. Service role",
+      "optional": true,
+      "kind": "contract_section",
+      "block_rule": "remove immediately preceding heading and marker paragraph if omitted; otherwise replace marker with styled paragraphs"
+    },
+    {
+      "token": "s02",
+      "data_key": "activity",
+      "heading": "2. Activity",
+      "optional": true,
+      "kind": "contract_section",
+      "block_rule": "remove immediately preceding heading and marker paragraph if omitted; otherwise replace marker with styled paragraphs"
+    },
+    {
+      "token": "s03",
+      "data_key": "uom",
+      "heading": "3. UOM",
+      "optional": true,
+      "kind": "contract_section",
+      "block_rule": "remove immediately preceding heading and marker paragraph if omitted; otherwise replace marker with styled paragraphs"
+    },
+    {
+      "token": "s04",
+      "data_key": "currency",
+      "heading": "4. Currency",
+      "optional": true,
+      "kind": "contract_section",
+      "block_rule": "remove immediately preceding heading and marker paragraph if omitted; otherwise replace marker with styled paragraphs"
+    },
+    {
+      "token": "s05",
+      "data_key": "overtime",
+      "heading": "5. Overtime",
+      "optional": true,
+      "kind": "contract_section",
+      "block_rule": "remove immediately preceding heading and marker paragraph if omitted; otherwise replace marker with styled paragraphs"
+    },
+    {
+      "token": "s06",
+      "data_key": "validity",
+      "heading": "6. Validity",
+      "optional": true,
+      "kind": "contract_section",
+      "block_rule": "remove immediately preceding heading and marker paragraph if omitted; otherwise replace marker with styled paragraphs"
+    },
+    {
+      "token": "s07",
+      "data_key": "authorizers",
+      "heading": "7. Authorizers",
+      "optional": true,
+      "kind": "contract_section",
+      "block_rule": "remove immediately preceding heading and marker paragraph if omitted; otherwise replace marker with styled paragraphs"
+    }
+  ],
+  "tables": [
+    {
+      "table_id": "t01",
+      "data_key": "schedule",
+      "heading": "Rate card",
+      "columns": [
+        {
+          "token": "t01r01",
+          "field": "role_code",
+          "label": "Role code"
+        },
+        {
+          "token": "t01r02",
+          "field": "activity_code",
+          "label": "Activity code"
+        },
+        {
+          "token": "t01r03",
+          "field": "rate",
+          "label": "Rate"
+        },
+        {
+          "token": "t01r04",
+          "field": "uom",
+          "label": "UOM"
+        },
+        {
+          "token": "t01r05",
+          "field": "currency",
+          "label": "Currency"
+        },
+        {
+          "token": "t01r06",
+          "field": "valid_from",
+          "label": "Valid from"
+        },
+        {
+          "token": "t01r07",
+          "field": "valid_to",
+          "label": "Valid to"
+        },
+        {
+          "token": "t01r08",
+          "field": "overtime_rule",
+          "label": "Overtime rule"
+        }
+      ],
+      "optional": false,
+      "repeat_row_index": 1,
+      "repeat_header": true,
+      "rule": "clone prototype row per supplied record; replace each short token with column field; remove heading and table if optional and empty"
+    }
+  ],
+  "maturity": "layout_ready_content_not_bound",
+  "variant_name": "Standard profile",
+  "knowledge_profile_id": "C02",
+  "candidate_family_ids": [
+    "SV01",
+    "SV02",
+    "SV09"
+  ],
+  "refined_variant_ids": [
+    "SV01-V01",
+    "SV01-V02",
+    "SV02-V01",
+    "SV02-V02"
+  ],
+  "structure_focus_variant_ids": [],
+  "selection_note": "Document-level candidates/focus are advisory, not allowed-combination rules. The engine selects explicit compatible clauses, binds and routes them to sections. Focus does not authorize unverified variants.",
+  "source_profile_status": "pilot_content_specified",
+  "path": "templates/contracts/C02/C02-A_Service_Rate_Card.docx",
+  "sha256": "b93dac6947a8a0a6415146c9d1ba57ea2ccbd1e4ff17cd018721e17a8a33e090"
+}

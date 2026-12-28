@@ -1,0 +1,48 @@
+{
+  "fields": {
+    "issuer_name": "Meridian Industrial Systems",
+    "inspection_id": "INSP-2026-0714",
+    "grn_id": "GRN-2026-0714",
+    "site_id": "PLANT-A",
+    "inspection_date": "14 Jul 2026",
+    "inspection_plan_id": "IP-BRG-R2",
+    "inspector_id": "QC-SYN-08",
+    "disposition_approval": "Final recorded disposition",
+    "record_status": "Inspection complete"
+  },
+  "sections": {
+    "observations": [
+      "Two receipt allocations inspected for BRG-A100 revision R2. Fifty units of lot B-072 require rejection handling. No supplier liability has been established in this record."
+    ]
+  },
+  "tables": {
+    "lines": [
+      {
+        "inspection_line_id": "10",
+        "grn_line_id": "10",
+        "product_id": "BRG-A100",
+        "batch_no": "B-071",
+        "inspected_qty": "600",
+        "accepted_qty": "600",
+        "rejected_qty": "0",
+        "held_qty": "0",
+        "uom": "EA",
+        "defect_code": "—",
+        "disposition": "Accepted"
+      },
+      {
+        "inspection_line_id": "20",
+        "grn_line_id": "20",
+        "product_id": "BRG-A100",
+        "batch_no": "B-072",
+        "inspected_qty": "400",
+        "accepted_qty": "350",
+        "rejected_qty": "50",
+        "held_qty": "0",
+        "uom": "EA",
+        "defect_code": "DIM-01",
+        "disposition": "Partial acceptance"
+      }
+    ]
+  }
+}

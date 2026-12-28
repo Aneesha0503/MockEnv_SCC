@@ -1,0 +1,28 @@
+# MASTER SUPPLY AGREEMENT
+Synthetic agreement — for testing only
+Agreement: $contract_id | Version: $version_id | Executed: $date
+Buyer: $buyer
+Supplier: $supplier
+Effective: $effective_from to $effective_to (end exclusive)
+
+## 1. Scope and definitions
+The Supplier agrees to supply the components identified in Schedule A for the Buyer's designated plant. An accepted unit is a delivered unit for which the Buyer's authorized quality representative has recorded acceptance. A purchase order is the Buyer's transaction-level request under this agreement.
+## 2. Orders and delivery
+Orders state the item, quantity, delivery location and agreed delivery date. Supplier acknowledgment does not change the governing agreement unless an authorized written change is executed. Partial deliveries require traceable receipt records.
+## 3. Price and payment
+The item price in Schedule A applies to orders issued while this version is effective. Prices are expressed in INR, excluding taxes. Invoices must identify the order and billed quantities. Payment is due $payment_days calendar days from the invoice date, subject to eligibility: $payment_eligibility. A price copied into a purchase order does not override the effective written agreement.
+## 4. Inspection and rejection
+The Buyer records accepted and rejected quantities separately after inspection. Sampling alone does not establish the number of units accepted. Nonconforming quantities are not payable unless later accepted or covered by an approved written concession. The Buyer shall issue a rejection notice identifying affected receipts and quantities.
+## 5. Corrective action
+The Supplier must replace rejected quantities within $replacement_days calendar days after valid rejection notice, at no additional charge. Replacement goods require their own receipt and inspection; a late replacement does not erase the historical delay.
+## 6. Delivery performance
+The target for on-time delivery is $delivery_target per calendar month, measured against confirmed delivery deadlines for applicable schedules. Documented buyer-approved extensions are excluded from lateness. No automatic financial penalty is implied by this section.
+## 7. Recordkeeping and notices
+Both parties preserve order, delivery, inspection and invoice records. Notices must reference affected transactions. Commercial changes require written authorization and an effective date. A later executed amendment controls only the terms it expressly replaces.
+## 8. General
+This fictional agreement is generated solely to demonstrate supplier assurance. It has no legal effect. No genuine party signatures, bank details or personal data appear.
+# Schedule A — Commercial terms
+Item: $item_id | Unit: $uom | Price: INR $unit_price
+Payment eligibility: $payment_eligibility
+Replacement deadline: $replacement_days calendar days
+Execution block: Buyer representative (synthetic); Supplier representative (synthetic)

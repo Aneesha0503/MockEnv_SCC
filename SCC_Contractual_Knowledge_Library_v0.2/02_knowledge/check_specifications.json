@@ -1,0 +1,367 @@
+[
+  {
+    "check_id": "CHK-01",
+    "title": "Contractual price",
+    "priority": "P0",
+    "semantic_variants": [
+      "GD01-V01",
+      "GD01-V02",
+      "RC07-V01"
+    ],
+    "evaluation_grain": "invoice_line_id × price/receipt allocation",
+    "evidence_forms": [
+      "E01",
+      "E04",
+      "E11",
+      "E24"
+    ],
+    "join_and_scope": "contract version + item/revision + site + UOM + currency + applicable date; invoice allocation -> PO line or receipt",
+    "normalized_inputs": "contract_rate, billed_rate, allocated_qty (same unit and currency)",
+    "evaluation_semantics": "delta = (billed_rate - contract_rate) × allocated_qty; potential excess = max(0,delta). Keep undercharge variance separate.",
+    "missing_or_conflicting_evidence_policy": "No applicable approved rate, conflicting versions, unmatched UOM/currency, unallocated qty: NOT_EVALUABLE. No blanket use of PO rate. Compare exact pre-tax rate at contractual precision.",
+    "implementation_status": "specification_only; selected normalized arithmetic fixtures tested independently"
+  },
+  {
+    "check_id": "CHK-02",
+    "title": "Billable goods quantity",
+    "priority": "P0",
+    "semantic_variants": [
+      "GD05-V01",
+      "GD05-V02"
+    ],
+    "evaluation_grain": "invoice line × goods allocation, cumulatively by receipt/disposition slice",
+    "evidence_forms": [
+      "E01",
+      "E04",
+      "E05",
+      "E08",
+      "E11"
+    ],
+    "join_and_scope": "invoice -> allocation -> receipt line -> inspection final disposition; deviation approval -> exact lot/revision/affected qty; prior invoice/credit allocations",
+    "normalized_inputs": "accepted_qty, distinct_billable_deviation_qty, previously_billed_net_qty, billed_qty, applicable_rate",
+    "evaluation_semantics": "remaining = max(0,accepted_qty + distinct_billable_deviation_qty - previously_billed_net_qty); unsupported = max(0,billed_qty - remaining); potential excess = unsupported × applicable_rate.",
+    "missing_or_conflicting_evidence_policy": "Incomplete inspection or approval/evidence may cause provisional exception; do not call it confirmed overbilling. Never sum accepted and same already accepted deviation. Existing credits handled separately.",
+    "implementation_status": "specification_only; selected normalized arithmetic fixtures tested independently"
+  },
+  {
+    "check_id": "CHK-03",
+    "title": "Replacement quantity fulfillment",
+    "priority": "P0",
+    "semantic_variants": [
+      "GD06-V01",
+      "GD06-V02"
+    ],
+    "evaluation_grain": "approved remedy line × as_of",
+    "evidence_forms": [
+      "E07",
+      "E10",
+      "E05"
+    ],
+    "join_and_scope": "NCR line -> approved remedy line -> replacement allocation -> accepted unique replacement line",
+    "normalized_inputs": "required_qty, fulfilled_accepted_qty",
+    "evaluation_semantics": "open = max(0,required_qty - fulfilled_accepted_qty). Excess fulfillment retained separately.",
+    "missing_or_conflicting_evidence_policy": "Attribution or quantity unresolved => NOT_EVALUABLE. Outstanding before due is pending, not breach. CHK-04 evaluates timeliness.",
+    "implementation_status": "specification_only; selected normalized arithmetic fixtures tested independently"
+  },
+  {
+    "check_id": "CHK-04",
+    "title": "Replacement deadline",
+    "priority": "P0",
+    "semantic_variants": [
+      "GD06-V01",
+      "GD06-V02"
+    ],
+    "evaluation_grain": "replacement remedy line × as_of",
+    "evidence_forms": [
+      "E07",
+      "E10",
+      "E05",
+      "E25"
+    ],
+    "join_and_scope": "approved remedy line, triggering acknowledged notice or approval event; replacement acceptance dates; effective authorized extension",
+    "normalized_inputs": "trigger_local_date, days, as_of_local_date, required_qty, accepted_qty_by_as_of, accepted_qty_by_due (for historical assessment)",
+    "evaluation_semantics": "due = trigger date + days calendar; after due date, overdue if remaining quantity > 0. If fully accepted after deadline, historical breach remains even though fulfillment is closed.",
+    "missing_or_conflicting_evidence_policy": "Exact location/timezone, trigger, and calendar needed; missing acknowledgment never inferred. Adjust only with approved deadline extension.",
+    "implementation_status": "specification_only; selected normalized arithmetic fixtures tested independently"
+  },
+  {
+    "check_id": "CHK-05",
+    "title": "Unauthorized replacement charge",
+    "priority": "P0",
+    "semantic_variants": [
+      "GD07-V01",
+      "GD07-V02"
+    ],
+    "evaluation_grain": "invoice replacement allocation × charge type",
+    "evidence_forms": [
+      "E07",
+      "E10",
+      "E11",
+      "E24"
+    ],
+    "join_and_scope": "NCR remedy -> replacement receipt -> invoice charge lines; change/approval -> shipment/charge",
+    "normalized_inputs": "material_charge,freight_charge,freight_approved,freight_actual,freight_cap",
+    "evaluation_semantics": "zero-charge variant: excess = max(0,material)+max(0,freight). Approved freight variant: excess = material + max(0, freight − min(actual, cap)) if authorized, else material+freight.",
+    "missing_or_conflicting_evidence_policy": "Only eligible supplier-attributable free remedy and matching charge allocation. Missing approval status versus explicit denial distinguished.",
+    "implementation_status": "specification_only; selected normalized arithmetic fixtures tested independently"
+  },
+  {
+    "check_id": "CHK-06",
+    "title": "Required certificate",
+    "priority": "P0",
+    "semantic_variants": [
+      "GD08-V01",
+      "GD08-V02"
+    ],
+    "evaluation_grain": "product/batch × required certificate type × gate event",
+    "evidence_forms": [
+      "E03",
+      "E04",
+      "E05",
+      "E06"
+    ],
+    "join_and_scope": "certificate requirement -> product/revision -> batch -> issue/availability/expiry -> gate",
+    "normalized_inputs": "required, present, matches_scope, available_on_or_before_gate, valid_at_gate, evidence_complete",
+    "evaluation_semantics": "if not required => NOT_APPLICABLE; if required and known invalid/mismatch/late => FAIL; if no evidence or source incomplete => INSUFFICIENT_EVIDENCE; confirmed absence at required gate with complete search => FAIL.",
+    "missing_or_conflicting_evidence_policy": "Record whether search complete; expiry absent only permitted if certificate policy explicitly has no expiry. Never infer valid from filename.",
+    "implementation_status": "specification_only; selected normalized arithmetic fixtures tested independently"
+  },
+  {
+    "check_id": "CHK-07",
+    "title": "Service rate",
+    "priority": "P0",
+    "semantic_variants": [
+      "SV01-V01",
+      "SV01-V02",
+      "RC07-V01"
+    ],
+    "evaluation_grain": "invoice line × accepted time/rate allocation",
+    "evidence_forms": [
+      "E18",
+      "E20",
+      "E11",
+      "E24"
+    ],
+    "join_and_scope": "service invoice -> SES allocation -> work activity/time entry -> actual date role/activity -> approved rate; approved premium segment",
+    "normalized_inputs": "base_rate,billed_rate,approved_premium_multiplier,allocated_hours",
+    "evaluation_semantics": "permitted = base_rate × approved multiplier (1 for base hours); excess = max(0,billed_rate−permitted) × allocated_hours.",
+    "missing_or_conflicting_evidence_policy": "Hourly model only, scope & role & premium approval verified. Prior-billed hours not included again in money.",
+    "implementation_status": "specification_only; selected normalized arithmetic fixtures tested independently"
+  },
+  {
+    "check_id": "CHK-08",
+    "title": "Supported billable hours",
+    "priority": "P0",
+    "semantic_variants": [
+      "SV02-V01",
+      "SV02-V02"
+    ],
+    "evaluation_grain": "invoice line × approved service PO/activity allocation",
+    "evidence_forms": [
+      "E16",
+      "E17",
+      "E18",
+      "E19",
+      "E20",
+      "E11"
+    ],
+    "join_and_scope": "invoice allocation -> SES line -> work order + activity + time entries; attendance/substitution and offsite approval; unique time intervals",
+    "normalized_inputs": "billed_minutes, eligible_minutes, already_allocated_minutes, hourly_rate",
+    "evaluation_semantics": "supported_remaining = max(0,eligible_minutes - prior allocations); excess_minutes=max(0,billed−remaining); provisional exposure=excess_minutes/60 × rate.",
+    "missing_or_conflicting_evidence_policy": "Eligible minutes derived from approved net time on accepted authorized work (unique per worker interval), using agreed rounding. Missing evidence provisional, not confirmed.",
+    "implementation_status": "specification_only; selected normalized arithmetic fixtures tested independently"
+  },
+  {
+    "check_id": "CHK-09",
+    "title": "Duplicate service billing",
+    "priority": "P0",
+    "semantic_variants": [
+      "SV02-V01",
+      "SV02-V02"
+    ],
+    "evaluation_grain": "time-entry or uniquely accepted service unit allocation × invoice line history",
+    "evidence_forms": [
+      "E18",
+      "E20",
+      "E11",
+      "E13"
+    ],
+    "join_and_scope": "invoice allocations to time_entry_id and bounded minute segment; reversals/superseding credits and accepted authorization",
+    "normalized_inputs": "allocated_minutes_current, allocated_minutes_other_effective, approved_capacity_minutes; allocation overlap flags",
+    "evaluation_semantics": "Exact duplicate segments require union of overlapping or otherwise ineligible allocated segments, clipped to current bill. For normalized fixtures only, use conservative lower bound max(overlap minutes, aggregate capacity excess), bounded to current minutes; do not claim this is an exact interval evaluator.",
+    "missing_or_conflicting_evidence_policy": "This is a derived control, not a new contractual obligation. Treat recharge after reversed original line as valid where authorized. No second recovery for same CHK-08 excess.",
+    "implementation_status": "specification_only; selected normalized arithmetic fixtures tested independently"
+  },
+  {
+    "check_id": "CHK-10",
+    "title": "Contract staffing coverage",
+    "priority": "P0",
+    "semantic_variants": [
+      "SV07-V01",
+      "SV07-V02"
+    ],
+    "evaluation_grain": "site × shift × role",
+    "evidence_forms": [
+      "E19",
+      "E18"
+    ],
+    "join_and_scope": "roster -> actual worker -> assignment -> qualification + approval; coverage window and time segments",
+    "normalized_inputs": "actual_qualified_distinct_count, minimum_count OR qualifying_worker_hours, min_worker_hours",
+    "evaluation_semantics": "shortfall=max(0,minimum - actual); per-shift headcount (pilot: full-covered-shift workers only); alternate worker-hour basis sums per-worker deduped intervals.",
+    "missing_or_conflicting_evidence_policy": "Incomplete attendance or credential source => insufficient evidence. Substitutes require approval; worker not counted twice.",
+    "implementation_status": "specification_only; selected normalized arithmetic fixtures tested independently"
+  },
+  {
+    "check_id": "CHK-11",
+    "title": "Equipment availability",
+    "priority": "P0",
+    "semantic_variants": [
+      "SV06-V01",
+      "SV06-V02"
+    ],
+    "evaluation_grain": "asset × calendar month OR explicitly weighted fleet × month",
+    "evidence_forms": [
+      "E14",
+      "E16",
+      "E21"
+    ],
+    "join_and_scope": "asset -> operating calendar -> period windows; approved exclusions and attributable downtime clipped to eligible windows and unioned per asset",
+    "normalized_inputs": "eligible_operating_minutes, eligible_unplanned_downtime_minutes, target_pct",
+    "evaluation_semantics": "pct = 100 × (eligible_minutes−downtime)/eligible_minutes. Compare unrounded value, round only display. Fleet uses sums of numerator and denominator.",
+    "missing_or_conflicting_evidence_policy": "No denominator => NOT_EVALUABLE; downtime greater than window => evidence error. Do not count planned exclusions in both denominator and numerator.",
+    "implementation_status": "specification_only; selected normalized arithmetic fixtures tested independently"
+  },
+  {
+    "check_id": "CHK-12",
+    "title": "Retrospective rebate entitlement",
+    "priority": "P0",
+    "semantic_variants": [
+      "RC01-V01",
+      "RC01-V03"
+    ],
+    "evaluation_grain": "contract pack × rebate period × eligible supplier/product scope",
+    "evidence_forms": [
+      "E11",
+      "E12",
+      "E13",
+      "E22"
+    ],
+    "join_and_scope": "invoice payment allocations with effective payment status; net eligible line, excluded charges, returns and previously reversed spend; effective tier schedule",
+    "normalized_inputs": "eligible_net_paid_spend, inclusive_threshold, rate_pct OR ascending inclusive tier thresholds",
+    "evaluation_semantics": "if spend >= threshold then max(0,spend) × rate/100 else zero; highest attained rate for retrospective tier.",
+    "missing_or_conflicting_evidence_policy": "Use net eligible paid amounts and distinct reversals/credits; not gross invoice value. Until closed period mark accrued estimate, not confirmed due. Mixed currencies require explicit approved conversion.",
+    "implementation_status": "specification_only; selected normalized arithmetic fixtures tested independently"
+  },
+  {
+    "check_id": "CHK-13",
+    "title": "Outstanding rebate settlement",
+    "priority": "P0",
+    "semantic_variants": [
+      "RC02-V01",
+      "RC02-V02"
+    ],
+    "evaluation_grain": "rebate entitlement × settlement lifecycle × as_of",
+    "evidence_forms": [
+      "E22",
+      "E13",
+      "E12"
+    ],
+    "join_and_scope": "validated entitlement -> claim/agreement -> unique effective credit issuance or application (per variant); reversed credit links",
+    "normalized_inputs": "entitlement, effective_settled, due_date, as_of_date",
+    "evaluation_semantics": "outstanding=max(0,entitlement−effective settlement); past due if as_of > due and outstanding>0. Credit issuance can satisfy issuance obligation but is not realized applied recovery.",
+    "missing_or_conflicting_evidence_policy": "Only confirmed entitlement for approved or overdue finding; provisional calculated entitlement remains potential. Due basis period close or threshold event exactly configured.",
+    "implementation_status": "specification_only; selected normalized arithmetic fixtures tested independently"
+  },
+  {
+    "check_id": "CHK-14",
+    "title": "Warranty eligibility",
+    "priority": "P0",
+    "semantic_variants": [
+      "RC03-V01",
+      "RC03-V02"
+    ],
+    "evaluation_grain": "asset × failure event × contract scope",
+    "evidence_forms": [
+      "E14",
+      "E15",
+      "E16",
+      "E23"
+    ],
+    "join_and_scope": "asset -> purchase/commission/install -> failure occurrence/ discovery -> verified failure cause and maintenance compliance -> notice",
+    "normalized_inputs": "covered_scope,start_date,warranty_months,failure_date,discovery_date,notice_date,notice_days,attribution_confirmed,exclusion_applies",
+    "evaluation_semantics": "coverage [start, add_months(start,months)); notice_date <= discovery+notice_days; candidate eligible only if scope, in period, supplier attribution, no exclusion and timely notice all verified.",
+    "missing_or_conflicting_evidence_policy": "Missing cause, dates or notice evidence => NEEDS_REVIEW. Candidate eligibility not liability or financial recovery; authorized claim and remedy follow.",
+    "implementation_status": "specification_only; selected normalized arithmetic fixtures tested independently"
+  },
+  {
+    "check_id": "CHK-15",
+    "title": "Approved credit settlement outstanding",
+    "priority": "P0",
+    "semantic_variants": [
+      "RC10-V01",
+      "RC10-V02"
+    ],
+    "evaluation_grain": "approved settlement ID × as_of",
+    "evidence_forms": [
+      "E12",
+      "E13",
+      "E22",
+      "E23"
+    ],
+    "join_and_scope": "approved agreement with amount and due; unique allocated completed credit applications or cash receipts, net reversals",
+    "normalized_inputs": "agreed_amount,effective_settled,due_date,as_of_date",
+    "evaluation_semantics": "remaining=max(0,agreed_amount−settled); over-settlement=max(0,settled−agreed_amount); overdue when remaining>0 and after due.",
+    "missing_or_conflicting_evidence_policy": "Approved amount not potential or proposed; do not count issued and applied separately; reversals reopen status.",
+    "implementation_status": "specification_only; selected normalized arithmetic fixtures tested independently"
+  },
+  {
+    "check_id": "CHK-16",
+    "title": "Delivery adherence",
+    "priority": "P1",
+    "semantic_variants": [
+      "GD03-V01"
+    ],
+    "evaluation_semantics": "Confirmed due date plus grace; partial fulfillment policy; actual acceptance or receipt event must be explicit.",
+    "implementation_status": "deferred_extension_specification"
+  },
+  {
+    "check_id": "CHK-17",
+    "title": "Delivery quantity",
+    "priority": "P1",
+    "semantic_variants": [
+      "GD02-V01"
+    ],
+    "evaluation_semantics": "Confirmed quantity vs unique received, explicit excess authorization and tolerance.",
+    "implementation_status": "deferred_extension_specification"
+  },
+  {
+    "check_id": "CHK-18",
+    "title": "SLA service credit",
+    "priority": "P1",
+    "semantic_variants": [
+      "RC06-V01"
+    ],
+    "evaluation_semantics": "Verified availability selects single disjoint band; eligible base fee × rate, capped per period.",
+    "implementation_status": "deferred_extension_specification"
+  },
+  {
+    "check_id": "CHK-19",
+    "title": "Milestone eligibility",
+    "priority": "P1",
+    "semantic_variants": [
+      "SV10-V01"
+    ],
+    "evaluation_semantics": "Approved accepted milestone amount minus prior unique invoice allocations; not hourly.",
+    "implementation_status": "deferred_extension_specification"
+  },
+  {
+    "check_id": "CHK-20",
+    "title": "Incremental rebate",
+    "priority": "P1",
+    "semantic_variants": [
+      "RC01-V02"
+    ],
+    "evaluation_semantics": "max(0,eligible_spend−threshold)×rate; tier-width extension deferred.",
+    "implementation_status": "deferred_extension_specification"
+  }
+]

@@ -1,0 +1,44 @@
+{
+  "fields": {
+    "issuer_name": "Meridian Industrial Systems",
+    "buyer_name": "Meridian Industrial Systems",
+    "supplier_name": "Northfield Components",
+    "buyer_address": "Plant A, Industrial Estate",
+    "supplier_address": "Unit 7, Engineering Park",
+    "effective_from": "1 July 2026",
+    "issued_on": "1 July 2026",
+    "for_the_buyer_name": "A. Rao",
+    "for_the_buyer_designation": "Procurement representative",
+    "for_the_buyer_date": "1 July 2026",
+    "for_the_buyer_status": "Approved",
+    "for_the_supplier_name": "R. Shah",
+    "for_the_supplier_designation": "Commercial representative",
+    "for_the_supplier_date": "1 July 2026",
+    "for_the_supplier_status": "Approved",
+    "document_id": "G-AMEND",
+    "parent_contract_id": "G-PRICE"
+  },
+  "sections": {
+    "background_and_referenced_instrument": [
+      "Approved amendment to price schedule PS-BRG; original pricing document G-PRICE."
+    ],
+    "scope_of_revised_rows": [
+      "The identified rows in PS-BRG are revised for transactions whose PO_ISSUE_DATE is on or after 2026-07-01. Unaffected rows and earlier applicable transactions retain their prior provisions."
+    ],
+    "unchanged_terms_and_exceptions": [
+      "The revised schedule row applies only to BRG-A100, revision R2, at PLANT-A. The preceding rate remains applicable to earlier orders. All other applicable provisions remain as recorded in their respective instruments."
+    ]
+  },
+  "tables": {
+    "schedule": [
+      {
+        "row_ref": "PR-G1 → PR-G2",
+        "scope_id": "BRG-A100 / R2 / PLANT-A",
+        "prior_value": "INR 2,500 / EA",
+        "new_value": "INR 2,400 / EA",
+        "applicability_event": "PO issue date",
+        "effective_from": "01 Jul 2026"
+      }
+    ]
+  }
+}

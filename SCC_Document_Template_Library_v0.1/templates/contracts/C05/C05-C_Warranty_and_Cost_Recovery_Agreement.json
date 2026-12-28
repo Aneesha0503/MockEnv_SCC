@@ -1,0 +1,282 @@
+{
+  "schema_version": "1.0",
+  "template_id": "C05-C",
+  "profile_id": "C05",
+  "variant_code": "C",
+  "category": "contract",
+  "title": "Warranty and Cost Recovery Agreement",
+  "theme": "legal",
+  "intended_context": "Component or asset warranty with separately scoped monetary remedies",
+  "fields": {
+    "f01": {
+      "data_key": "issuer_name",
+      "label": "Issuing organization",
+      "type": "text",
+      "optional": false
+    },
+    "f02": {
+      "data_key": "document_id",
+      "label": "Agreement / document no.",
+      "type": "text",
+      "optional": false
+    },
+    "f03": {
+      "data_key": "document_version",
+      "label": "Revision",
+      "type": "text",
+      "optional": false
+    },
+    "f04": {
+      "data_key": "parent_contract_id",
+      "label": "Parent / framework reference",
+      "type": "text",
+      "optional": true
+    },
+    "f05": {
+      "data_key": "issued_on",
+      "label": "Issue date",
+      "type": "text",
+      "optional": false
+    },
+    "f06": {
+      "data_key": "effective_from",
+      "label": "Effective from",
+      "type": "text",
+      "optional": false
+    },
+    "f07": {
+      "data_key": "effective_to",
+      "label": "Effective to",
+      "type": "text",
+      "optional": true
+    },
+    "f08": {
+      "data_key": "buyer_name",
+      "label": "Buyer / customer legal name",
+      "type": "text",
+      "optional": false
+    },
+    "f09": {
+      "data_key": "buyer_address",
+      "label": "Buyer / customer address",
+      "type": "text",
+      "optional": true
+    },
+    "f10": {
+      "data_key": "supplier_name",
+      "label": "Supplier legal name",
+      "type": "text",
+      "optional": false
+    },
+    "f11": {
+      "data_key": "supplier_address",
+      "label": "Supplier address",
+      "type": "text",
+      "optional": true
+    },
+    "f12": {
+      "data_key": "for_the_buyer_name",
+      "label": "For the buyer Name",
+      "type": "text",
+      "optional": true
+    },
+    "f13": {
+      "data_key": "for_the_buyer_designation",
+      "label": "For the buyer Position",
+      "type": "text",
+      "optional": true
+    },
+    "f14": {
+      "data_key": "for_the_buyer_date",
+      "label": "For the buyer Date",
+      "type": "text",
+      "optional": true
+    },
+    "f15": {
+      "data_key": "for_the_buyer_status",
+      "label": "For the buyer Decision / status",
+      "type": "text",
+      "optional": true
+    },
+    "f16": {
+      "data_key": "for_the_supplier_name",
+      "label": "For the supplier Name",
+      "type": "text",
+      "optional": true
+    },
+    "f17": {
+      "data_key": "for_the_supplier_designation",
+      "label": "For the supplier Position",
+      "type": "text",
+      "optional": true
+    },
+    "f18": {
+      "data_key": "for_the_supplier_date",
+      "label": "For the supplier Date",
+      "type": "text",
+      "optional": true
+    },
+    "f19": {
+      "data_key": "for_the_supplier_status",
+      "label": "For the supplier Decision / status",
+      "type": "text",
+      "optional": true
+    }
+  },
+  "sections": [
+    {
+      "token": "s01",
+      "data_key": "covered_product_population",
+      "heading": "1. Covered product population",
+      "optional": true,
+      "kind": "contract_section",
+      "block_rule": "remove immediately preceding heading and marker paragraph if omitted; otherwise replace marker with styled paragraphs"
+    },
+    {
+      "token": "s02",
+      "data_key": "coverage_trigger_and_limits",
+      "heading": "2. Coverage trigger and limits",
+      "optional": true,
+      "kind": "contract_section",
+      "block_rule": "remove immediately preceding heading and marker paragraph if omitted; otherwise replace marker with styled paragraphs"
+    },
+    {
+      "token": "s03",
+      "data_key": "failure_attribution_and_exclusions",
+      "heading": "3. Failure attribution and exclusions",
+      "optional": true,
+      "kind": "contract_section",
+      "block_rule": "remove immediately preceding heading and marker paragraph if omitted; otherwise replace marker with styled paragraphs"
+    },
+    {
+      "token": "s04",
+      "data_key": "claim_and_notice",
+      "heading": "4. Claim and notice",
+      "optional": true,
+      "kind": "contract_section",
+      "block_rule": "remove immediately preceding heading and marker paragraph if omitted; otherwise replace marker with styled paragraphs"
+    },
+    {
+      "token": "s05",
+      "data_key": "authorized_reimbursement_or_replacement",
+      "heading": "5. Authorized reimbursement or replacement",
+      "optional": true,
+      "kind": "contract_section",
+      "block_rule": "remove immediately preceding heading and marker paragraph if omitted; otherwise replace marker with styled paragraphs"
+    },
+    {
+      "token": "s06",
+      "data_key": "closure",
+      "heading": "6. Closure",
+      "optional": true,
+      "kind": "contract_section",
+      "block_rule": "remove immediately preceding heading and marker paragraph if omitted; otherwise replace marker with styled paragraphs"
+    }
+  ],
+  "tables": [
+    {
+      "table_id": "t01",
+      "data_key": "schedule",
+      "heading": "Warranty coverage matrix",
+      "columns": [
+        {
+          "token": "t01r01",
+          "field": "asset_or_product_id",
+          "label": "Asset or product id"
+        },
+        {
+          "token": "t01r02",
+          "field": "start_event",
+          "label": "Start event"
+        },
+        {
+          "token": "t01r03",
+          "field": "duration_months",
+          "label": "Months"
+        },
+        {
+          "token": "t01r04",
+          "field": "covered_causes",
+          "label": "Covered causes"
+        },
+        {
+          "token": "t01r05",
+          "field": "exclusions",
+          "label": "Exclusions"
+        },
+        {
+          "token": "t01r06",
+          "field": "remedy_type",
+          "label": "Remedy type"
+        },
+        {
+          "token": "t01r07",
+          "field": "notice_days",
+          "label": "Notice days"
+        }
+      ],
+      "optional": false,
+      "repeat_row_index": 1,
+      "repeat_header": true,
+      "rule": "clone prototype row per supplied record; replace each short token with column field; remove heading and table if optional and empty"
+    },
+    {
+      "table_id": "t02",
+      "data_key": "costs",
+      "heading": "Cost recovery categories",
+      "columns": [
+        {
+          "token": "t02r01",
+          "field": "cost_category",
+          "label": "Cost category"
+        },
+        {
+          "token": "t02r02",
+          "field": "eligibility_condition",
+          "label": "Eligibility condition"
+        },
+        {
+          "token": "t02r03",
+          "field": "cap",
+          "label": "Cap"
+        },
+        {
+          "token": "t02r04",
+          "field": "evidence_required",
+          "label": "Evidence required"
+        }
+      ],
+      "optional": true,
+      "repeat_row_index": 1,
+      "repeat_header": true,
+      "rule": "clone prototype row per supplied record; replace each short token with column field; remove heading and table if optional and empty"
+    }
+  ],
+  "maturity": "layout_ready_content_not_bound",
+  "variant_name": "Component warranty and cost recovery",
+  "knowledge_profile_id": "C05",
+  "candidate_family_ids": [
+    "RC03",
+    "RC04",
+    "RC05",
+    "RC10"
+  ],
+  "refined_variant_ids": [
+    "RC03-V01",
+    "RC03-V02",
+    "RC03-V03",
+    "RC04-V01",
+    "RC10-V01",
+    "RC10-V02"
+  ],
+  "structure_focus_variant_ids": [
+    "RC03-V01",
+    "RC03-V02",
+    "RC04-V01",
+    "RC10-V01"
+  ],
+  "selection_note": "Document-level candidates/focus are advisory, not allowed-combination rules. The engine selects explicit compatible clauses, binds and routes them to sections. Focus does not authorize unverified variants.",
+  "source_profile_status": "pilot_content_specified",
+  "path": "templates/contracts/C05/C05-C_Warranty_and_Cost_Recovery_Agreement.docx",
+  "sha256": "8dbc112bb9d2674c4afe9acdae925fb69181825cb84043f4d4eff8cd75b83900"
+}

@@ -1,0 +1,278 @@
+{
+  "schema_version": "1.0",
+  "template_id": "S06-B",
+  "profile_id": "S06",
+  "variant_code": "B",
+  "category": "contract",
+  "title": "Time and Materials Services Agreement",
+  "theme": "schedule",
+  "intended_context": "Role- and activity-specific billing",
+  "fields": {
+    "f01": {
+      "data_key": "issuer_name",
+      "label": "Issuing organization",
+      "type": "text",
+      "optional": false
+    },
+    "f02": {
+      "data_key": "document_id",
+      "label": "Agreement / document no.",
+      "type": "text",
+      "optional": false
+    },
+    "f03": {
+      "data_key": "document_version",
+      "label": "Revision",
+      "type": "text",
+      "optional": false
+    },
+    "f04": {
+      "data_key": "parent_contract_id",
+      "label": "Parent / framework reference",
+      "type": "text",
+      "optional": true
+    },
+    "f05": {
+      "data_key": "issued_on",
+      "label": "Issue date",
+      "type": "text",
+      "optional": false
+    },
+    "f06": {
+      "data_key": "effective_from",
+      "label": "Effective from",
+      "type": "text",
+      "optional": false
+    },
+    "f07": {
+      "data_key": "effective_to",
+      "label": "Effective to",
+      "type": "text",
+      "optional": true
+    },
+    "f08": {
+      "data_key": "buyer_name",
+      "label": "Buyer / customer legal name",
+      "type": "text",
+      "optional": false
+    },
+    "f09": {
+      "data_key": "buyer_address",
+      "label": "Buyer / customer address",
+      "type": "text",
+      "optional": true
+    },
+    "f10": {
+      "data_key": "supplier_name",
+      "label": "Supplier legal name",
+      "type": "text",
+      "optional": false
+    },
+    "f11": {
+      "data_key": "supplier_address",
+      "label": "Supplier address",
+      "type": "text",
+      "optional": true
+    },
+    "f12": {
+      "data_key": "for_the_buyer_name",
+      "label": "For the buyer Name",
+      "type": "text",
+      "optional": true
+    },
+    "f13": {
+      "data_key": "for_the_buyer_designation",
+      "label": "For the buyer Position",
+      "type": "text",
+      "optional": true
+    },
+    "f14": {
+      "data_key": "for_the_buyer_date",
+      "label": "For the buyer Date",
+      "type": "text",
+      "optional": true
+    },
+    "f15": {
+      "data_key": "for_the_buyer_status",
+      "label": "For the buyer Decision / status",
+      "type": "text",
+      "optional": true
+    },
+    "f16": {
+      "data_key": "for_the_supplier_name",
+      "label": "For the supplier Name",
+      "type": "text",
+      "optional": true
+    },
+    "f17": {
+      "data_key": "for_the_supplier_designation",
+      "label": "For the supplier Position",
+      "type": "text",
+      "optional": true
+    },
+    "f18": {
+      "data_key": "for_the_supplier_date",
+      "label": "For the supplier Date",
+      "type": "text",
+      "optional": true
+    },
+    "f19": {
+      "data_key": "for_the_supplier_status",
+      "label": "For the supplier Decision / status",
+      "type": "text",
+      "optional": true
+    }
+  },
+  "sections": [
+    {
+      "token": "s01",
+      "data_key": "work_authorization",
+      "heading": "1. Work authorization",
+      "optional": true,
+      "kind": "contract_section",
+      "block_rule": "remove immediately preceding heading and marker paragraph if omitted; otherwise replace marker with styled paragraphs"
+    },
+    {
+      "token": "s02",
+      "data_key": "authorized_roles_and_activities",
+      "heading": "2. Authorized roles and activities",
+      "optional": true,
+      "kind": "contract_section",
+      "block_rule": "remove immediately preceding heading and marker paragraph if omitted; otherwise replace marker with styled paragraphs"
+    },
+    {
+      "token": "s03",
+      "data_key": "time_and_location_evidence",
+      "heading": "3. Time and location evidence",
+      "optional": true,
+      "kind": "contract_section",
+      "block_rule": "remove immediately preceding heading and marker paragraph if omitted; otherwise replace marker with styled paragraphs"
+    },
+    {
+      "token": "s04",
+      "data_key": "premium_and_overtime_authorization",
+      "heading": "4. Premium and overtime authorization",
+      "optional": true,
+      "kind": "contract_section",
+      "block_rule": "remove immediately preceding heading and marker paragraph if omitted; otherwise replace marker with styled paragraphs"
+    },
+    {
+      "token": "s05",
+      "data_key": "invoice_substantiation",
+      "heading": "5. Invoice substantiation",
+      "optional": true,
+      "kind": "contract_section",
+      "block_rule": "remove immediately preceding heading and marker paragraph if omitted; otherwise replace marker with styled paragraphs"
+    },
+    {
+      "token": "s06",
+      "data_key": "changes_and_exceptions",
+      "heading": "6. Changes and exceptions",
+      "optional": true,
+      "kind": "contract_section",
+      "block_rule": "remove immediately preceding heading and marker paragraph if omitted; otherwise replace marker with styled paragraphs"
+    }
+  ],
+  "tables": [
+    {
+      "table_id": "t01",
+      "data_key": "schedule",
+      "heading": "Role/activity rate card",
+      "columns": [
+        {
+          "token": "t01r01",
+          "field": "role_code",
+          "label": "Role code"
+        },
+        {
+          "token": "t01r02",
+          "field": "activity_code",
+          "label": "Activity code"
+        },
+        {
+          "token": "t01r03",
+          "field": "rate",
+          "label": "Rate"
+        },
+        {
+          "token": "t01r04",
+          "field": "uom",
+          "label": "UOM"
+        },
+        {
+          "token": "t01r05",
+          "field": "currency",
+          "label": "Currency"
+        },
+        {
+          "token": "t01r06",
+          "field": "overtime_rule",
+          "label": "Overtime rule"
+        }
+      ],
+      "optional": false,
+      "repeat_row_index": 1,
+      "repeat_header": true,
+      "rule": "clone prototype row per supplied record; replace each short token with column field; remove heading and table if optional and empty"
+    },
+    {
+      "table_id": "t02",
+      "data_key": "eligibility",
+      "heading": "Activity authorization",
+      "columns": [
+        {
+          "token": "t02r01",
+          "field": "activity_code",
+          "label": "Activity code"
+        },
+        {
+          "token": "t02r02",
+          "field": "work_location",
+          "label": "Work location"
+        },
+        {
+          "token": "t02r03",
+          "field": "approval_gate",
+          "label": "Approval gate"
+        },
+        {
+          "token": "t02r04",
+          "field": "evidence_required",
+          "label": "Evidence required"
+        }
+      ],
+      "optional": true,
+      "repeat_row_index": 1,
+      "repeat_header": true,
+      "rule": "clone prototype row per supplied record; replace each short token with column field; remove heading and table if optional and empty"
+    }
+  ],
+  "maturity": "layout_ready_content_not_bound",
+  "variant_name": "Role rate card and task eligibility",
+  "knowledge_profile_id": "S06",
+  "candidate_family_ids": [
+    "SV01",
+    "SV02",
+    "SV07",
+    "SV08",
+    "SV09"
+  ],
+  "refined_variant_ids": [
+    "SV01-V01",
+    "SV01-V02",
+    "SV02-V01",
+    "SV02-V02",
+    "SV07-V01",
+    "SV07-V02"
+  ],
+  "structure_focus_variant_ids": [
+    "SV01-V01",
+    "SV01-V02",
+    "SV02-V01",
+    "SV02-V02"
+  ],
+  "selection_note": "Document-level candidates/focus are advisory, not allowed-combination rules. The engine selects explicit compatible clauses, binds and routes them to sections. Focus does not authorize unverified variants.",
+  "source_profile_status": "pilot_content_specified",
+  "path": "templates/contracts/S06/S06-B_Time_and_Materials_Services_Agreement.docx",
+  "sha256": "152106a75c36231bfe3653a3032fae118201a0e3288cfb81020bfb6e8a4ccb00"
+}

@@ -1,0 +1,1638 @@
+[
+  {
+    "variant_id": "GD01-V01",
+    "family_id": "GD01",
+    "name": "Fixed price determined by PO issuance",
+    "maturity": "pilot",
+    "applicability": "goods; fixed_price; PO_issue_date basis",
+    "parameters": {
+      "schedule_id": {
+        "type": "id",
+        "required": true,
+        "meaning": "schedule id"
+      },
+      "currency": {
+        "type": "currency",
+        "required": true,
+        "meaning": "currency"
+      },
+      "price_uom": {
+        "type": "text",
+        "required": true,
+        "meaning": "price uom"
+      }
+    },
+    "wording_variants": [
+      {
+        "id": "GD01-V01-A",
+        "text": "For each order issued during an approved validity window, the applicable net unit price in schedule {{schedule_id}} shall govern. Prices are expressed in {{currency}} per {{price_uom}}; subsequent price revisions do not change previously issued orders unless expressly agreed."
+      },
+      {
+        "id": "GD01-V01-B",
+        "text": "Orders retain the net rate in {{schedule_id}} on their issue date, quoted in {{currency}} per {{price_uom}}. A later revision shall not alter that order absent an explicit agreement."
+      }
+    ],
+    "verification_model": "price_at_order",
+    "checks": [
+      "CHK-01"
+    ],
+    "evidence_forms": [
+      "E01",
+      "E11",
+      "E24"
+    ],
+    "trace_anchors": [
+      "A01",
+      "A02",
+      "A10",
+      "A15"
+    ],
+    "verification_gates": "Approved scoped price and conversion; invoice allocation and effective PO date known",
+    "model_notes": "Amendment requires explicit prior-order effect; compare net exclusive of authorized extras."
+  },
+  {
+    "variant_id": "GD01-V02",
+    "family_id": "GD01",
+    "name": "Delivery-effective price",
+    "maturity": "candidate_variant_unverified",
+    "applicability": "goods; fixed_price; actual_delivery basis",
+    "parameters": {
+      "schedule_id": {
+        "type": "id",
+        "required": true,
+        "meaning": "schedule id"
+      },
+      "currency": {
+        "type": "currency",
+        "required": true,
+        "meaning": "currency"
+      },
+      "price_uom": {
+        "type": "text",
+        "required": true,
+        "meaning": "price uom"
+      }
+    },
+    "wording_variants": [
+      {
+        "id": "GD01-V02-A",
+        "text": "The unit rate on each accepted delivery shall be the rate in schedule {{schedule_id}} effective on the recorded receipt date, in {{currency}} per {{price_uom}}."
+      },
+      {
+        "id": "GD01-V02-B",
+        "text": "For a partial or complete received delivery, determine its applicable rate using the receipt date and {{schedule_id}}, denominated in {{currency}} for each {{price_uom}}."
+      }
+    ],
+    "verification_model": "price_at_receipt",
+    "checks": [
+      "CHK-01"
+    ],
+    "evidence_forms": [
+      "E01",
+      "E04",
+      "E11",
+      "E24"
+    ],
+    "trace_anchors": [
+      "A01",
+      "A10",
+      "A15"
+    ],
+    "verification_gates": "Each invoice allocation resolves to one receipt; split across effective rates",
+    "model_notes": "Alternative semantics; never blend into PO-effective variant."
+  },
+  {
+    "variant_id": "GD05-V01",
+    "family_id": "GD05",
+    "name": "Final accepted quantity only",
+    "maturity": "pilot",
+    "applicability": "goods; acceptance_gate_required",
+    "parameters": {
+      "acceptance_term": {
+        "type": "text",
+        "required": true,
+        "meaning": "acceptance term"
+      }
+    },
+    "wording_variants": [
+      {
+        "id": "GD05-V01-A",
+        "text": "Only quantities with the disposition {{acceptance_term}} are billable. Receipt, inspection pending status and rejected quantities shall not confer billing entitlement. Approved deviations qualify only if included in the accepted disposition."
+      },
+      {
+        "id": "GD05-V01-B",
+        "text": "Amounts due are restricted to units finally classified as {{acceptance_term}}. A delivery record or an unresolved inspection is insufficient; authorized deviations count solely when reflected in accepted disposition."
+      }
+    ],
+    "verification_model": "accepted_qty_only",
+    "checks": [
+      "CHK-02"
+    ],
+    "evidence_forms": [
+      "E04",
+      "E05",
+      "E08",
+      "E11"
+    ],
+    "trace_anchors": [
+      "A03",
+      "A13"
+    ],
+    "verification_gates": "Unique final disposition; allocated invoiced units; confirmed accepted deviation not counted twice",
+    "model_notes": "Do not declare held/pending units rejected. Prior known invoice allocations consume remaining entitlement."
+  },
+  {
+    "variant_id": "GD05-V02",
+    "family_id": "GD05",
+    "name": "Explicitly billable deviation",
+    "maturity": "candidate_variant_unverified",
+    "applicability": "goods; separate authorized deviation; approved scope and billable flag",
+    "parameters": {
+      "deviation_gate": {
+        "type": "text",
+        "required": true,
+        "meaning": "deviation gate"
+      }
+    },
+    "wording_variants": [
+      {
+        "id": "GD05-V02-A",
+        "text": "In addition to conforming accepted units, a nonconforming unit may be billed only where {{deviation_gate}} is documented for its batch and quantity. The same unit shall not be counted in both categories."
+      },
+      {
+        "id": "GD05-V02-B",
+        "text": "The supplier may invoice conforming units and separately authorized nonconforming units covered by {{deviation_gate}}, limited to the approved scope. Duplicate recognition of units is prohibited."
+      }
+    ],
+    "verification_model": "accepted_plus_distinct_deviation",
+    "checks": [
+      "CHK-02"
+    ],
+    "evidence_forms": [
+      "E04",
+      "E05",
+      "E08",
+      "E11"
+    ],
+    "trace_anchors": [
+      "A03",
+      "A13"
+    ],
+    "verification_gates": "Deviation approved before applicable billing event, lot/qty scope, unique disposition allocation",
+    "model_notes": "Requires separate approved nonconforming quantities not already included in accepted total."
+  },
+  {
+    "variant_id": "GD05-V03",
+    "family_id": "GD05",
+    "name": "Receipt-based interim billing with reconciliation",
+    "maturity": "deferred",
+    "applicability": "goods; explicitly permits provisional billing",
+    "parameters": {
+      "reconciliation_days": {
+        "type": "int_days",
+        "required": true,
+        "meaning": "reconciliation days"
+      }
+    },
+    "wording_variants": [
+      {
+        "id": "GD05-V03-A",
+        "text": "Provisional billing is permitted upon physical receipt. Within {{reconciliation_days}} calendar days after final inspection, the parties shall reconcile the accepted quantities and document any correction."
+      },
+      {
+        "id": "GD05-V03-B",
+        "text": "Goods received may be billed on an interim basis, subject to reconciliation of accepted quantities and corrections within {{reconciliation_days}} calendar days of final disposition."
+      }
+    ],
+    "verification_model": "provisional_then_reconcile",
+    "checks": [
+      "CHK-02"
+    ],
+    "evidence_forms": [
+      "E04",
+      "E05",
+      "E11",
+      "E13"
+    ],
+    "trace_anchors": [
+      "A01",
+      "A13"
+    ],
+    "verification_gates": "Provisional permission and final disposition known",
+    "model_notes": "Not supported by default accepted-only check; separate correction and maturity model needed."
+  },
+  {
+    "variant_id": "GD06-V01",
+    "family_id": "GD06",
+    "name": "Replacement deadline after acknowledged notice",
+    "maturity": "pilot",
+    "applicability": "supplier-attributable defect; approved replacement remedy",
+    "parameters": {
+      "deadline_days": {
+        "type": "int_days",
+        "required": true,
+        "meaning": "deadline days"
+      }
+    },
+    "wording_variants": [
+      {
+        "id": "GD06-V01-A",
+        "text": "The affected quantity shall be replaced and accepted within {{deadline_days}} calendar days of acknowledged rejection notification, where the supplier is responsible for the nonconformity."
+      },
+      {
+        "id": "GD06-V01-B",
+        "text": "Following acknowledgment of rejection and confirmed supplier responsibility, the supplier must provide accepted replacements for the affected quantity no later than {{deadline_days}} calendar days thereafter."
+      }
+    ],
+    "verification_model": "replacement_ack_due",
+    "checks": [
+      "CHK-03",
+      "CHK-04"
+    ],
+    "evidence_forms": [
+      "E07",
+      "E10",
+      "E05"
+    ],
+    "trace_anchors": [
+      "A03",
+      "A06",
+      "A07"
+    ],
+    "verification_gates": "Confirmed attribution; approved remedy; acknowledgment event; return and replacement allocations",
+    "model_notes": "Deadline inclusive local calendar date; absence of ack => insufficient evidence."
+  },
+  {
+    "variant_id": "GD06-V02",
+    "family_id": "GD06",
+    "name": "Replacement deadline after formal remedy approval",
+    "maturity": "candidate_variant_unverified",
+    "applicability": "supplier-attributable defect; approval-triggered replacement",
+    "parameters": {
+      "deadline_days": {
+        "type": "int_days",
+        "required": true,
+        "meaning": "deadline days"
+      }
+    },
+    "wording_variants": [
+      {
+        "id": "GD06-V02-A",
+        "text": "Accepted replacement quantities are due within {{deadline_days}} calendar days of the buyer’s documented approval of the replacement remedy."
+      },
+      {
+        "id": "GD06-V02-B",
+        "text": "Where replacement is the selected remedy, its accepted delivery shall be completed within {{deadline_days}} calendar days from documented remedy approval."
+      }
+    ],
+    "verification_model": "replacement_approval_due",
+    "checks": [
+      "CHK-03",
+      "CHK-04"
+    ],
+    "evidence_forms": [
+      "E07",
+      "E10",
+      "E25"
+    ],
+    "trace_anchors": [
+      "A03",
+      "A06"
+    ],
+    "verification_gates": "Approved remedy date, accepted replacement allocations",
+    "model_notes": "Requires separate approved remedy event in evidence, not notice date."
+  },
+  {
+    "variant_id": "GD07-V01",
+    "family_id": "GD07",
+    "name": "Zero-charge replacement including freight",
+    "maturity": "pilot",
+    "applicability": "approved free replacement of supplier-attributable defects",
+    "parameters": {
+      "currency": {
+        "type": "currency",
+        "required": true,
+        "meaning": "currency"
+      }
+    },
+    "wording_variants": [
+      {
+        "id": "GD07-V01-A",
+        "text": "Replacement materials and their freight shall be provided at zero {{currency}} when supplied under an approved supplier-responsible replacement remedy."
+      },
+      {
+        "id": "GD07-V01-B",
+        "text": "No material or freight charge in {{currency}} may be invoiced for replacement units fulfilling the approved remedy for confirmed supplier defects."
+      }
+    ],
+    "verification_model": "zero_replacement_material_freight",
+    "checks": [
+      "CHK-05"
+    ],
+    "evidence_forms": [
+      "E07",
+      "E10",
+      "E11"
+    ],
+    "trace_anchors": [
+      "A02",
+      "A06"
+    ],
+    "verification_gates": "Invoice and replacement line allocation; charge classification; no authorized alternate change",
+    "model_notes": "Tax treatment excluded from synthetic net comparison."
+  },
+  {
+    "variant_id": "GD07-V02",
+    "family_id": "GD07",
+    "name": "Zero part price; buyer-authorized freight pass-through",
+    "maturity": "candidate_variant_unverified",
+    "applicability": "approved replacement; buyer authorizes actual freight",
+    "parameters": {
+      "freight_cap": {
+        "type": "decimal_money",
+        "required": true,
+        "meaning": "freight cap"
+      },
+      "currency": {
+        "type": "currency",
+        "required": true,
+        "meaning": "currency"
+      }
+    },
+    "wording_variants": [
+      {
+        "id": "GD07-V02-A",
+        "text": "Replacement material shall be free of charge. Documented freight approved by the buyer may be billed at actual cost up to {{freight_cap}} {{currency}} per approved replacement shipment."
+      },
+      {
+        "id": "GD07-V02-B",
+        "text": "Material supplied under the replacement remedy attracts no charge. Only authorized evidenced freight, limited to {{freight_cap}} {{currency}} for each replacement shipment, is recoverable by the supplier."
+      }
+    ],
+    "verification_model": "free_parts_authorized_capped_freight",
+    "checks": [
+      "CHK-05"
+    ],
+    "evidence_forms": [
+      "E07",
+      "E10",
+      "E11",
+      "E24"
+    ],
+    "trace_anchors": [
+      "A02",
+      "A06"
+    ],
+    "verification_gates": "Freight approval, actual costs and unique shipment allocation",
+    "model_notes": "Freight ceiling not implied by free material clause."
+  },
+  {
+    "variant_id": "GD08-V01",
+    "family_id": "GD08",
+    "name": "Batch-specific certificate at acceptance",
+    "maturity": "pilot",
+    "applicability": "goods; specified material certificate",
+    "parameters": {
+      "certificate_type": {
+        "type": "text",
+        "required": true,
+        "meaning": "certificate type"
+      },
+      "spec_revision": {
+        "type": "text",
+        "required": true,
+        "meaning": "spec revision"
+      }
+    },
+    "wording_variants": [
+      {
+        "id": "GD08-V01-A",
+        "text": "Each applicable batch must be accompanied by a valid {{certificate_type}} identifying the batch and specification {{spec_revision}} prior to release for acceptance."
+      },
+      {
+        "id": "GD08-V01-B",
+        "text": "Acceptance requires a linked {{certificate_type}} for each applicable batch, reflecting revision {{spec_revision}} and available before inspection release."
+      }
+    ],
+    "verification_model": "batch_certificate_gate",
+    "checks": [
+      "CHK-06"
+    ],
+    "evidence_forms": [
+      "E04",
+      "E05",
+      "E06"
+    ],
+    "trace_anchors": [
+      "A03",
+      "A04"
+    ],
+    "verification_gates": "Applicable product/revision, batch reference, issuance/validity, gate date and completeness",
+    "model_notes": "Missing known required certificate = evidence gap unless records confirm breached obligation."
+  },
+  {
+    "variant_id": "GD08-V02",
+    "family_id": "GD08",
+    "name": "Certificate required at shipment",
+    "maturity": "candidate_variant_unverified",
+    "applicability": "goods; shipment certificate gate",
+    "parameters": {
+      "certificate_type": {
+        "type": "text",
+        "required": true,
+        "meaning": "certificate type"
+      },
+      "spec_revision": {
+        "type": "text",
+        "required": true,
+        "meaning": "spec revision"
+      }
+    },
+    "wording_variants": [
+      {
+        "id": "GD08-V02-A",
+        "text": "Before dispatching an applicable batch, the supplier shall provide {{certificate_type}} identifying lot and specification {{spec_revision}}."
+      },
+      {
+        "id": "GD08-V02-B",
+        "text": "Shipment must not commence until the relevant batch certificate {{certificate_type}} for revision {{spec_revision}} is made available."
+      }
+    ],
+    "verification_model": "batch_certificate_dispatch_gate",
+    "checks": [
+      "CHK-06"
+    ],
+    "evidence_forms": [
+      "E03",
+      "E06"
+    ],
+    "trace_anchors": [
+      "A03",
+      "A04"
+    ],
+    "verification_gates": "Shipment timestamp and certificate availability evidence",
+    "model_notes": "Certificate obtained later cannot prove pre-dispatch availability."
+  },
+  {
+    "variant_id": "SV01-V01",
+    "family_id": "SV01",
+    "name": "Performance-date hourly role/activity rate",
+    "maturity": "pilot",
+    "applicability": "time_and_materials; hourly",
+    "parameters": {
+      "rate_card_id": {
+        "type": "id",
+        "required": true,
+        "meaning": "rate card id"
+      },
+      "currency": {
+        "type": "currency",
+        "required": true,
+        "meaning": "currency"
+      }
+    },
+    "wording_variants": [
+      {
+        "id": "SV01-V01-A",
+        "text": "Billable work is charged hourly in {{currency}} at the authorized role and activity rate in {{rate_card_id}} effective on the date the work occurred."
+      },
+      {
+        "id": "SV01-V01-B",
+        "text": "The supplier shall use the effective hourly role/activity price in {{rate_card_id}} in {{currency}}, selected according to the actual performance date."
+      }
+    ],
+    "verification_model": "service_rate_work_date",
+    "checks": [
+      "CHK-07"
+    ],
+    "evidence_forms": [
+      "E18",
+      "E20",
+      "E11",
+      "E24"
+    ],
+    "trace_anchors": [
+      "A08",
+      "A18"
+    ],
+    "verification_gates": "Accepted role/activity scope, rate basis and date; allocated invoice line",
+    "model_notes": "Split periods crossing rate amendments; fixed fee is not an hourly rule."
+  },
+  {
+    "variant_id": "SV01-V02",
+    "family_id": "SV01",
+    "name": "Explicit premium hourly rates",
+    "maturity": "candidate_variant_unverified",
+    "applicability": "time_and_materials; approved premium",
+    "parameters": {
+      "rate_card_id": {
+        "type": "id",
+        "required": true,
+        "meaning": "rate card id"
+      },
+      "premium_multiplier": {
+        "type": "decimal",
+        "required": true,
+        "meaning": "premium multiplier"
+      }
+    },
+    "wording_variants": [
+      {
+        "id": "SV01-V02-A",
+        "text": "The base hourly rate shall follow {{rate_card_id}}. Authorized premium time may be charged at {{premium_multiplier}} times that applicable base rate."
+      },
+      {
+        "id": "SV01-V02-B",
+        "text": "Only hours explicitly approved as premium time attract the {{premium_multiplier}} multiplier on the scheduled base rate in {{rate_card_id}}."
+      }
+    ],
+    "verification_model": "service_rate_approved_premium",
+    "checks": [
+      "CHK-07"
+    ],
+    "evidence_forms": [
+      "E18",
+      "E19",
+      "E20",
+      "E11",
+      "E24"
+    ],
+    "trace_anchors": [
+      "A08",
+      "A18"
+    ],
+    "verification_gates": "Work segment premium approval and no double stacking",
+    "model_notes": "No automatic weekend/holiday premium."
+  },
+  {
+    "variant_id": "SV02-V01",
+    "family_id": "SV02",
+    "name": "Approved actual time, with approved substitutes and off-site activities",
+    "maturity": "pilot",
+    "applicability": "time_and_materials; exact approved minutes",
+    "parameters": {
+      "rounding_policy": {
+        "type": "text",
+        "required": true,
+        "meaning": "rounding policy"
+      }
+    },
+    "wording_variants": [
+      {
+        "id": "SV02-V01-A",
+        "text": "Actual minutes on authorized work activities are billable when work acceptance and time approval are documented. Approved substitute workers and expressly authorized off-site activities qualify. Time is converted to hours using {{rounding_policy}}."
+      },
+      {
+        "id": "SV02-V01-B",
+        "text": "Invoiceable time comprises approved actual work on accepted activities, including documented approved replacement personnel and authorized off-site work. Calculate hours using {{rounding_policy}}."
+      }
+    ],
+    "verification_model": "eligible_time_with_exceptions",
+    "checks": [
+      "CHK-08",
+      "CHK-09"
+    ],
+    "evidence_forms": [
+      "E16",
+      "E17",
+      "E18",
+      "E19",
+      "E20",
+      "E11"
+    ],
+    "trace_anchors": [
+      "A11",
+      "A13",
+      "A18"
+    ],
+    "verification_gates": "Approved actual intervals, unique time entry allocation, verified exception, work acceptance",
+    "model_notes": "Absence of initial records means provisional finding. Deduct breaks; overlap and previously charged allocations cannot be counted twice."
+  },
+  {
+    "variant_id": "SV02-V02",
+    "family_id": "SV02",
+    "name": "On-site hours only unless formal contract change",
+    "maturity": "candidate_variant_unverified",
+    "applicability": "time_and_materials; restricted onsite",
+    "parameters": {
+      "rounding_policy": {
+        "type": "text",
+        "required": true,
+        "meaning": "rounding policy"
+      }
+    },
+    "wording_variants": [
+      {
+        "id": "SV02-V02-A",
+        "text": "Only accepted labor performed on the designated site is billable under this scope. Convert approved net minutes using {{rounding_policy}}. Off-site hours require an approved contractual scope change."
+      },
+      {
+        "id": "SV02-V02-B",
+        "text": "The supplier may charge approved, accepted on-site work only, calculated using {{rounding_policy}}, except where the contract has formally been varied to include off-site services."
+      }
+    ],
+    "verification_model": "eligible_time_onsite",
+    "checks": [
+      "CHK-08",
+      "CHK-09"
+    ],
+    "evidence_forms": [
+      "E16",
+      "E17",
+      "E18",
+      "E19",
+      "E20",
+      "E11",
+      "E24"
+    ],
+    "trace_anchors": [
+      "A11",
+      "A13",
+      "A18"
+    ],
+    "verification_gates": "Site evidence and effective scope, accepted and approved intervals",
+    "model_notes": "A timesheet approval alone does not amend scope."
+  },
+  {
+    "variant_id": "SV07-V01",
+    "family_id": "SV07",
+    "name": "Qualified per-shift headcount",
+    "maturity": "pilot",
+    "applicability": "service; fixed shift coverage minimum",
+    "parameters": {
+      "role_code": {
+        "type": "text",
+        "required": true,
+        "meaning": "role code"
+      },
+      "shift_id": {
+        "type": "id",
+        "required": true,
+        "meaning": "shift id"
+      },
+      "minimum_count": {
+        "type": "int_count",
+        "required": true,
+        "meaning": "minimum count"
+      }
+    },
+    "wording_variants": [
+      {
+        "id": "SV07-V01-A",
+        "text": "For each covered {{shift_id}}, at least {{minimum_count}} distinct qualified individuals in role {{role_code}} shall remain present for the full scheduled shift. An approved qualified substitute who fulfills the full shift may occupy a position."
+      },
+      {
+        "id": "SV07-V01-B",
+        "text": "Maintain a full-shift headcount of no fewer than {{minimum_count}} authorized and qualified {{role_code}} workers during each {{shift_id}}; an approved replacement person counts only when present for the entire shift."
+      }
+    ],
+    "verification_model": "staff_count_per_shift",
+    "checks": [
+      "CHK-10"
+    ],
+    "evidence_forms": [
+      "E19",
+      "E18"
+    ],
+    "trace_anchors": [
+      "A11",
+      "A18"
+    ],
+    "verification_gates": "Complete shift roster, qualification validity, actual attendance and authorized substitutions",
+    "model_notes": "Unique worker and assignment; prohibit one worker filling concurrent positions."
+  },
+  {
+    "variant_id": "SV07-V02",
+    "family_id": "SV07",
+    "name": "Minimum worker-hours across a shift",
+    "maturity": "candidate_variant_unverified",
+    "applicability": "service; cumulative qualifying staff-hours",
+    "parameters": {
+      "role_code": {
+        "type": "text",
+        "required": true,
+        "meaning": "role code"
+      },
+      "shift_id": {
+        "type": "id",
+        "required": true,
+        "meaning": "shift id"
+      },
+      "min_worker_hours": {
+        "type": "decimal_hours",
+        "required": true,
+        "meaning": "min worker hours"
+      }
+    },
+    "wording_variants": [
+      {
+        "id": "SV07-V02-A",
+        "text": "Provide at least {{min_worker_hours}} qualified worker-hours in role {{role_code}} during {{shift_id}}, including documented qualifying substitutes."
+      },
+      {
+        "id": "SV07-V02-B",
+        "text": "Coverage for {{shift_id}} is satisfied by at least {{min_worker_hours}} nonoverlapping qualified worker-hours of {{role_code}} work, with authorized substitutions included."
+      }
+    ],
+    "verification_model": "staff_hours_per_shift",
+    "checks": [
+      "CHK-10"
+    ],
+    "evidence_forms": [
+      "E19",
+      "E18"
+    ],
+    "trace_anchors": [
+      "A11",
+      "A18"
+    ],
+    "verification_gates": "Unique approved intervals, qualification and shift scope known",
+    "model_notes": "Worker-hour sums across people may overlap; de-duplicate for each worker only. Different from headcount."
+  },
+  {
+    "variant_id": "SV06-V01",
+    "family_id": "SV06",
+    "name": "Monthly asset availability excluding approved planned shutdown",
+    "maturity": "pilot",
+    "applicability": "maintenance; scheduled operating calendar; asset-level; monthly",
+    "parameters": {
+      "target_pct": {
+        "type": "decimal_pct",
+        "required": true,
+        "meaning": "target pct"
+      },
+      "calendar_id": {
+        "type": "id",
+        "required": true,
+        "meaning": "calendar id"
+      }
+    },
+    "wording_variants": [
+      {
+        "id": "SV06-V01-A",
+        "text": "Monthly availability of each covered asset shall be at least {{target_pct}}%. Measure scheduled operating minutes under {{calendar_id}}, excluding approved planned shutdown minutes from that window; count the union of unplanned attributable downtime within the remaining minutes."
+      },
+      {
+        "id": "SV06-V01-B",
+        "text": "For each asset in each calendar month, the threshold is {{target_pct}}% of operating time in {{calendar_id}} after approved planned shutdowns are removed. Overlapping unplanned attributable outages count once within the eligible time."
+      }
+    ],
+    "verification_model": "availability_asset_month",
+    "checks": [
+      "CHK-11"
+    ],
+    "evidence_forms": [
+      "E14",
+      "E16",
+      "E21"
+    ],
+    "trace_anchors": [
+      "A09",
+      "A12"
+    ],
+    "verification_gates": "Full calendar, asset scope, approved exclusions, deduped attributable downtime",
+    "model_notes": "Clip intervals to calendar; no zero denominator evaluation."
+  },
+  {
+    "variant_id": "SV06-V02",
+    "family_id": "SV06",
+    "name": "Fleet weighted availability",
+    "maturity": "candidate_variant_unverified",
+    "applicability": "maintenance; fleet-level; monthly weighted operating time",
+    "parameters": {
+      "target_pct": {
+        "type": "decimal_pct",
+        "required": true,
+        "meaning": "target pct"
+      },
+      "calendar_id": {
+        "type": "id",
+        "required": true,
+        "meaning": "calendar id"
+      }
+    },
+    "wording_variants": [
+      {
+        "id": "SV06-V02-A",
+        "text": "Fleet availability shall reach {{target_pct}}% monthly. Aggregate eligible operating minutes for all covered assets under {{calendar_id}} and deduct their eligible unplanned attributable downtime, counting overlap once per asset."
+      },
+      {
+        "id": "SV06-V02-B",
+        "text": "The monthly fleet-wide target is {{target_pct}}%, using the sum of eligible operating minutes from {{calendar_id}} across listed assets and summed distinct attributable downtime per asset."
+      }
+    ],
+    "verification_model": "availability_fleet_weighted",
+    "checks": [
+      "CHK-11"
+    ],
+    "evidence_forms": [
+      "E14",
+      "E16",
+      "E21"
+    ],
+    "trace_anchors": [
+      "A09",
+      "A12"
+    ],
+    "verification_gates": "Every in-scope asset has eligible calendar and complete downtime evidence",
+    "model_notes": "Do not average asset percentages; no cross-asset dedup."
+  },
+  {
+    "variant_id": "RC01-V01",
+    "family_id": "RC01",
+    "name": "Single-threshold retrospective eligible net paid spend",
+    "maturity": "pilot",
+    "applicability": "goods; annual retrospective rebate; paid basis",
+    "parameters": {
+      "threshold": {
+        "type": "decimal_money",
+        "required": true,
+        "meaning": "threshold"
+      },
+      "rate_pct": {
+        "type": "decimal_pct",
+        "required": true,
+        "meaning": "rate pct"
+      },
+      "currency": {
+        "type": "currency",
+        "required": true,
+        "meaning": "currency"
+      },
+      "period_label": {
+        "type": "text",
+        "required": true,
+        "meaning": "period label"
+      }
+    },
+    "wording_variants": [
+      {
+        "id": "RC01-V01-A",
+        "text": "If eligible net paid purchases during {{period_label}} reach {{threshold}} {{currency}}, a rebate of {{rate_pct}}% applies to the entire qualifying spend, excluding taxes, freight, returned and credited purchases."
+      },
+      {
+        "id": "RC01-V01-B",
+        "text": "For {{period_label}}, once qualifying net paid expenditure net of returns and credits (excluding tax and freight) equals or exceeds {{threshold}} {{currency}}, the supplier owes {{rate_pct}}% of that full qualifying base."
+      }
+    ],
+    "verification_model": "rebate_retrospective_paid",
+    "checks": [
+      "CHK-12"
+    ],
+    "evidence_forms": [
+      "E11",
+      "E12",
+      "E13",
+      "E22"
+    ],
+    "trace_anchors": [
+      "A14"
+    ],
+    "verification_gates": "Unique eligible payment allocations, net of returns/credit adjustments without duplicate offsets; closed period",
+    "model_notes": "Inclusive threshold; negative spend base floored 0; synthetic rate not disclosed source."
+  },
+  {
+    "variant_id": "RC01-V02",
+    "family_id": "RC01",
+    "name": "Incremental rebate above threshold only",
+    "maturity": "candidate_variant_unverified",
+    "applicability": "goods; annual incremental rebate; paid basis",
+    "parameters": {
+      "threshold": {
+        "type": "decimal_money",
+        "required": true,
+        "meaning": "threshold"
+      },
+      "rate_pct": {
+        "type": "decimal_pct",
+        "required": true,
+        "meaning": "rate pct"
+      },
+      "currency": {
+        "type": "currency",
+        "required": true,
+        "meaning": "currency"
+      },
+      "period_label": {
+        "type": "text",
+        "required": true,
+        "meaning": "period label"
+      }
+    },
+    "wording_variants": [
+      {
+        "id": "RC01-V02-A",
+        "text": "A rebate of {{rate_pct}}% is earned only on eligible net paid expenditure exceeding {{threshold}} {{currency}} in {{period_label}}. Taxes, freight, returned and credited amounts are excluded."
+      },
+      {
+        "id": "RC01-V02-B",
+        "text": "For {{period_label}}, apply {{rate_pct}}% solely to the qualifying net paid spend above {{threshold}} {{currency}}, after subtracting excluded taxes, freight and return or credit adjustments."
+      }
+    ],
+    "verification_model": "rebate_incremental_paid",
+    "checks": [
+      "CHK-20"
+    ],
+    "evidence_forms": [
+      "E11",
+      "E12",
+      "E13",
+      "E22"
+    ],
+    "trace_anchors": [
+      "A14"
+    ],
+    "verification_gates": "Same spend population as retrospective; tier width and boundary explicit",
+    "model_notes": "P1; no retrospective application."
+  },
+  {
+    "variant_id": "RC01-V03",
+    "family_id": "RC01",
+    "name": "Retrospective tier schedule",
+    "maturity": "candidate_variant_unverified",
+    "applicability": "goods; periodic paid spend; whole-base highest reached tier",
+    "parameters": {
+      "tier_schedule_id": {
+        "type": "id",
+        "required": true,
+        "meaning": "tier schedule id"
+      },
+      "period_label": {
+        "type": "text",
+        "required": true,
+        "meaning": "period label"
+      },
+      "currency": {
+        "type": "currency",
+        "required": true,
+        "meaning": "currency"
+      }
+    },
+    "wording_variants": [
+      {
+        "id": "RC01-V03-A",
+        "text": "At the close of {{period_label}}, apply the highest attained rebate band in {{tier_schedule_id}} to all eligible net paid expenditure in {{currency}}. The specified exclusions reduce qualifying expenditure."
+      },
+      {
+        "id": "RC01-V03-B",
+        "text": "The retrospective calculation for {{period_label}} selects the highest threshold reached under {{tier_schedule_id}} and applies its rate to the entire eligible net paid base in {{currency}}."
+      }
+    ],
+    "verification_model": "rebate_highest_whole_base",
+    "checks": [
+      "CHK-12"
+    ],
+    "evidence_forms": [
+      "E11",
+      "E12",
+      "E13",
+      "E22"
+    ],
+    "trace_anchors": [
+      "A14"
+    ],
+    "verification_gates": "Nonoverlapping ascending thresholds; approved schedule, currency and eligibility",
+    "model_notes": "Tier behavior is synthetic choice, not assertion about redacted source."
+  },
+  {
+    "variant_id": "RC02-V01",
+    "family_id": "RC02",
+    "name": "Credit application due after period close",
+    "maturity": "pilot",
+    "applicability": "rebate; applied credit settlement",
+    "parameters": {
+      "settlement_days": {
+        "type": "int_days",
+        "required": true,
+        "meaning": "settlement days"
+      }
+    },
+    "wording_variants": [
+      {
+        "id": "RC02-V01-A",
+        "text": "Within {{settlement_days}} calendar days after the rebate period closes, the supplier shall provide and apply a credit to the covered purchases. An unposted or unapplied credit does not fulfill the agreed settlement obligation."
+      },
+      {
+        "id": "RC02-V01-B",
+        "text": "The rebate shall be discharged by an applied credit no later than {{settlement_days}} calendar days following period end. Issuance or posting without application is not settlement under this provision."
+      }
+    ],
+    "verification_model": "rebate_credit_applied_due",
+    "checks": [
+      "CHK-13"
+    ],
+    "evidence_forms": [
+      "E22",
+      "E13",
+      "E12"
+    ],
+    "trace_anchors": [
+      "A14"
+    ],
+    "verification_gates": "Period close, validated entitlement, credit applications linked to claim and reversals known",
+    "model_notes": "Credit issuance and actual application are explicitly distinct; due inclusive."
+  },
+  {
+    "variant_id": "RC02-V02",
+    "family_id": "RC02",
+    "name": "Credit issuance due after threshold date",
+    "maturity": "candidate_variant_unverified",
+    "applicability": "rebate; credit issuance obligation; threshold achieved",
+    "parameters": {
+      "settlement_days": {
+        "type": "int_days",
+        "required": true,
+        "meaning": "settlement days"
+      }
+    },
+    "wording_variants": [
+      {
+        "id": "RC02-V02-A",
+        "text": "The applicable credit memorandum shall be issued within {{settlement_days}} calendar days after documented threshold achievement. Issuance fulfills the notice requirement; financial realization is tracked separately."
+      },
+      {
+        "id": "RC02-V02-B",
+        "text": "After qualifying expenditure first reaches the contractual threshold, the supplier has {{settlement_days}} calendar days to issue the corresponding credit; subsequent application is a separate financial event."
+      }
+    ],
+    "verification_model": "rebate_credit_issue_due",
+    "checks": [
+      "CHK-13"
+    ],
+    "evidence_forms": [
+      "E22",
+      "E13"
+    ],
+    "trace_anchors": [
+      "A14"
+    ],
+    "verification_gates": "Threshold attainment date; eligible unique credits; no duplicate issues",
+    "model_notes": "Different obligation from application; not realized recovery."
+  },
+  {
+    "variant_id": "RC03-V01",
+    "family_id": "RC03",
+    "name": "Commissioning-based equipment warranty",
+    "maturity": "pilot",
+    "applicability": "equipment; commissioning; covered attributable failure",
+    "parameters": {
+      "warranty_months": {
+        "type": "int_count",
+        "required": true,
+        "meaning": "warranty months"
+      },
+      "notice_days": {
+        "type": "int_days",
+        "required": true,
+        "meaning": "notice days"
+      }
+    },
+    "wording_variants": [
+      {
+        "id": "RC03-V01-A",
+        "text": "The equipment warranty runs for {{warranty_months}} calendar months from documented commissioning, ending immediately before the corresponding anniversary. Covered defects must be supplier-attributable, without applicable exclusions, and notified within {{notice_days}} calendar days after discovery."
+      },
+      {
+        "id": "RC03-V01-B",
+        "text": "Coverage begins at the recorded commissioning date for {{warranty_months}} calendar months, ending before the anniversary. A claim requires a covered supplier-responsible defect, no applicable exclusion, and notice no later than {{notice_days}} calendar days following discovery."
+      }
+    ],
+    "verification_model": "warranty_commissioning",
+    "checks": [
+      "CHK-14"
+    ],
+    "evidence_forms": [
+      "E14",
+      "E15",
+      "E16",
+      "E23"
+    ],
+    "trace_anchors": [
+      "A06",
+      "A07",
+      "A12"
+    ],
+    "verification_gates": "Covered asset; event/start date, defect discovery and incident, attribution and exclusions verified; notice proof",
+    "model_notes": "Month-clamp calendar addition; end exclusive, notice deadline inclusive."
+  },
+  {
+    "variant_id": "RC03-V02",
+    "family_id": "RC03",
+    "name": "Installation-based equipment warranty",
+    "maturity": "candidate_variant_unverified",
+    "applicability": "equipment; installation event",
+    "parameters": {
+      "warranty_months": {
+        "type": "int_count",
+        "required": true,
+        "meaning": "warranty months"
+      },
+      "notice_days": {
+        "type": "int_days",
+        "required": true,
+        "meaning": "notice days"
+      }
+    },
+    "wording_variants": [
+      {
+        "id": "RC03-V02-A",
+        "text": "The warranty begins at the recorded installation date and continues for {{warranty_months}} calendar months, excluding the anniversary date. Covered supplier defects must be notified within {{notice_days}} calendar days following discovery and remain subject to exclusions."
+      },
+      {
+        "id": "RC03-V02-B",
+        "text": "For {{warranty_months}} calendar months starting on documented installation, with anniversary excluded, qualifying supplier-attributable defects without applicable exclusions are covered when reported within {{notice_days}} calendar days after discovery."
+      }
+    ],
+    "verification_model": "warranty_installation",
+    "checks": [
+      "CHK-14"
+    ],
+    "evidence_forms": [
+      "E14",
+      "E16",
+      "E23"
+    ],
+    "trace_anchors": [
+      "A06",
+      "A07",
+      "A12"
+    ],
+    "verification_gates": "Installation evidence independently recorded; coverage, attribution, exclusions and notice",
+    "model_notes": "Do not substitute commissioning date when installation date unavailable."
+  },
+  {
+    "variant_id": "RC03-V03",
+    "family_id": "RC03",
+    "name": "Earliest of calendar coverage and operating-hour cap",
+    "maturity": "deferred",
+    "applicability": "equipment; dual usage/calendar limit",
+    "parameters": {
+      "warranty_months": {
+        "type": "int_count",
+        "required": true,
+        "meaning": "warranty months"
+      },
+      "max_operating_hours": {
+        "type": "decimal_hours",
+        "required": true,
+        "meaning": "max operating hours"
+      },
+      "notice_days": {
+        "type": "int_days",
+        "required": true,
+        "meaning": "notice days"
+      }
+    },
+    "wording_variants": [
+      {
+        "id": "RC03-V03-A",
+        "text": "From commissioning, coverage ceases at the earlier of {{warranty_months}} calendar months or {{max_operating_hours}} recorded operating hours. Eligible supplier-attributable defects without exclusions require notice within {{notice_days}} calendar days of discovery."
+      },
+      {
+        "id": "RC03-V03-B",
+        "text": "Warranty coverage terminates when either {{max_operating_hours}} operating hours or {{warranty_months}} calendar months from commissioning are reached, whichever occurs first. Qualifying defects must be attributable, not excluded and notified within {{notice_days}} calendar days after discovery."
+      }
+    ],
+    "verification_model": "warranty_dual_limit",
+    "checks": [
+      "CHK-14"
+    ],
+    "evidence_forms": [
+      "E14",
+      "E16",
+      "E23"
+    ],
+    "trace_anchors": [
+      "A06",
+      "A07",
+      "A12"
+    ],
+    "verification_gates": "Meter readings and calibration; cumulative usage from start, full failure and notice evidence",
+    "model_notes": "Requires dedicated meter evidence extension, not runnable P0."
+  },
+  {
+    "variant_id": "RC04-V01",
+    "family_id": "RC04",
+    "name": "Approved repair or replacement closure",
+    "maturity": "pilot",
+    "applicability": "warranty; approved nonfinancial remedy",
+    "parameters": {
+      "remedy_days": {
+        "type": "int_days",
+        "required": true,
+        "meaning": "remedy days"
+      }
+    },
+    "wording_variants": [
+      {
+        "id": "RC04-V01-A",
+        "text": "Upon acknowledgment of an approved warranty remedy, the supplier shall complete the agreed repair or accepted replacement within {{remedy_days}} calendar days. Closure requires documented buyer acceptance."
+      },
+      {
+        "id": "RC04-V01-B",
+        "text": "An acknowledged, approved warranty repair or replacement is due within {{remedy_days}} calendar days, and fulfillment is established only by recorded buyer acceptance."
+      }
+    ],
+    "verification_model": "warranty_remedy_due",
+    "checks": [],
+    "evidence_forms": [
+      "E23",
+      "E17",
+      "E10"
+    ],
+    "trace_anchors": [
+      "A06",
+      "A07",
+      "A12"
+    ],
+    "verification_gates": "Approved remedy and unique actual fulfillment, acceptance and acknowledged date",
+    "model_notes": "Nonfinancial, not a posted credit or revenue. No separate P0 check ID; supports warranty journey.",
+    "role_in_library": "support"
+  },
+  {
+    "variant_id": "RC10-V01",
+    "family_id": "RC10",
+    "name": "Outstanding approved credit based on applied settlement",
+    "maturity": "pilot",
+    "applicability": "approved credit agreement; financial settlement",
+    "parameters": {
+      "currency": {
+        "type": "currency",
+        "required": true,
+        "meaning": "currency"
+      }
+    },
+    "wording_variants": [
+      {
+        "id": "RC10-V01-A",
+        "text": "An approved compensation amount in {{currency}} shall be reduced only by credits actually applied to that identified settlement. Partial applications reduce the remaining balance; reversed applications reinstate it."
+      },
+      {
+        "id": "RC10-V01-B",
+        "text": "Outstanding monetary obligations in {{currency}} are determined by subtracting effective unique credit applications from the approved agreed amount. Issued but unapplied and reversed credits do not discharge the obligation."
+      }
+    ],
+    "verification_model": "approved_outstanding_applied",
+    "checks": [
+      "CHK-15"
+    ],
+    "evidence_forms": [
+      "E13",
+      "E12",
+      "E22",
+      "E23"
+    ],
+    "trace_anchors": [
+      "A06",
+      "A14"
+    ],
+    "verification_gates": "Agreed approved amount/due date, unique applications linked to settlement ID, status and reversals",
+    "model_notes": "No claim or entitlement counted as agreed; report oversettlement separately."
+  },
+  {
+    "variant_id": "RC10-V02",
+    "family_id": "RC10",
+    "name": "Cash settlement only",
+    "maturity": "candidate_variant_unverified",
+    "applicability": "approved financial settlement paid by supplier",
+    "parameters": {
+      "currency": {
+        "type": "currency",
+        "required": true,
+        "meaning": "currency"
+      }
+    },
+    "wording_variants": [
+      {
+        "id": "RC10-V02-A",
+        "text": "The approved agreed amount in {{currency}} is discharged only by verified cash receipts allocated to the identified settlement, with any reversal reinstating outstanding amounts."
+      },
+      {
+        "id": "RC10-V02-B",
+        "text": "Reduce the outstanding settlement in {{currency}} only by completed, reconciled cash collections for the approved agreement, excluding reversed or unrelated transfers."
+      }
+    ],
+    "verification_model": "approved_outstanding_cash",
+    "checks": [
+      "CHK-15"
+    ],
+    "evidence_forms": [
+      "E12",
+      "E25"
+    ],
+    "trace_anchors": [
+      "A06",
+      "A14"
+    ],
+    "verification_gates": "Bank reconciliation or equivalent receipt evidence and unique settlement allocation",
+    "model_notes": "Not covered by credit application alone; cash evidence adapter required."
+  },
+  {
+    "variant_id": "RC07-V01",
+    "family_id": "RC07",
+    "name": "Prospective scope-specific amendment",
+    "maturity": "pilot",
+    "applicability": "approved contract amendment; one targeted scope and basis",
+    "parameters": {
+      "target_schedule_id": {
+        "type": "id",
+        "required": true,
+        "meaning": "target schedule id"
+      },
+      "effective_date": {
+        "type": "iso_date",
+        "required": true,
+        "meaning": "effective date"
+      },
+      "applicability_event": {
+        "type": "enum_event",
+        "required": true,
+        "meaning": "applicability event"
+      }
+    },
+    "wording_variants": [
+      {
+        "id": "RC07-V01-A",
+        "text": "The identified rows in {{target_schedule_id}} are revised for transactions whose {{applicability_event}} is on or after {{effective_date}}. Unaffected rows and earlier applicable transactions retain their prior provisions."
+      },
+      {
+        "id": "RC07-V01-B",
+        "text": "From {{effective_date}}, the amended rows of {{target_schedule_id}} supersede the previous rows according to the {{applicability_event}} basis. Other rows and earlier transactions are unchanged."
+      }
+    ],
+    "verification_model": "amendment_prospective",
+    "checks": [
+      "CHK-01",
+      "CHK-07"
+    ],
+    "evidence_forms": [
+      "E24",
+      "E01",
+      "E11"
+    ],
+    "trace_anchors": [
+      "A10",
+      "A15",
+      "A16"
+    ],
+    "verification_gates": "Signed/approved version; exact targeted prior row and scope; effective dates and transaction event",
+    "model_notes": "Not a global overwrite; approval not the same as effective date."
+  },
+  {
+    "variant_id": "RC07-V02",
+    "family_id": "RC07",
+    "name": "Explicit retrospective true-up",
+    "maturity": "deferred",
+    "applicability": "amendment; explicit closed historical window; agreed settlement",
+    "parameters": {
+      "target_schedule_id": {
+        "type": "id",
+        "required": true,
+        "meaning": "target schedule id"
+      },
+      "adjust_from": {
+        "type": "iso_date",
+        "required": true,
+        "meaning": "adjust from"
+      },
+      "adjust_to": {
+        "type": "iso_date",
+        "required": true,
+        "meaning": "adjust to"
+      }
+    },
+    "wording_variants": [
+      {
+        "id": "RC07-V02-A",
+        "text": "For {{target_schedule_id}}, a separately agreed true-up shall reconcile the specified historical transactions from {{adjust_from}} through {{adjust_to}}, both inclusive. Original booked transactions are retained and any adjustment is recorded as a distinct linked item."
+      },
+      {
+        "id": "RC07-V02-B",
+        "text": "Do not overwrite historical entries. Apply the authorized true-up for {{target_schedule_id}} solely to the inclusive interval {{adjust_from}} to {{adjust_to}} using a separate traceable correction."
+      }
+    ],
+    "verification_model": "amendment_true_up",
+    "checks": [
+      "CHK-01",
+      "CHK-07"
+    ],
+    "evidence_forms": [
+      "E24",
+      "E11",
+      "E13"
+    ],
+    "trace_anchors": [
+      "A10",
+      "A16"
+    ],
+    "verification_gates": "Explicit historical approval, impacted transaction line allocation and accounting correction evidence",
+    "model_notes": "Deferred; no silent retroactive application."
+  },
+  {
+    "variant_id": "RC06-V01",
+    "family_id": "RC06",
+    "name": "Single band service credit with cap",
+    "maturity": "candidate_variant_unverified",
+    "applicability": "SLA; availability credit; base fee only",
+    "parameters": {
+      "band_schedule_id": {
+        "type": "id",
+        "required": true,
+        "meaning": "band schedule id"
+      },
+      "cap_pct": {
+        "type": "decimal_pct",
+        "required": true,
+        "meaning": "cap pct"
+      }
+    },
+    "wording_variants": [
+      {
+        "id": "RC06-V01-A",
+        "text": "For a verified measurement-period availability breach, the matching single band in {{band_schedule_id}} applies to the eligible base service fee, subject to a period maximum of {{cap_pct}}%."
+      },
+      {
+        "id": "RC06-V01-B",
+        "text": "Compute any applicable credit by selecting one availability band from {{band_schedule_id}} and applying its rate to the qualifying period base fee; total credit is limited to {{cap_pct}}% of that fee."
+      }
+    ],
+    "verification_model": "sla_credit_single_band",
+    "checks": [
+      "CHK-18"
+    ],
+    "evidence_forms": [
+      "E21",
+      "E11",
+      "E13"
+    ],
+    "trace_anchors": [
+      "A09",
+      "A12"
+    ],
+    "verification_gates": "Verified metric, eligible base fee, disjoint bands, cap and credit authorization",
+    "model_notes": "P1; potential credit distinct from actual settlement."
+  },
+  {
+    "variant_id": "RC08-V01",
+    "family_id": "RC08",
+    "name": "Weighted index change, capped and approved",
+    "maturity": "deferred",
+    "applicability": "price_adjustment; ratio formula",
+    "parameters": {
+      "index_id": {
+        "type": "id",
+        "required": true,
+        "meaning": "index id"
+      },
+      "weight_pct": {
+        "type": "decimal_pct",
+        "required": true,
+        "meaning": "weight pct"
+      },
+      "cap_pct": {
+        "type": "decimal_pct",
+        "required": true,
+        "meaning": "cap pct"
+      }
+    },
+    "wording_variants": [
+      {
+        "id": "RC08-V01-A",
+        "text": "At the scheduled review, the change in {{index_id}} relative to the agreed base is applied to {{weight_pct}}% of the base price, capped at a movement of ±{{cap_pct}}%. Revised prices require documented approval."
+      },
+      {
+        "id": "RC08-V01-B",
+        "text": "An authorized price revision reflects the relative movement in {{index_id}} weighted by {{weight_pct}}% of the base price. The resulting percentage change cannot exceed ±{{cap_pct}}% and takes effect only after approval."
+      }
+    ],
+    "verification_model": "weighted_index_cap",
+    "checks": [],
+    "evidence_forms": [
+      "E24",
+      "E01",
+      "E11"
+    ],
+    "trace_anchors": [
+      "A08",
+      "A17"
+    ],
+    "verification_gates": "Reference/base observations and currency/unit normalization; approval/effective date",
+    "model_notes": "Synthetic ratio model; actual referenced filing uses different bracket mechanics. No inference of tariff or FX applicability.",
+    "role_in_library": "extension"
+  },
+  {
+    "variant_id": "GD03-V01",
+    "family_id": "GD03",
+    "name": "Confirmed delivery date plus grace",
+    "maturity": "candidate_variant_unverified",
+    "applicability": "goods; schedule-line delivery target",
+    "parameters": {
+      "grace_days": {
+        "type": "int_days",
+        "required": true,
+        "meaning": "grace days"
+      }
+    },
+    "wording_variants": [
+      {
+        "id": "GD03-V01-A",
+        "text": "Delivery against the confirmed schedule shall occur by its agreed due date plus {{grace_days}} calendar days, taking account only of authorized schedule revisions."
+      },
+      {
+        "id": "GD03-V01-B",
+        "text": "The supplier must meet the confirmed delivery date after permitted grace of {{grace_days}} calendar days; only approved rescheduling changes the target."
+      }
+    ],
+    "verification_model": "delivery_confirmed_due",
+    "checks": [
+      "CHK-16"
+    ],
+    "evidence_forms": [
+      "E01",
+      "E02",
+      "E04"
+    ],
+    "trace_anchors": [
+      "A05"
+    ],
+    "verification_gates": "Confirmed due date plus grace, delivery and line allocation, authorized reschedule",
+    "model_notes": "P1, partial receipt policy needs configured definition."
+  },
+  {
+    "variant_id": "GD02-V01",
+    "family_id": "GD02",
+    "name": "Quantity tolerance",
+    "maturity": "candidate_variant_unverified",
+    "applicability": "goods; confirmed order quantity",
+    "parameters": {
+      "over_tolerance_pct": {
+        "type": "decimal_pct",
+        "required": true,
+        "meaning": "over tolerance pct"
+      }
+    },
+    "wording_variants": [
+      {
+        "id": "GD02-V01-A",
+        "text": "Delivery quantities may exceed the confirmed ordered quantity by no more than {{over_tolerance_pct}}% without specific authorization."
+      },
+      {
+        "id": "GD02-V01-B",
+        "text": "An overdelivery above {{over_tolerance_pct}}% of the confirmed ordered quantity requires documented buyer authorization."
+      }
+    ],
+    "verification_model": "quantity_tolerance",
+    "checks": [
+      "CHK-17"
+    ],
+    "evidence_forms": [
+      "E01",
+      "E02",
+      "E04"
+    ],
+    "trace_anchors": [
+      "A05"
+    ],
+    "verification_gates": "Confirmed ordered quantity and aggregate unique receipt line allocation",
+    "model_notes": "P1; incomplete fulfillment tracked separately."
+  },
+  {
+    "variant_id": "SV10-V01",
+    "family_id": "SV10",
+    "name": "Fixed-price milestone eligibility",
+    "maturity": "candidate_variant_unverified",
+    "applicability": "fixed_price; accepted milestone",
+    "parameters": {
+      "milestone_schedule_id": {
+        "type": "id",
+        "required": true,
+        "meaning": "milestone schedule id"
+      }
+    },
+    "wording_variants": [
+      {
+        "id": "SV10-V01-A",
+        "text": "The amount for each milestone in {{milestone_schedule_id}} may be invoiced only after approved acceptance of its defined deliverables, reduced by amounts already billed for that milestone."
+      },
+      {
+        "id": "SV10-V01-B",
+        "text": "Payment eligibility under {{milestone_schedule_id}} arises when the buyer records milestone acceptance; prior billings reduce the remaining milestone amount."
+      }
+    ],
+    "verification_model": "milestone_earned",
+    "checks": [
+      "CHK-19"
+    ],
+    "evidence_forms": [
+      "E17",
+      "E20",
+      "E11"
+    ],
+    "trace_anchors": [
+      "A08",
+      "A13"
+    ],
+    "verification_gates": "Accepted deliverables, milestone amount and unique prior invoicing",
+    "model_notes": "P1; mutually exclusive with hourly check on same billing unit."
+  }
+]

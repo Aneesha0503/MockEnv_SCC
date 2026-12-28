@@ -1,0 +1,229 @@
+{
+  "schema_version": "1.0",
+  "template_id": "E18-A",
+  "profile_id": "E18",
+  "variant_code": "A",
+  "category": "enterprise_evidence",
+  "title": "Technician Timesheet and Approval",
+  "theme": "operations",
+  "intended_context": "Workforce record",
+  "fields": {
+    "f01": {
+      "data_key": "issuer_name",
+      "label": "Issuing organization",
+      "type": "text",
+      "optional": false
+    },
+    "f02": {
+      "data_key": "timesheet_id",
+      "label": "Timesheet id",
+      "type": "text",
+      "optional": false
+    },
+    "f03": {
+      "data_key": "worker_id",
+      "label": "Worker id",
+      "type": "text",
+      "optional": false
+    },
+    "f04": {
+      "data_key": "provider_id",
+      "label": "Service provider",
+      "type": "text",
+      "optional": false
+    },
+    "f05": {
+      "data_key": "role_code",
+      "label": "Role code",
+      "type": "text",
+      "optional": false
+    },
+    "f06": {
+      "data_key": "period_start",
+      "label": "Period start",
+      "type": "text",
+      "optional": false
+    },
+    "f07": {
+      "data_key": "period_end",
+      "label": "Period end",
+      "type": "text",
+      "optional": false
+    },
+    "f08": {
+      "data_key": "approved_by",
+      "label": "Approved by",
+      "type": "text",
+      "optional": false
+    },
+    "f09": {
+      "data_key": "approval_date",
+      "label": "Approval date",
+      "type": "text",
+      "optional": false
+    },
+    "f10": {
+      "data_key": "record_status",
+      "label": "Record status",
+      "type": "text",
+      "optional": true
+    },
+    "f11": {
+      "data_key": "record_timestamp",
+      "label": "Record timestamp",
+      "type": "text",
+      "optional": true
+    },
+    "f12": {
+      "data_key": "prepared_by_name",
+      "label": "Prepared by Name",
+      "type": "text",
+      "optional": true
+    },
+    "f13": {
+      "data_key": "prepared_by_designation",
+      "label": "Prepared by Position",
+      "type": "text",
+      "optional": true
+    },
+    "f14": {
+      "data_key": "prepared_by_date",
+      "label": "Prepared by Date",
+      "type": "text",
+      "optional": true
+    },
+    "f15": {
+      "data_key": "prepared_by_status",
+      "label": "Prepared by Decision / status",
+      "type": "text",
+      "optional": true
+    },
+    "f16": {
+      "data_key": "reviewed_by_name",
+      "label": "Reviewed by Name",
+      "type": "text",
+      "optional": true
+    },
+    "f17": {
+      "data_key": "reviewed_by_designation",
+      "label": "Reviewed by Position",
+      "type": "text",
+      "optional": true
+    },
+    "f18": {
+      "data_key": "reviewed_by_date",
+      "label": "Reviewed by Date",
+      "type": "text",
+      "optional": true
+    },
+    "f19": {
+      "data_key": "reviewed_by_status",
+      "label": "Reviewed by Decision / status",
+      "type": "text",
+      "optional": true
+    }
+  },
+  "sections": [
+    {
+      "token": "s01",
+      "data_key": "evidence_attachments",
+      "heading": "Supporting records / attachments",
+      "optional": true,
+      "kind": "record_narrative",
+      "block_rule": "remove immediately preceding heading and marker paragraph if omitted; otherwise replace marker with styled paragraphs"
+    }
+  ],
+  "tables": [
+    {
+      "table_id": "t01",
+      "data_key": "lines",
+      "heading": "Line details",
+      "columns": [
+        {
+          "token": "t01r01",
+          "field": "time_entry_id",
+          "label": "Time entry id"
+        },
+        {
+          "token": "t01r02",
+          "field": "work_order_id",
+          "label": "Work order id"
+        },
+        {
+          "token": "t01r03",
+          "field": "activity_id",
+          "label": "Activity id"
+        },
+        {
+          "token": "t01r04",
+          "field": "work_date",
+          "label": "Work date"
+        },
+        {
+          "token": "t01r05",
+          "field": "start_time",
+          "label": "Start time"
+        },
+        {
+          "token": "t01r06",
+          "field": "end_time",
+          "label": "End time"
+        },
+        {
+          "token": "t01r07",
+          "field": "break_minutes",
+          "label": "Break minutes"
+        },
+        {
+          "token": "t01r08",
+          "field": "billable_hours",
+          "label": "Billable hours"
+        },
+        {
+          "token": "t01r09",
+          "field": "approval_status",
+          "label": "Approval status"
+        }
+      ],
+      "optional": false,
+      "repeat_row_index": 1,
+      "repeat_header": true,
+      "rule": "clone prototype row per supplied record; replace each short token with column field; remove heading and table if optional and empty"
+    }
+  ],
+  "maturity": "layout_ready_content_not_bound",
+  "variant_name": "Standard record",
+  "source_system": "Workforce",
+  "rule_ids": [
+    "SV01",
+    "SV02",
+    "SV07",
+    "SV08"
+  ],
+  "source_header_fields": [
+    "timesheet_id",
+    "worker_id",
+    "provider_id",
+    "role_code",
+    "period_start",
+    "period_end",
+    "approved_by",
+    "approval_date"
+  ],
+  "source_line_fields": [
+    "time_entry_id",
+    "work_order_id",
+    "activity_id",
+    "work_date",
+    "start_time",
+    "end_time",
+    "break_minutes",
+    "billable_hours",
+    "approval_status"
+  ],
+  "omitted_source_line_fields": [],
+  "extra_presentation_fields": [],
+  "note": "Record fields are observed source evidence, not contractual ground truth. Added display fields and field omissions need adapter review.",
+  "path": "templates/enterprise_evidence/E18/E18-A_Technician_Timesheet_and_Approval.docx",
+  "sha256": "dca89268b3b39cf0e0fe209cbc8807fc6e2347b47a3192bdf35e2d86c7983f1f"
+}

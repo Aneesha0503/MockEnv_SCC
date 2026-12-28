@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "KAW canonical generation preset",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["enterprise_name","profile","seed","business_start","currency","history_start","history_end","enabled_fixtures","goods","services","rebate","event_rules"],
+  "properties": {
+    "enterprise_name": {"type":"string","minLength":1,"maxLength":100},
+    "profile": {"const":"FICTIONAL_AUTOMOTIVE"},
+    "seed": {"type":"integer","minimum":0,"maximum":2147483647},
+    "business_start": {"type":"string","format":"date-time"},
+    "currency": {"const":"INR"},
+    "history_start": {"type":"string","format":"date"},
+    "history_end": {"type":"string","format":"date"},
+    "enabled_fixtures":{"type":"array","uniqueItems":true,"minItems":1,"items":{"enum":["G01","G02_G03","S01_S02","R01_R03"]}},
+    "goods":{"type":"object","additionalProperties":false,"required":["contract_unit_price","stale_unit_price","ordered_quantity","accepted_initial","replacement_due_days"],"properties":{"contract_unit_price":{"$ref":"#/$defs/decimal"},"stale_unit_price":{"$ref":"#/$defs/decimal"},"ordered_quantity":{"type":"string","pattern":"^[1-9][0-9]{0,5}$"},"accepted_initial":{"type":"string","pattern":"^[0-9]{1,6}$"},"replacement_due_days":{"type":"integer","minimum":1,"maximum":90}}},
+    "services":{"type":"object","additionalProperties":false,"required":["hourly_rate","billed_hours","initial_supported_hours"],"properties":{"hourly_rate":{"$ref":"#/$defs/decimal"},"billed_hours":{"$ref":"#/$defs/decimal"},"initial_supported_hours":{"$ref":"#/$defs/decimal"}}},
+    "rebate":{"type":"object","additionalProperties":false,"required":["rate","eligible_period_from","eligible_period_to","eligible_paid_spend","already_applied_credit"],"properties":{"rate":{"type":"string","pattern":"^(0(\\.[0-9]{1,6})?|1(\\.0+)?)$"},"eligible_period_from":{"type":"string","format":"date"},"eligible_period_to":{"type":"string","format":"date"},"eligible_paid_spend":{"$ref":"#/$defs/decimal"},"already_applied_credit":{"$ref":"#/$defs/decimal"}}},
+    "event_rules":{"type":"array","minItems":1,"maxItems":1,"items":{"type":"object","additionalProperties":false,"required":["key","event_type","condition","action","template_key","delay_minutes","enabled"],"properties":{"key":{"const":"invoice-email"},"event_type":{"const":"INVOICE_CREATED"},"condition":{"const":{"submission_channel":"EMAIL"}},"action":{"const":"GENERATE_INVOICE_EMAIL"},"template_key":{"const":"invoice_email"},"delay_minutes":{"type":"integer","minimum":0,"maximum":1440},"enabled":{"type":"boolean"}}}}
+  },
+  "$defs":{"decimal":{"type":"string","pattern":"^[0-9]{1,12}(\\.[0-9]{1,4})?$"}}
+}

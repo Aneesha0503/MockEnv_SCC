@@ -1,0 +1,52 @@
+{
+  "fields": {
+    "issuer_name": "Meridian Industrial Systems",
+    "buyer_name": "Meridian Industrial Systems",
+    "supplier_name": "Northfield Components",
+    "buyer_address": "Plant A, Industrial Estate",
+    "supplier_address": "Unit 7, Engineering Park",
+    "po_id": "PO-2026-0701",
+    "contract_id": "G-MSA",
+    "supplier_id": "SYN-COMP-01",
+    "buyer_id": "MFG-SYN-01",
+    "po_date": "01 Jul 2026",
+    "site_id": "PLANT-A",
+    "currency": "INR",
+    "price_schedule_id": "PS-BRG / G-AMEND",
+    "ship_to_address": "Plant A, Receiving Dock 2",
+    "buyer_contact": "Purchasing team",
+    "net_total": "2,400,000.00",
+    "tax_total": "0.00",
+    "gross_total": "2,400,000.00",
+    "record_status": "Released"
+  },
+  "sections": {
+    "remarks": [
+      "Dispatch and lot identification to reference the corresponding order lines."
+    ]
+  },
+  "tables": {
+    "lines": [
+      {
+        "po_line_id": "10",
+        "product_id": "BRG-A100",
+        "part_revision": "R2",
+        "ordered_qty": "600",
+        "uom": "EA",
+        "unit_price": "2,400.00",
+        "delivery_due": "14 Jul 2026",
+        "net_amount": "1,440,000.00"
+      },
+      {
+        "po_line_id": "20",
+        "product_id": "BRG-A100",
+        "part_revision": "R2",
+        "ordered_qty": "400",
+        "uom": "EA",
+        "unit_price": "2,400.00",
+        "delivery_due": "14 Jul 2026",
+        "net_amount": "960,000.00"
+      }
+    ]
+  }
+}

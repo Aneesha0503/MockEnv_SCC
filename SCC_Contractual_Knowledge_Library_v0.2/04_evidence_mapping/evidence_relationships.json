@@ -1,0 +1,240 @@
+[
+  {
+    "mapping_id": "A-GOODS-01",
+    "from_evidence_forms": [
+      "E01"
+    ],
+    "to_evidence_forms": [
+      "E04"
+    ],
+    "link_key": "po_line_id",
+    "cardinality": "1:N",
+    "required_data_elements": "receipt_qty; revision; effective event",
+    "invariant": "Receipt line references one PO line; PO order line may have multiple receipts.",
+    "status": "proposed_logical_mapping_not_database_migration"
+  },
+  {
+    "mapping_id": "A-GOODS-02",
+    "from_evidence_forms": [
+      "E04"
+    ],
+    "to_evidence_forms": [
+      "E05"
+    ],
+    "link_key": "grn_line_id",
+    "cardinality": "1:N",
+    "required_data_elements": "inspection_slice_id, approved_disposition_version, accepted_qty, rejected_qty, held_qty",
+    "invariant": "Track unique physical slice and final disposition version; partial inspection allowed.",
+    "status": "proposed_logical_mapping_not_database_migration"
+  },
+  {
+    "mapping_id": "A-GOODS-03",
+    "from_evidence_forms": [
+      "E05"
+    ],
+    "to_evidence_forms": [
+      "E08"
+    ],
+    "link_key": "inspection_slice_id + batch/revision",
+    "cardinality": "1:N",
+    "required_data_elements": "deviation_approval_id, accepted_disposition_link, qty, approval timestamp, billable eligibility",
+    "invariant": "Exact scope; prevent double adding approved deviation in accepted quantity.",
+    "status": "proposed_logical_mapping_not_database_migration"
+  },
+  {
+    "mapping_id": "A-GOODS-04",
+    "from_evidence_forms": [
+      "E04",
+      "E05"
+    ],
+    "to_evidence_forms": [
+      "E11"
+    ],
+    "link_key": "invoice_goods_allocation_id",
+    "cardinality": "N:M via allocation",
+    "required_data_elements": "invoice_line_id, receipt_line_id, inspection_slice_id, allocated_qty, credit_or_reversal_id",
+    "invariant": "Required new logical bridge; invoice line may allocate across receipt slices.",
+    "status": "proposed_logical_mapping_not_database_migration"
+  },
+  {
+    "mapping_id": "A-GOODS-05",
+    "from_evidence_forms": [
+      "E07"
+    ],
+    "to_evidence_forms": [
+      "E10"
+    ],
+    "link_key": "remedy_line_id",
+    "cardinality": "1:N via allocation",
+    "required_data_elements": "ncr_line_id, approved remedy trigger and qty, replacement_grn_line_id, accepted_qty, acceptance_date",
+    "invariant": "Physical replacement distinct from original billed quantities.",
+    "status": "proposed_logical_mapping_not_database_migration"
+  },
+  {
+    "mapping_id": "A-GOODS-06",
+    "from_evidence_forms": [
+      "E06"
+    ],
+    "to_evidence_forms": [
+      "E03",
+      "E04",
+      "E05"
+    ],
+    "link_key": "certificate_scope_id",
+    "cardinality": "N:M via scope",
+    "required_data_elements": "product_id, revision, batch, certificate_type, available_at, expires_at, gate_event_at",
+    "invariant": "Certificate type applicability; preserve missing and late certificates.",
+    "status": "proposed_logical_mapping_not_database_migration"
+  },
+  {
+    "mapping_id": "A-SERVICE-01",
+    "from_evidence_forms": [
+      "E16"
+    ],
+    "to_evidence_forms": [
+      "E17"
+    ],
+    "link_key": "work_order_id + activity_id",
+    "cardinality": "1:N revisions",
+    "required_data_elements": "accepted_activity_version_id, completed_at, accepted_at, status",
+    "invariant": "Approval of specific work activity, not whole invoice.",
+    "status": "proposed_logical_mapping_not_database_migration"
+  },
+  {
+    "mapping_id": "A-SERVICE-02",
+    "from_evidence_forms": [
+      "E16",
+      "E17"
+    ],
+    "to_evidence_forms": [
+      "E18"
+    ],
+    "link_key": "work_order_id + activity_id",
+    "cardinality": "1:N",
+    "required_data_elements": "time_entry_id, worker_id, start, end, break_minutes, actual_site, approval_at, qualifying_status",
+    "invariant": "Unique segment allocation and evidence for approved work.",
+    "status": "proposed_logical_mapping_not_database_migration"
+  },
+  {
+    "mapping_id": "A-SERVICE-03",
+    "from_evidence_forms": [
+      "E19"
+    ],
+    "to_evidence_forms": [
+      "E18"
+    ],
+    "link_key": "assignment_id + worker_id + shift_id",
+    "cardinality": "1:N",
+    "required_data_elements": "qualification_scope, validity, attendance interval, substitution approval",
+    "invariant": "Authorized worker/role scope; workforce can be represented in E19 plus reference data.",
+    "status": "proposed_logical_mapping_not_database_migration"
+  },
+  {
+    "mapping_id": "A-SERVICE-04",
+    "from_evidence_forms": [
+      "E18",
+      "E17"
+    ],
+    "to_evidence_forms": [
+      "E20",
+      "E11"
+    ],
+    "link_key": "time_allocation_id",
+    "cardinality": "N:M via allocation",
+    "required_data_elements": "time_entry_id, segment_start, segment_end, accepted_minutes, ses_line_id, invoice_line_id, reversal_ref",
+    "invariant": "Time may split between invoice lines, not overlap or exceed approval.",
+    "status": "proposed_logical_mapping_not_database_migration"
+  },
+  {
+    "mapping_id": "A-SERVICE-05",
+    "from_evidence_forms": [
+      "E14"
+    ],
+    "to_evidence_forms": [
+      "E21"
+    ],
+    "link_key": "asset_id + calendar_id",
+    "cardinality": "1:N",
+    "required_data_elements": "operating_window_start/end, downtime_event_id, attributable, approval/exclusion intervals",
+    "invariant": "New normalized operating calendar and interval evidence fields; derive union per asset.",
+    "status": "proposed_logical_mapping_not_database_migration"
+  },
+  {
+    "mapping_id": "A-COMM-01",
+    "from_evidence_forms": [
+      "E24"
+    ],
+    "to_evidence_forms": [
+      "E01",
+      "E11",
+      "E18"
+    ],
+    "link_key": "contract_scope_key + event_date",
+    "cardinality": "1:N",
+    "required_data_elements": "approved_document_version_id, superseded_row_id, basis_event, effective_from/to",
+    "invariant": "Scoped point-in-time rate resolution; parent document priority configurable.",
+    "status": "proposed_logical_mapping_not_database_migration"
+  },
+  {
+    "mapping_id": "A-COMM-02",
+    "from_evidence_forms": [
+      "E11"
+    ],
+    "to_evidence_forms": [
+      "E12",
+      "E22"
+    ],
+    "link_key": "payment_allocation_id",
+    "cardinality": "N:M via allocation",
+    "required_data_elements": "invoice_line_id, net_paid_allocated, tax/freight exclusions, payment date, currency, reversal_ref, scope",
+    "invariant": "Supplier, period, product and payment basis; no gross spend.",
+    "status": "proposed_logical_mapping_not_database_migration"
+  },
+  {
+    "mapping_id": "A-COMM-03",
+    "from_evidence_forms": [
+      "E22",
+      "E23",
+      "E25"
+    ],
+    "to_evidence_forms": [
+      "E13",
+      "E12"
+    ],
+    "link_key": "settlement_id + fulfillment_allocation_id",
+    "cardinality": "1:N via allocation",
+    "required_data_elements": "approved_agreed_amount, due_date, credit_issued/posted/applied states, receipt, reversal_ref",
+    "invariant": "Unique applications vs memo posting. Separate status and monetary effect.",
+    "status": "proposed_logical_mapping_not_database_migration"
+  },
+  {
+    "mapping_id": "A-WARRANTY-01",
+    "from_evidence_forms": [
+      "E14"
+    ],
+    "to_evidence_forms": [
+      "E16",
+      "E23"
+    ],
+    "link_key": "asset_id + failure_event_id",
+    "cardinality": "1:N",
+    "required_data_elements": "installation_date, commissioning_date, discovery_date, claim_notice_date, attribution and exclusion status",
+    "invariant": "Dates are not interchangeable; maintenance compliance evidence E15/E17.",
+    "status": "proposed_logical_mapping_not_database_migration"
+  },
+  {
+    "mapping_id": "A-WARRANTY-02",
+    "from_evidence_forms": [
+      "E23"
+    ],
+    "to_evidence_forms": [
+      "E17",
+      "E10"
+    ],
+    "link_key": "approved_remedy_line_id",
+    "cardinality": "1:N",
+    "required_data_elements": "repair completion, acceptance, claim acknowledgment, replacement allocation",
+    "invariant": "Repair and replacement are linked remedies, not inferred cash.",
+    "status": "proposed_logical_mapping_not_database_migration"
+  }
+]

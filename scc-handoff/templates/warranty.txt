@@ -1,0 +1,4 @@
+# WARRANTY SCHEDULE (optional Stage 06)
+$title | $date
+Agreement: $contract_id | Asset: $asset_id
+Coverage: $months months from commissioning; qualifying manufacturing defect or failure under specified operating conditions. Notice and failure evidence required. Excludes misuse and unauthorized alterations. Repair or replacement as agreed; purchase of a replacement alone does not establish eligibility for reimbursement.

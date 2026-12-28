@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kaveri Auto Works — Enterprise ERD</title>
+<style>
+  body { margin: 0; padding: 16px; background: #e2e8f0; display: flex; justify-content: center; }
+  svg { max-width: 100%; height: auto; background: #f8fafc; box-shadow: 0 10px 30px rgba(15,23,42,.12); border-radius: 10px; }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1420" viewBox="0 0 2200 1420" font-family="Segoe UI, Arial, sans-serif">
+<defs>
+  <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+    <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.08"/>
+  </filter>
+  <marker id="arrow-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#64748B"/></marker>
+  <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1D4ED8"/></marker>
+  <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0F766E"/></marker>
+  <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#B45309"/></marker>
+  <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7C3AED"/></marker>
+  <marker id="arrow-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#9333EA"/></marker>
+  <marker id="arrow-sky" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0369A1"/></marker>
+  <marker id="arrow-rose" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#BE123C"/></marker>
+</defs>
+<rect width="2200" height="1420" fill="#F8FAFC"/>
+<rect width="2200" height="92" fill="#0F2744"/>
+<text x="60" y="45" fill="#FFFFFF" font-size="28" font-weight="700">Kaveri Auto Works — Enterprise Data Model (Business ERD)</text>
+<text x="60" y="72" fill="#CBD5E1" font-size="14">How suppliers, contracts, purchase orders, quality, maintenance, invoices, rebates, and documents connect across 7 business systems</text>
+<rect x="1550" y="24" width="590" height="44" rx="8" fill="#1E3A5F"/>
+<circle cx="1580" cy="46" r="6" fill="#3B82F6"/><text x="1592" y="51" fill="#E2E8F0" font-size="12">Contracts</text>
+<circle cx="1668" cy="46" r="6" fill="#14B8A6"/><text x="1680" y="51" fill="#E2E8F0" font-size="12">ERP</text>
+<circle cx="1726" cy="46" r="6" fill="#F59E0B"/><text x="1738" y="51" fill="#E2E8F0" font-size="12">Quality</text>
+<circle cx="1802" cy="46" r="6" fill="#8B5CF6"/><text x="1814" y="51" fill="#E2E8F0" font-size="12">EAM / WFM</text>
+<circle cx="1898" cy="46" r="6" fill="#F43F5E"/><text x="1910" y="51" fill="#E2E8F0" font-size="12">Rebates</text>
+<circle cx="1980" cy="46" r="6" fill="#0EA5E9"/><text x="1992" y="51" fill="#E2E8F0" font-size="12">Documents</text>
+<text x="2074" y="51" fill="#94A3B8" font-size="11">1 : N</text>
+<rect x="36" y="118" width="2128" height="250" rx="12" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5"/>
+<text x="56" y="145" fill="#334155" font-size="12" font-weight="700" letter-spacing="0.8">1. FOUNDATION  —  Master Data, Suppliers, Governing Contracts & Document Store</text>
+<rect x="36" y="398" width="2128" height="255" rx="12" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.5"/>
+<text x="366" y="425" fill="#334155" font-size="12" font-weight="700" letter-spacing="0.8">2. GOODS PURCHASE-TO-PAY  —  Orders, Deliveries, Quality Inspections & Replacements</text>
+<rect x="36" y="698" width="1455" height="240" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="56" y="725" fill="#334155" font-size="12" font-weight="700" letter-spacing="0.8">3. BILLING & PAYMENTS  —  Invoices, Holds & Cash Settlement</text>
+<rect x="1498" y="698" width="666" height="240" rx="12" fill="#FFF1F2" stroke="#FECDD3" stroke-width="1.5"/>
+<text x="1518" y="725" fill="#334155" font-size="12" font-weight="700" letter-spacing="0.8">4. REBATE & CREDIT RECOVERY</text>
+<rect x="36" y="972" width="2128" height="260" rx="12" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1.5"/>
+<text x="56" y="999" fill="#334155" font-size="12" font-weight="700" letter-spacing="0.8">5. MAINTENANCE & SERVICES  —  Equipment Assets, Work Orders, Technicians, Time Approvals & Service Entries</text>
+<path d="M 840 219.0 L 840 224.0 L 930 224.0 L 930 229.0" fill="none" stroke="#1D4ED8" stroke-width="2" marker-end="url(#arrow-blue)"/>
+<rect x="863.0" y="207.0" width="44" height="16" rx="4" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="0.8"/>
+<text x="885.0" y="219.0" text-anchor="middle" fill="#1D4ED8" font-size="10" font-weight="700">1 : N</text>
+<path d="M 1190 229.0 L 1190 234.0 L 1230 234.0 L 1230 239.0" fill="none" stroke="#1D4ED8" stroke-width="2" marker-end="url(#arrow-blue)"/>
+<rect x="1188.0" y="217.0" width="44" height="16" rx="4" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="0.8"/>
+<text x="1210.0" y="229.0" text-anchor="middle" fill="#1D4ED8" font-size="10" font-weight="700">1 : N</text>
+<path d="M 1870 229.0 L 1900 229.0" fill="none" stroke="#0369A1" stroke-width="2" marker-end="url(#arrow-sky)"/>
+<rect x="1863.0" y="210.0" width="44" height="16" rx="4" fill="#FFFFFF" stroke="#0369A1" stroke-width="0.8"/>
+<text x="1885.0" y="222.0" text-anchor="middle" fill="#0369A1" font-size="10" font-weight="700">1 : N</text>
+<path d="M 315 519.0 L 355 519.0" fill="none" stroke="#0F766E" stroke-width="2" marker-end="url(#arrow-teal)"/>
+<rect x="313.0" y="500.0" width="44" height="16" rx="4" fill="#FFFFFF" stroke="#0F766E" stroke-width="0.8"/>
+<text x="335.0" y="512.0" text-anchor="middle" fill="#0F766E" font-size="10" font-weight="700">1 : N</text>
+<path d="M 605 519.0 L 605 514.0 L 645 514.0 L 645 509.0" fill="none" stroke="#0F766E" stroke-width="2" marker-end="url(#arrow-teal)"/>
+<rect x="603.0" y="497.0" width="44" height="16" rx="4" fill="#FFFFFF" stroke="#0F766E" stroke-width="0.8"/>
+<text x="625.0" y="509.0" text-anchor="middle" fill="#0F766E" font-size="10" font-weight="700">1 : N</text>
+<path d="M 885 509.0 L 930 509.0" fill="none" stroke="#B45309" stroke-width="2" marker-end="url(#arrow-amber)"/>
+<rect x="885.5" y="490.0" width="44" height="16" rx="4" fill="#FFFFFF" stroke="#B45309" stroke-width="0.8"/>
+<text x="907.5" y="502.0" text-anchor="middle" fill="#B45309" font-size="10" font-weight="700">1 : N</text>
+<path d="M 1185 509.0 L 1225 509.0" fill="none" stroke="#B45309" stroke-width="2" marker-end="url(#arrow-amber)"/>
+<rect x="1183.0" y="490.0" width="44" height="16" rx="4" fill="#FFFFFF" stroke="#B45309" stroke-width="0.8"/>
+<text x="1205.0" y="502.0" text-anchor="middle" fill="#B45309" font-size="10" font-weight="700">1 : N</text>
+<path d="M 1490 509.0 L 1530 509.0" fill="none" stroke="#B45309" stroke-width="2" marker-end="url(#arrow-amber)"/>
+<rect x="1488.0" y="490.0" width="44" height="16" rx="4" fill="#FFFFFF" stroke="#B45309" stroke-width="0.8"/>
+<text x="1510.0" y="502.0" text-anchor="middle" fill="#B45309" font-size="10" font-weight="700">1 : N</text>
+<path d="M 320 819.0 L 360 819.0" fill="none" stroke="#0F766E" stroke-width="2" marker-end="url(#arrow-teal)"/>
+<rect x="318.0" y="800.0" width="44" height="16" rx="4" fill="#FFFFFF" stroke="#0F766E" stroke-width="0.8"/>
+<text x="340.0" y="812.0" text-anchor="middle" fill="#0F766E" font-size="10" font-weight="700">1 : N</text>
+<path d="M 630 819.0 L 630 814.0 L 670 814.0 L 670 809.0" fill="none" stroke="#0F766E" stroke-width="2" marker-end="url(#arrow-teal)"/>
+<rect x="628.0" y="797.0" width="44" height="16" rx="4" fill="#FFFFFF" stroke="#0F766E" stroke-width="0.8"/>
+<text x="650.0" y="809.0" text-anchor="middle" fill="#0F766E" font-size="10" font-weight="700">1 : N</text>
+<path d="M 1175 809.0 L 1175 814.0 L 1215 814.0 L 1215 819.0" fill="none" stroke="#0F766E" stroke-width="2" marker-end="url(#arrow-teal)"/>
+<rect x="1173.0" y="797.0" width="44" height="16" rx="4" fill="#FFFFFF" stroke="#0F766E" stroke-width="0.8"/>
+<text x="1195.0" y="809.0" text-anchor="middle" fill="#0F766E" font-size="10" font-weight="700">1 : N</text>
+<path d="M 720.0 273 L 720.0 359.0 L 247.5 359.0 L 247.5 445" fill="none" stroke="#64748B" stroke-width="2" marker-end="url(#arrow-slate)" stroke-dasharray="6,4"/>
+<rect x="461.75" y="342.0" width="44" height="16" rx="4" fill="#FFFFFF" stroke="#64748B" stroke-width="0.8"/>
+<text x="483.75" y="354.0" text-anchor="middle" fill="#64748B" font-size="10" font-weight="700">1 : N</text>
+<path d="M 1375.0 313 L 1375.0 379.0 L 287.5 379.0 L 287.5 445" fill="none" stroke="#1D4ED8" stroke-width="2" marker-end="url(#arrow-blue)" stroke-dasharray="6,4"/>
+<rect x="809.25" y="362.0" width="44" height="16" rx="4" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="0.8"/>
+<text x="831.25" y="374.0" text-anchor="middle" fill="#1D4ED8" font-size="10" font-weight="700">governs</text>
+<path d="M 187.5 593 L 187.5 669.0 L 190.0 669.0 L 190.0 745" fill="none" stroke="#0F766E" stroke-width="2" marker-end="url(#arrow-teal)"/>
+<rect x="166.75" y="652.0" width="44" height="16" rx="4" fill="#FFFFFF" stroke="#0F766E" stroke-width="0.8"/>
+<text x="188.75" y="664.0" text-anchor="middle" fill="#0F766E" font-size="10" font-weight="700">1 : N</text>
+<path d="M 480.0 593 L 480.0 669.0 L 495.0 669.0 L 495.0 745" fill="none" stroke="#0F766E" stroke-width="2" marker-end="url(#arrow-teal)"/>
+<rect x="465.5" y="652.0" width="44" height="16" rx="4" fill="#FFFFFF" stroke="#0F766E" stroke-width="0.8"/>
+<text x="487.5" y="664.0" text-anchor="middle" fill="#0F766E" font-size="10" font-weight="700">1 : N</text>
+<path d="M 1745.0 293 L 1745.0 369.0 L 1987.5 369.0 L 1987.5 445" fill="none" stroke="#0369A1" stroke-width="2" marker-end="url(#arrow-sky)" stroke-dasharray="6,4"/>
+<rect x="1844.25" y="352.0" width="44" height="16" rx="4" fill="#FFFFFF" stroke="#0369A1" stroke-width="0.8"/>
+<text x="1866.25" y="364.0" text-anchor="middle" fill="#0369A1" font-size="10" font-weight="700">1 : N</text>
+<path d="M 1342.5 893 L 1342.5 918 L 190.0 918 L 190.0 893" fill="none" stroke="#0F766E" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrow-teal)"/>
+<rect x="640" y="908" width="160" height="18" rx="4" fill="#FFFFFF" stroke="#0F766E" stroke-width="0.8"/>
+<text x="720" y="921" text-anchor="middle" fill="#0F766E" font-size="10" font-weight="700">allocates payment to invoice</text>
+<path d="M 1662 809.0 L 1678 809.0" fill="none" stroke="#BE123C" stroke-width="2" marker-end="url(#arrow-rose)"/>
+<rect x="1648.0" y="790.0" width="44" height="16" rx="4" fill="#FFFFFF" stroke="#BE123C" stroke-width="0.8"/>
+<text x="1670.0" y="802.0" text-anchor="middle" fill="#BE123C" font-size="10" font-weight="700">1:1</text>
+<path d="M 1830 809.0 L 1846 809.0" fill="none" stroke="#BE123C" stroke-width="2" marker-end="url(#arrow-rose)"/>
+<rect x="1816.0" y="790.0" width="44" height="16" rx="4" fill="#FFFFFF" stroke="#BE123C" stroke-width="0.8"/>
+<text x="1838.0" y="802.0" text-anchor="middle" fill="#BE123C" font-size="10" font-weight="700">1:N</text>
+<path d="M 1992 809.0 L 2008 809.0" fill="none" stroke="#BE123C" stroke-width="2" marker-end="url(#arrow-rose)"/>
+<rect x="1978.0" y="790.0" width="44" height="16" rx="4" fill="#FFFFFF" stroke="#BE123C" stroke-width="0.8"/>
+<text x="2000.0" y="802.0" text-anchor="middle" fill="#BE123C" font-size="10" font-weight="700">1:N</text>
+<path d="M 270 1084.0 L 300 1084.0" fill="none" stroke="#7C3AED" stroke-width="2" marker-end="url(#arrow-purple)"/>
+<rect x="263.0" y="1065.0" width="44" height="16" rx="4" fill="#FFFFFF" stroke="#7C3AED" stroke-width="0.8"/>
+<text x="285.0" y="1077.0" text-anchor="middle" fill="#7C3AED" font-size="10" font-weight="700">1:N</text>
+<path d="M 535 1084.0 L 565 1084.0" fill="none" stroke="#7C3AED" stroke-width="2" marker-end="url(#arrow-purple)"/>
+<rect x="528.0" y="1065.0" width="44" height="16" rx="4" fill="#FFFFFF" stroke="#7C3AED" stroke-width="0.8"/>
+<text x="550.0" y="1077.0" text-anchor="middle" fill="#7C3AED" font-size="10" font-weight="700">1:N</text>
+<path d="M 1040 1084.0 L 1070 1084.0" fill="none" stroke="#9333EA" stroke-width="2" marker-end="url(#arrow-violet)"/>
+<rect x="1033.0" y="1065.0" width="44" height="16" rx="4" fill="#FFFFFF" stroke="#9333EA" stroke-width="0.8"/>
+<text x="1055.0" y="1077.0" text-anchor="middle" fill="#9333EA" font-size="10" font-weight="700">1:N</text>
+<path d="M 1300 1084.0 L 1330 1084.0" fill="none" stroke="#9333EA" stroke-width="2" marker-end="url(#arrow-violet)"/>
+<rect x="1293.0" y="1065.0" width="44" height="16" rx="4" fill="#FFFFFF" stroke="#9333EA" stroke-width="0.8"/>
+<text x="1315.0" y="1077.0" text-anchor="middle" fill="#9333EA" font-size="10" font-weight="700">1:N</text>
+<path d="M 1565 1084.0 L 1595 1084.0" fill="none" stroke="#9333EA" stroke-width="2" marker-end="url(#arrow-violet)"/>
+<rect x="1558.0" y="1065.0" width="44" height="16" rx="4" fill="#FFFFFF" stroke="#9333EA" stroke-width="0.8"/>
+<text x="1580.0" y="1077.0" text-anchor="middle" fill="#9333EA" font-size="10" font-weight="700">1:N</text>
+<path d="M 417.5 1148 L 417.5 1205 L 2005.0 1205 L 2005.0 1168" fill="none" stroke="#7C3AED" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#arrow-purple)"/>
+<path d="M 1185.0 1205 L 1185.0 1148" fill="none" stroke="#9333EA" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#arrow-violet)"/>
+<rect x="1090" y="1195" width="240" height="18" rx="4" fill="#FFFFFF" stroke="#7C3AED" stroke-width="0.8"/>
+<text x="1210" y="1208" text-anchor="middle" fill="#7C3AED" font-size="10" font-weight="700">work order links staff &amp; service entry</text>
+<path d="M 2005.0 1020 L 2005.0 950 L 495 950 L 495 893" fill="none" stroke="#0F766E" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrow-teal)"/>
+<rect x="1200" y="941" width="150" height="18" rx="4" fill="#FFFFFF" stroke="#0F766E" stroke-width="0.8"/>
+<text x="1275" y="954" text-anchor="middle" fill="#0F766E" font-size="10" font-weight="700">billed on invoice line</text>
+<g filter="url(#shadow)">
+  <rect x="60" y="165" width="220" height="108" rx="8" fill="#FFFFFF" stroke="#475569" stroke-width="1.8"/>
+  <path d="M 60 173 Q 60 165 68 165 L 272 165 Q 280 165 280 173 L 280 209 L 60 209 Z" fill="#475569"/>
+  <text x="72" y="186" fill="#FFFFFF" font-size="13.5" font-weight="700">Plants</text>
+  <text x="72" y="202" fill="#E2E8F0" font-size="10.5">reference.plants</text>
+  <text x="72" y="229" fill="#0F172A" font-size="11" font-weight="700">PK  id</text>
+  <line x1="70" y1="235" x2="270" y2="235" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="72" y="249" fill="#475569" font-size="11" font-weight="500">name, location</text>
+</g>
+<g filter="url(#shadow)">
+  <rect x="300" y="165" width="220" height="108" rx="8" fill="#FFFFFF" stroke="#475569" stroke-width="1.8"/>
+  <path d="M 300 173 Q 300 165 308 165 L 512 165 Q 520 165 520 173 L 520 209 L 300 209 Z" fill="#475569"/>
+  <text x="312" y="186" fill="#FFFFFF" font-size="13.5" font-weight="700">Items & Services</text>
+  <text x="312" y="202" fill="#E2E8F0" font-size="10.5">reference.items</text>
+  <text x="312" y="229" fill="#0F172A" font-size="11" font-weight="700">PK  id</text>
+  <line x1="310" y1="235" x2="510" y2="235" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="312" y="249" fill="#475569" font-size="11" font-weight="500">name, kind, uom</text>
+</g>
+<g filter="url(#shadow)">
+  <rect x="600" y="165" width="240" height="108" rx="8" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.8"/>
+  <path d="M 600 173 Q 600 165 608 165 L 832 165 Q 840 165 840 173 L 840 209 L 600 209 Z" fill="#0F766E"/>
+  <text x="612" y="186" fill="#FFFFFF" font-size="13.5" font-weight="700">Suppliers</text>
+  <text x="612" y="202" fill="#E2E8F0" font-size="10.5">erp.suppliers</text>
+  <text x="612" y="229" fill="#0F172A" font-size="11" font-weight="700">PK  id</text>
+  <line x1="610" y1="235" x2="830" y2="235" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="612" y="249" fill="#475569" font-size="11" font-weight="500">name, status</text>
+</g>
+<g filter="url(#shadow)">
+  <rect x="930" y="165" width="260" height="128" rx="8" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.8"/>
+  <path d="M 930 173 Q 930 165 938 165 L 1182 165 Q 1190 165 1190 173 L 1190 209 L 930 209 Z" fill="#1D4ED8"/>
+  <text x="942" y="186" fill="#FFFFFF" font-size="13.5" font-weight="700">Contracts</text>
+  <text x="942" y="202" fill="#E2E8F0" font-size="10.5">clm.contracts</text>
+  <text x="942" y="229" fill="#0F172A" font-size="11" font-weight="700">PK  id</text>
+  <line x1="940" y1="235" x2="1180" y2="235" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="942" y="249" fill="#1E40AF" font-size="11" font-weight="500">FK  supplier_id</text>
+  <line x1="940" y1="255" x2="1180" y2="255" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="942" y="269" fill="#475569" font-size="11" font-weight="500">title, status</text>
+</g>
+<g filter="url(#shadow)">
+  <rect x="1230" y="165" width="290" height="148" rx="8" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.8"/>
+  <path d="M 1230 173 Q 1230 165 1238 165 L 1512 165 Q 1520 165 1520 173 L 1520 209 L 1230 209 Z" fill="#1D4ED8"/>
+  <text x="1242" y="186" fill="#FFFFFF" font-size="13.5" font-weight="700">Contract Versions</text>
+  <text x="1242" y="202" fill="#E2E8F0" font-size="10.5">clm.contract_versions</text>
+  <text x="1242" y="229" fill="#0F172A" font-size="11" font-weight="700">PK  id</text>
+  <line x1="1240" y1="235" x2="1510" y2="235" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="1242" y="249" fill="#1E40AF" font-size="11" font-weight="500">FK  contract_id</text>
+  <line x1="1240" y1="255" x2="1510" y2="255" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="1242" y="269" fill="#1E40AF" font-size="11" font-weight="500">FK  predecessor_id</text>
+  <line x1="1240" y1="275" x2="1510" y2="275" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="1242" y="289" fill="#475569" font-size="11" font-weight="500">effective_from / to</text>
+</g>
+<g filter="url(#shadow)">
+  <rect x="1620" y="165" width="250" height="128" rx="8" fill="#FFFFFF" stroke="#0369A1" stroke-width="1.8"/>
+  <path d="M 1620 173 Q 1620 165 1628 165 L 1862 165 Q 1870 165 1870 173 L 1870 209 L 1620 209 Z" fill="#0369A1"/>
+  <text x="1632" y="186" fill="#FFFFFF" font-size="13.5" font-weight="700">Documents</text>
+  <text x="1632" y="202" fill="#E2E8F0" font-size="10.5">dms.documents</text>
+  <text x="1632" y="229" fill="#0F172A" font-size="11" font-weight="700">PK  id</text>
+  <line x1="1630" y1="235" x2="1860" y2="235" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="1632" y="249" fill="#475569" font-size="11" font-weight="500">doc_type, sha256</text>
+  <line x1="1630" y1="255" x2="1860" y2="255" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="1632" y="269" fill="#475569" font-size="11" font-weight="500">storage_path</text>
+</g>
+<g filter="url(#shadow)">
+  <rect x="1900" y="165" width="240" height="128" rx="8" fill="#FFFFFF" stroke="#0369A1" stroke-width="1.8"/>
+  <path d="M 1900 173 Q 1900 165 1908 165 L 2132 165 Q 2140 165 2140 173 L 2140 209 L 1900 209 Z" fill="#0369A1"/>
+  <text x="1912" y="186" fill="#FFFFFF" font-size="13.5" font-weight="700">Document Links</text>
+  <text x="1912" y="202" fill="#E2E8F0" font-size="10.5">dms.document_links</text>
+  <text x="1912" y="229" fill="#0F172A" font-size="11" font-weight="700">PK  id</text>
+  <line x1="1910" y1="235" x2="2130" y2="235" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="1912" y="249" fill="#1E40AF" font-size="11" font-weight="500">FK  document_id</text>
+  <line x1="1910" y1="255" x2="2130" y2="255" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="1912" y="269" fill="#475569" font-size="11" font-weight="500">target_kind / target_id</text>
+</g>
+<g filter="url(#shadow)">
+  <rect x="60" y="445" width="255" height="148" rx="8" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.8"/>
+  <path d="M 60 453 Q 60 445 68 445 L 307 445 Q 315 445 315 453 L 315 489 L 60 489 Z" fill="#0F766E"/>
+  <text x="72" y="466" fill="#FFFFFF" font-size="13.5" font-weight="700">Purchase Orders</text>
+  <text x="72" y="482" fill="#E2E8F0" font-size="10.5">erp.purchase_orders</text>
+  <text x="72" y="509" fill="#0F172A" font-size="11" font-weight="700">PK  id</text>
+  <line x1="70" y1="515" x2="305" y2="515" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="72" y="529" fill="#1E40AF" font-size="11" font-weight="500">FK  supplier_id</text>
+  <line x1="70" y1="535" x2="305" y2="535" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="72" y="549" fill="#1E40AF" font-size="11" font-weight="500">FK  contract_version_id</text>
+  <line x1="70" y1="555" x2="305" y2="555" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="72" y="569" fill="#475569" font-size="11" font-weight="500">po_date, status</text>
+</g>
+<g filter="url(#shadow)">
+  <rect x="355" y="445" width="250" height="148" rx="8" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.8"/>
+  <path d="M 355 453 Q 355 445 363 445 L 597 445 Q 605 445 605 453 L 605 489 L 355 489 Z" fill="#0F766E"/>
+  <text x="367" y="466" fill="#FFFFFF" font-size="13.5" font-weight="700">PO Lines</text>
+  <text x="367" y="482" fill="#E2E8F0" font-size="10.5">erp.po_lines</text>
+  <text x="367" y="509" fill="#0F172A" font-size="11" font-weight="700">PK  id</text>
+  <line x1="365" y1="515" x2="595" y2="515" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="367" y="529" fill="#1E40AF" font-size="11" font-weight="500">FK  po_id, item_id</text>
+  <line x1="365" y1="535" x2="595" y2="535" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="367" y="549" fill="#1E40AF" font-size="11" font-weight="500">FK  plant_id</text>
+  <line x1="365" y1="555" x2="595" y2="555" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="367" y="569" fill="#475569" font-size="11" font-weight="500">qty, unit_price</text>
+</g>
+<g filter="url(#shadow)">
+  <rect x="645" y="445" width="240" height="128" rx="8" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.8"/>
+  <path d="M 645 453 Q 645 445 653 445 L 877 445 Q 885 445 885 453 L 885 489 L 645 489 Z" fill="#0F766E"/>
+  <text x="657" y="466" fill="#FFFFFF" font-size="13.5" font-weight="700">Goods Receipts</text>
+  <text x="657" y="482" fill="#E2E8F0" font-size="10.5">erp.receipts</text>
+  <text x="657" y="509" fill="#0F172A" font-size="11" font-weight="700">PK  id</text>
+  <line x1="655" y1="515" x2="875" y2="515" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="657" y="529" fill="#1E40AF" font-size="11" font-weight="500">FK  po_line_id</text>
+  <line x1="655" y1="535" x2="875" y2="535" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="657" y="549" fill="#475569" font-size="11" font-weight="500">received_on, qty</text>
+</g>
+<g filter="url(#shadow)">
+  <rect x="930" y="445" width="255" height="128" rx="8" fill="#FFFFFF" stroke="#B45309" stroke-width="1.8"/>
+  <path d="M 930 453 Q 930 445 938 445 L 1177 445 Q 1185 445 1185 453 L 1185 489 L 930 489 Z" fill="#B45309"/>
+  <text x="942" y="466" fill="#FFFFFF" font-size="13.5" font-weight="700">Quality Inspections</text>
+  <text x="942" y="482" fill="#E2E8F0" font-size="10.5">qms.inspections</text>
+  <text x="942" y="509" fill="#0F172A" font-size="11" font-weight="700">PK  id</text>
+  <line x1="940" y1="515" x2="1175" y2="515" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="942" y="529" fill="#1E40AF" font-size="11" font-weight="500">FK  receipt_id</text>
+  <line x1="940" y1="535" x2="1175" y2="535" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="942" y="549" fill="#475569" font-size="11" font-weight="500">accepted / rejected qty</text>
+</g>
+<g filter="url(#shadow)">
+  <rect x="1225" y="445" width="265" height="128" rx="8" fill="#FFFFFF" stroke="#B45309" stroke-width="1.8"/>
+  <path d="M 1225 453 Q 1225 445 1233 445 L 1482 445 Q 1490 445 1490 453 L 1490 489 L 1225 489 Z" fill="#B45309"/>
+  <text x="1237" y="466" fill="#FFFFFF" font-size="13.5" font-weight="700">Replacement Requests</text>
+  <text x="1237" y="482" fill="#E2E8F0" font-size="10.5">qms.replacement_requests</text>
+  <text x="1237" y="509" fill="#0F172A" font-size="11" font-weight="700">PK  id</text>
+  <line x1="1235" y1="515" x2="1480" y2="515" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="1237" y="529" fill="#1E40AF" font-size="11" font-weight="500">FK  inspection_id</text>
+  <line x1="1235" y1="535" x2="1480" y2="535" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="1237" y="549" fill="#475569" font-size="11" font-weight="500">qty_due, due_on</text>
+</g>
+<g filter="url(#shadow)">
+  <rect x="1530" y="445" width="255" height="128" rx="8" fill="#FFFFFF" stroke="#B45309" stroke-width="1.8"/>
+  <path d="M 1530 453 Q 1530 445 1538 445 L 1777 445 Q 1785 445 1785 453 L 1785 489 L 1530 489 Z" fill="#B45309"/>
+  <text x="1542" y="466" fill="#FFFFFF" font-size="13.5" font-weight="700">Replacement Receipts</text>
+  <text x="1542" y="482" fill="#E2E8F0" font-size="10.5">qms.replacement_receipts</text>
+  <text x="1542" y="509" fill="#0F172A" font-size="11" font-weight="700">PK  id</text>
+  <line x1="1540" y1="515" x2="1775" y2="515" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="1542" y="529" fill="#1E40AF" font-size="11" font-weight="500">FK  request_id</text>
+  <line x1="1540" y1="535" x2="1775" y2="535" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="1542" y="549" fill="#1E40AF" font-size="11" font-weight="500">FK  receipt_id</text>
+</g>
+<g filter="url(#shadow)">
+  <rect x="1835" y="445" width="305" height="128" rx="8" fill="#FFFFFF" stroke="#0369A1" stroke-width="1.8"/>
+  <path d="M 1835 453 Q 1835 445 1843 445 L 2132 445 Q 2140 445 2140 453 L 2140 489 L 1835 489 Z" fill="#0369A1"/>
+  <text x="1847" y="466" fill="#FFFFFF" font-size="13.5" font-weight="700">Supplier Emails & Attachments</text>
+  <text x="1847" y="482" fill="#E2E8F0" font-size="10.5">dms.emails + email_attachments</text>
+  <text x="1847" y="509" fill="#0F172A" font-size="11" font-weight="700">PK  id  |  FK  document_id</text>
+  <line x1="1845" y1="515" x2="2130" y2="515" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="1847" y="529" fill="#475569" font-size="11" font-weight="500">subject, sent_at</text>
+  <line x1="1845" y1="535" x2="2130" y2="535" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="1847" y="549" fill="#475569" font-size="11" font-weight="500">links attached invoice PDFs</text>
+</g>
+<g filter="url(#shadow)">
+  <rect x="60" y="745" width="260" height="148" rx="8" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.8"/>
+  <path d="M 60 753 Q 60 745 68 745 L 312 745 Q 320 745 320 753 L 320 789 L 60 789 Z" fill="#0F766E"/>
+  <text x="72" y="766" fill="#FFFFFF" font-size="13.5" font-weight="700">Invoices</text>
+  <text x="72" y="782" fill="#E2E8F0" font-size="10.5">erp.invoices</text>
+  <text x="72" y="809" fill="#0F172A" font-size="11" font-weight="700">PK  id</text>
+  <line x1="70" y1="815" x2="310" y2="815" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="72" y="829" fill="#1E40AF" font-size="11" font-weight="500">FK  supplier_id, po_id</text>
+  <line x1="70" y1="835" x2="310" y2="835" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="72" y="849" fill="#1E40AF" font-size="11" font-weight="500">FK  cited_version_id</text>
+  <line x1="70" y1="855" x2="310" y2="855" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="72" y="869" fill="#475569" font-size="11" font-weight="500">invoice_on, total</text>
+</g>
+<g filter="url(#shadow)">
+  <rect x="360" y="745" width="270" height="148" rx="8" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.8"/>
+  <path d="M 360 753 Q 360 745 368 745 L 622 745 Q 630 745 630 753 L 630 789 L 360 789 Z" fill="#0F766E"/>
+  <text x="372" y="766" fill="#FFFFFF" font-size="13.5" font-weight="700">Invoice Lines</text>
+  <text x="372" y="782" fill="#E2E8F0" font-size="10.5">erp.invoice_lines</text>
+  <text x="372" y="809" fill="#0F172A" font-size="11" font-weight="700">PK  id</text>
+  <line x1="370" y1="815" x2="620" y2="815" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="372" y="829" fill="#1E40AF" font-size="11" font-weight="500">FK  invoice_id, po_line_id</text>
+  <line x1="370" y1="835" x2="620" y2="835" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="372" y="849" fill="#1E40AF" font-size="11" font-weight="500">FK  service_entry_id</text>
+  <line x1="370" y1="855" x2="620" y2="855" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="372" y="869" fill="#475569" font-size="11" font-weight="500">qty, unit_price, amount</text>
+</g>
+<g filter="url(#shadow)">
+  <rect x="670" y="745" width="235" height="128" rx="8" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.8"/>
+  <path d="M 670 753 Q 670 745 678 745 L 897 745 Q 905 745 905 753 L 905 789 L 670 789 Z" fill="#0F766E"/>
+  <text x="682" y="766" fill="#FFFFFF" font-size="13.5" font-weight="700">Invoice Holds</text>
+  <text x="682" y="782" fill="#E2E8F0" font-size="10.5">erp.invoice_holds</text>
+  <text x="682" y="809" fill="#0F172A" font-size="11" font-weight="700">PK  id</text>
+  <line x1="680" y1="815" x2="895" y2="815" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="682" y="829" fill="#1E40AF" font-size="11" font-weight="500">FK  invoice_id</text>
+  <line x1="680" y1="835" x2="895" y2="835" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="682" y="849" fill="#475569" font-size="11" font-weight="500">reason, status</text>
+</g>
+<g filter="url(#shadow)">
+  <rect x="945" y="745" width="230" height="128" rx="8" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.8"/>
+  <path d="M 945 753 Q 945 745 953 745 L 1167 745 Q 1175 745 1175 753 L 1175 789 L 945 789 Z" fill="#0F766E"/>
+  <text x="957" y="766" fill="#FFFFFF" font-size="13.5" font-weight="700">Payments</text>
+  <text x="957" y="782" fill="#E2E8F0" font-size="10.5">erp.payments</text>
+  <text x="957" y="809" fill="#0F172A" font-size="11" font-weight="700">PK  id</text>
+  <line x1="955" y1="815" x2="1165" y2="815" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="957" y="829" fill="#1E40AF" font-size="11" font-weight="500">FK  supplier_id</text>
+  <line x1="955" y1="835" x2="1165" y2="835" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="957" y="849" fill="#475569" font-size="11" font-weight="500">paid_on, amount</text>
+</g>
+<g filter="url(#shadow)">
+  <rect x="1215" y="745" width="255" height="148" rx="8" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.8"/>
+  <path d="M 1215 753 Q 1215 745 1223 745 L 1462 745 Q 1470 745 1470 753 L 1470 789 L 1215 789 Z" fill="#0F766E"/>
+  <text x="1227" y="766" fill="#FFFFFF" font-size="13.5" font-weight="700">Payment Applications</text>
+  <text x="1227" y="782" fill="#E2E8F0" font-size="10.5">erp.payment_applications</text>
+  <text x="1227" y="809" fill="#0F172A" font-size="11" font-weight="700">PK  id</text>
+  <line x1="1225" y1="815" x2="1460" y2="815" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="1227" y="829" fill="#1E40AF" font-size="11" font-weight="500">FK  payment_id</text>
+  <line x1="1225" y1="835" x2="1460" y2="835" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="1227" y="849" fill="#1E40AF" font-size="11" font-weight="500">FK  invoice_id</text>
+  <line x1="1225" y1="855" x2="1460" y2="855" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="1227" y="869" fill="#475569" font-size="11" font-weight="500">applied_amount</text>
+</g>
+<g filter="url(#shadow)">
+  <rect x="60" y="1020" width="210" height="128" rx="8" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8"/>
+  <path d="M 60 1028 Q 60 1020 68 1020 L 262 1020 Q 270 1020 270 1028 L 270 1064 L 60 1064 Z" fill="#7C3AED"/>
+  <text x="72" y="1041" fill="#FFFFFF" font-size="13.5" font-weight="700">Assets</text>
+  <text x="72" y="1057" fill="#E2E8F0" font-size="10.5">eam.assets</text>
+  <text x="72" y="1084" fill="#0F172A" font-size="11" font-weight="700">PK  id</text>
+  <line x1="70" y1="1090" x2="260" y2="1090" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="72" y="1104" fill="#1E40AF" font-size="11" font-weight="500">FK  plant_id</text>
+  <line x1="70" y1="1110" x2="260" y2="1110" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="72" y="1124" fill="#475569" font-size="11" font-weight="500">name, asset_code</text>
+</g>
+<g filter="url(#shadow)">
+  <rect x="300" y="1020" width="235" height="128" rx="8" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8"/>
+  <path d="M 300 1028 Q 300 1020 308 1020 L 527 1020 Q 535 1020 535 1028 L 535 1064 L 300 1064 Z" fill="#7C3AED"/>
+  <text x="312" y="1041" fill="#FFFFFF" font-size="13.5" font-weight="700">Work Orders</text>
+  <text x="312" y="1057" fill="#E2E8F0" font-size="10.5">eam.work_orders</text>
+  <text x="312" y="1084" fill="#0F172A" font-size="11" font-weight="700">PK  id</text>
+  <line x1="310" y1="1090" x2="525" y2="1090" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="312" y="1104" fill="#1E40AF" font-size="11" font-weight="500">FK  asset_id, po_id</text>
+  <line x1="310" y1="1110" x2="525" y2="1110" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="312" y="1124" fill="#1E40AF" font-size="11" font-weight="500">FK  supplier_id</text>
+</g>
+<g filter="url(#shadow)">
+  <rect x="565" y="1020" width="225" height="128" rx="8" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8"/>
+  <path d="M 565 1028 Q 565 1020 573 1020 L 782 1020 Q 790 1020 790 1028 L 790 1064 L 565 1064 Z" fill="#7C3AED"/>
+  <text x="577" y="1041" fill="#FFFFFF" font-size="13.5" font-weight="700">Completions</text>
+  <text x="577" y="1057" fill="#E2E8F0" font-size="10.5">eam.completions</text>
+  <text x="577" y="1084" fill="#0F172A" font-size="11" font-weight="700">PK  id</text>
+  <line x1="575" y1="1090" x2="780" y2="1090" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="577" y="1104" fill="#1E40AF" font-size="11" font-weight="500">FK  work_order_id</text>
+  <line x1="575" y1="1110" x2="780" y2="1110" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="577" y="1124" fill="#475569" font-size="11" font-weight="500">completed_on, status</text>
+</g>
+<g filter="url(#shadow)">
+  <rect x="830" y="1020" width="210" height="128" rx="8" fill="#FFFFFF" stroke="#9333EA" stroke-width="1.8"/>
+  <path d="M 830 1028 Q 830 1020 838 1020 L 1032 1020 Q 1040 1020 1040 1028 L 1040 1064 L 830 1064 Z" fill="#9333EA"/>
+  <text x="842" y="1041" fill="#FFFFFF" font-size="13.5" font-weight="700">Resources</text>
+  <text x="842" y="1057" fill="#E2E8F0" font-size="10.5">wfm.resources</text>
+  <text x="842" y="1084" fill="#0F172A" font-size="11" font-weight="700">PK  id</text>
+  <line x1="840" y1="1090" x2="1030" y2="1090" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="842" y="1104" fill="#1E40AF" font-size="11" font-weight="500">FK  supplier_id</text>
+  <line x1="840" y1="1110" x2="1030" y2="1110" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="842" y="1124" fill="#475569" font-size="11" font-weight="500">role_code, name</text>
+</g>
+<g filter="url(#shadow)">
+  <rect x="1070" y="1020" width="230" height="128" rx="8" fill="#FFFFFF" stroke="#9333EA" stroke-width="1.8"/>
+  <path d="M 1070 1028 Q 1070 1020 1078 1020 L 1292 1020 Q 1300 1020 1300 1028 L 1300 1064 L 1070 1064 Z" fill="#9333EA"/>
+  <text x="1082" y="1041" fill="#FFFFFF" font-size="13.5" font-weight="700">Assignments</text>
+  <text x="1082" y="1057" fill="#E2E8F0" font-size="10.5">wfm.assignments</text>
+  <text x="1082" y="1084" fill="#0F172A" font-size="11" font-weight="700">PK  id</text>
+  <line x1="1080" y1="1090" x2="1290" y2="1090" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="1082" y="1104" fill="#1E40AF" font-size="11" font-weight="500">FK  work_order_id</text>
+  <line x1="1080" y1="1110" x2="1290" y2="1110" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="1082" y="1124" fill="#1E40AF" font-size="11" font-weight="500">FK  resource_id</text>
+</g>
+<g filter="url(#shadow)">
+  <rect x="1330" y="1020" width="235" height="128" rx="8" fill="#FFFFFF" stroke="#9333EA" stroke-width="1.8"/>
+  <path d="M 1330 1028 Q 1330 1020 1338 1020 L 1557 1020 Q 1565 1020 1565 1028 L 1565 1064 L 1330 1064 Z" fill="#9333EA"/>
+  <text x="1342" y="1041" fill="#FFFFFF" font-size="13.5" font-weight="700">Time Entries</text>
+  <text x="1342" y="1057" fill="#E2E8F0" font-size="10.5">wfm.time_entries</text>
+  <text x="1342" y="1084" fill="#0F172A" font-size="11" font-weight="700">PK  id</text>
+  <line x1="1340" y1="1090" x2="1555" y2="1090" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="1342" y="1104" fill="#1E40AF" font-size="11" font-weight="500">FK  assignment_id</text>
+  <line x1="1340" y1="1110" x2="1555" y2="1110" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="1342" y="1124" fill="#475569" font-size="11" font-weight="500">work_on, hours</text>
+</g>
+<g filter="url(#shadow)">
+  <rect x="1595" y="1020" width="240" height="128" rx="8" fill="#FFFFFF" stroke="#9333EA" stroke-width="1.8"/>
+  <path d="M 1595 1028 Q 1595 1020 1603 1020 L 1827 1020 Q 1835 1020 1835 1028 L 1835 1064 L 1595 1064 Z" fill="#9333EA"/>
+  <text x="1607" y="1041" fill="#FFFFFF" font-size="13.5" font-weight="700">Time Approvals</text>
+  <text x="1607" y="1057" fill="#E2E8F0" font-size="10.5">wfm.time_approvals</text>
+  <text x="1607" y="1084" fill="#0F172A" font-size="11" font-weight="700">PK  id</text>
+  <line x1="1605" y1="1090" x2="1825" y2="1090" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="1607" y="1104" fill="#1E40AF" font-size="11" font-weight="500">FK  time_entry_id</text>
+  <line x1="1605" y1="1110" x2="1825" y2="1110" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="1607" y="1124" fill="#475569" font-size="11" font-weight="500">approved_at, status</text>
+</g>
+<g filter="url(#shadow)">
+  <rect x="1870" y="1020" width="270" height="148" rx="8" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.8"/>
+  <path d="M 1870 1028 Q 1870 1020 1878 1020 L 2132 1020 Q 2140 1020 2140 1028 L 2140 1064 L 1870 1064 Z" fill="#0F766E"/>
+  <text x="1882" y="1041" fill="#FFFFFF" font-size="13.5" font-weight="700">Service Entries (SES)</text>
+  <text x="1882" y="1057" fill="#E2E8F0" font-size="10.5">erp.service_entries</text>
+  <text x="1882" y="1084" fill="#0F172A" font-size="11" font-weight="700">PK  id</text>
+  <line x1="1880" y1="1090" x2="2130" y2="1090" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="1882" y="1104" fill="#1E40AF" font-size="11" font-weight="500">FK  po_line_id</text>
+  <line x1="1880" y1="1110" x2="2130" y2="1110" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="1882" y="1124" fill="#1E40AF" font-size="11" font-weight="500">FK  work_order_id</text>
+  <line x1="1880" y1="1130" x2="2130" y2="1130" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="1882" y="1144" fill="#475569" font-size="11" font-weight="500">claimed_hours, amount</text>
+</g>
+<g filter="url(#shadow)">
+  <rect x="1510" y="745" width="152" height="128" rx="8" fill="#FFFFFF" stroke="#BE123C" stroke-width="1.8"/>
+  <path d="M 1510 753 Q 1510 745 1518 745 L 1654 745 Q 1662 745 1662 753 L 1662 789 L 1510 789 Z" fill="#BE123C"/>
+  <text x="1522" y="766" fill="#FFFFFF" font-size="13.5" font-weight="700">Claims</text>
+  <text x="1522" y="782" fill="#E2E8F0" font-size="10.5">erp.claims</text>
+  <text x="1522" y="809" fill="#0F172A" font-size="11" font-weight="700">PK  id</text>
+  <line x1="1520" y1="815" x2="1652" y2="815" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="1522" y="829" fill="#1E40AF" font-size="11" font-weight="500">FK  version_id</text>
+  <line x1="1520" y1="835" x2="1652" y2="835" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="1522" y="849" fill="#475569" font-size="11" font-weight="500">claimed / approved</text>
+</g>
+<g filter="url(#shadow)">
+  <rect x="1678" y="745" width="152" height="128" rx="8" fill="#FFFFFF" stroke="#BE123C" stroke-width="1.8"/>
+  <path d="M 1678 753 Q 1678 745 1686 745 L 1822 745 Q 1830 745 1830 753 L 1830 789 L 1678 789 Z" fill="#BE123C"/>
+  <text x="1690" y="766" fill="#FFFFFF" font-size="13.5" font-weight="700">Settlements</text>
+  <text x="1690" y="782" fill="#E2E8F0" font-size="10.5">erp.settlement_agreements</text>
+  <text x="1690" y="809" fill="#0F172A" font-size="11" font-weight="700">PK  id</text>
+  <line x1="1688" y1="815" x2="1820" y2="815" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="1690" y="829" fill="#1E40AF" font-size="11" font-weight="500">FK  claim_id</text>
+  <line x1="1688" y1="835" x2="1820" y2="835" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="1690" y="849" fill="#475569" font-size="11" font-weight="500">agreed_amount</text>
+</g>
+<g filter="url(#shadow)">
+  <rect x="1846" y="745" width="146" height="128" rx="8" fill="#FFFFFF" stroke="#BE123C" stroke-width="1.8"/>
+  <path d="M 1846 753 Q 1846 745 1854 745 L 1984 745 Q 1992 745 1992 753 L 1992 789 L 1846 789 Z" fill="#BE123C"/>
+  <text x="1858" y="766" fill="#FFFFFF" font-size="13.5" font-weight="700">Credit Notes</text>
+  <text x="1858" y="782" fill="#E2E8F0" font-size="10.5">erp.credit_notes</text>
+  <text x="1858" y="809" fill="#0F172A" font-size="11" font-weight="700">PK  id</text>
+  <line x1="1856" y1="815" x2="1982" y2="815" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="1858" y="829" fill="#1E40AF" font-size="11" font-weight="500">FK  settlement_id</text>
+  <line x1="1856" y1="835" x2="1982" y2="835" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="1858" y="849" fill="#475569" font-size="11" font-weight="500">amount</text>
+</g>
+<g filter="url(#shadow)">
+  <rect x="2008" y="745" width="146" height="128" rx="8" fill="#FFFFFF" stroke="#BE123C" stroke-width="1.8"/>
+  <path d="M 2008 753 Q 2008 745 2016 745 L 2146 745 Q 2154 745 2154 753 L 2154 789 L 2008 789 Z" fill="#BE123C"/>
+  <text x="2020" y="766" fill="#FFFFFF" font-size="13.5" font-weight="700">Credit Applied</text>
+  <text x="2020" y="782" fill="#E2E8F0" font-size="10.5">erp.credit_applications</text>
+  <text x="2020" y="809" fill="#0F172A" font-size="11" font-weight="700">PK  id</text>
+  <line x1="2018" y1="815" x2="2144" y2="815" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="2020" y="829" fill="#1E40AF" font-size="11" font-weight="500">FK  credit_id</text>
+  <line x1="2018" y1="835" x2="2144" y2="835" stroke="#F1F5F9" stroke-width="1"/>
+  <text x="2020" y="849" fill="#1E40AF" font-size="11" font-weight="500">FK  invoice_id</text>
+</g>
+<rect x="36" y="1264" width="2128" height="106" rx="10" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="6,4"/>
+<text x="60" y="1294" fill="#334155" font-size="13" font-weight="700">PLATFORM &amp; SIMULATION SUPPORT TABLES (control schema — hidden from normal business APIs)</text>
+<text x="60" y="1320" fill="#475569" font-size="12">7 internal tables manage reproducible runs and change tracking:  runs  ·  config_versions  ·  template_versions  ·  contract_facts  ·  events  ·  event_actions  ·  source_changes</text>
+<text x="60" y="1348" fill="#64748B" font-size="11">Reading tip:  Solid arrows show direct parent → child records (1 : N = one parent can have many children).  Dashed arrows show cross-system business links.  PK = unique record ID  ·  FK = link to another table.</text>
+</svg>
+</body>
+</html>

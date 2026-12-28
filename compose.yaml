@@ -1,0 +1,60 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${MOCK_DB_NAME:-scc_mock}
+      POSTGRES_USER: ${MOCK_DB_USER:-scc_mock}
+      POSTGRES_PASSWORD: ${MOCK_DB_PASSWORD:?Set MOCK_DB_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:${MOCK_DB_HOST_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${MOCK_DB_USER:-scc_mock} -d ${MOCK_DB_NAME:-scc_mock}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      MOCK_DB_URL: postgresql+psycopg://${MOCK_DB_USER:-scc_mock}:${MOCK_DB_PASSWORD:?Set MOCK_DB_PASSWORD in .env}@db:5432/${MOCK_DB_NAME:-scc_mock}
+      MOCK_DB_NAME: ${MOCK_DB_NAME:-scc_mock}
+      SOURCE_API_KEY: ${SOURCE_API_KEY:?Set SOURCE_API_KEY in .env}
+      ADMIN_API_KEY: ${ADMIN_API_KEY:?Set ADMIN_API_KEY in .env}
+      STORAGE_ROOT: /app/storage
+      HANDOFF_DIR: /app/scc-handoff
+      FRONTEND_ORIGIN: ${FRONTEND_ORIGIN:-http://127.0.0.1:5173,http://localhost:5173}
+      IMPLEMENTED_STAGE: "5"
+      MOCK_ENV_ALLOW_RESET: ${MOCK_ENV_ALLOW_RESET:-true}
+    ports:
+      - "127.0.0.1:${BACKEND_HOST_PORT:-8080}:8080"
+    volumes:
+      - ./storage:/app/storage
+      - ./scc-handoff:/app/scc-handoff:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "127.0.0.1:${FRONTEND_HOST_PORT:-5173}:5173"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  pgdata:

@@ -1,0 +1,6 @@
+# SERVICE COMPLETION REPORT
+$title | $date
+Work order: $work_order_id | Asset: $asset_id
+Completed work: $summary
+Accepted by: $accepted_by (fictional)
+This record describes physical completion. Billing support remains subject to approved time evidence and contractual terms.

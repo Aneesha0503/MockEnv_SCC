@@ -1,0 +1,7 @@
+Hello Procurement / Accounts Payable,
+
+Please find invoice $invoice_id against purchase order $po_id attached.
+The submitted amount is INR $total.
+
+Regards,
+Synthetic Supplier Billing Team

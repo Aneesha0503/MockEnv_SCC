@@ -1,0 +1,47 @@
+{
+  "fields": {
+    "issuer_name": "Meridian Industrial Systems",
+    "buyer_name": "Meridian Industrial Systems",
+    "supplier_name": "Northfield Components",
+    "buyer_address": "Plant A, Industrial Estate",
+    "supplier_address": "Unit 7, Engineering Park",
+    "document_version": "1",
+    "effective_from": "1 January 2026",
+    "effective_to": "31 December 2026",
+    "issued_on": "1 January 2026",
+    "for_the_buyer_name": "A. Rao",
+    "for_the_buyer_designation": "Procurement representative",
+    "for_the_buyer_date": "1 January 2026",
+    "for_the_buyer_status": "Approved",
+    "for_the_supplier_name": "R. Shah",
+    "for_the_supplier_designation": "Commercial representative",
+    "for_the_supplier_date": "1 January 2026",
+    "for_the_supplier_status": "Approved",
+    "document_id": "G-REBATE",
+    "parent_contract_id": "G-MSA"
+  },
+  "sections": {
+    "eligible_purchases_and_exclusions": [
+      "The eligible purchase population is scoped to BRG-A100 purchases paid within calendar year 2026."
+    ],
+    "threshold_and_rate": [
+      "If eligible net paid purchases during calendar year 2026 reach 20000000.00 INR, a rebate of 2.00% applies to the entire qualifying spend, excluding taxes, freight, returned and credited purchases."
+    ],
+    "credit_settlement_and_exceptions": [
+      "Within 30 calendar days after the rebate period closes, the supplier shall provide and apply a credit to the covered purchases. An unposted or unapplied credit does not fulfill the agreed settlement obligation.",
+      "An approved compensation amount in INR shall be reduced only by credits actually applied to that identified settlement. Partial applications reduce the remaining balance; reversed applications reinstate it."
+    ]
+  },
+  "tables": {
+    "schedule": [
+      {
+        "period_start": "01 Jan 2026",
+        "period_end": "31 Dec 2026",
+        "threshold": "20,000,000.00",
+        "rate_pct": "2.00%",
+        "currency": "INR",
+        "calculation_method": "Entire qualifying spend after threshold"
+      }
+    ]
+  }
+}

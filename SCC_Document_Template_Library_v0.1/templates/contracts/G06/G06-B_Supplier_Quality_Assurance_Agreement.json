@@ -1,0 +1,278 @@
+{
+  "schema_version": "1.0",
+  "template_id": "G06-B",
+  "profile_id": "G06",
+  "variant_code": "B",
+  "category": "contract",
+  "title": "Supplier Quality Assurance Agreement",
+  "theme": "quality",
+  "intended_context": "Quality agreement with separate product and remedy schedules",
+  "fields": {
+    "f01": {
+      "data_key": "issuer_name",
+      "label": "Issuing organization",
+      "type": "text",
+      "optional": false
+    },
+    "f02": {
+      "data_key": "document_id",
+      "label": "Agreement / document no.",
+      "type": "text",
+      "optional": false
+    },
+    "f03": {
+      "data_key": "document_version",
+      "label": "Revision",
+      "type": "text",
+      "optional": false
+    },
+    "f04": {
+      "data_key": "parent_contract_id",
+      "label": "Parent / framework reference",
+      "type": "text",
+      "optional": true
+    },
+    "f05": {
+      "data_key": "issued_on",
+      "label": "Issue date",
+      "type": "text",
+      "optional": false
+    },
+    "f06": {
+      "data_key": "effective_from",
+      "label": "Effective from",
+      "type": "text",
+      "optional": false
+    },
+    "f07": {
+      "data_key": "effective_to",
+      "label": "Effective to",
+      "type": "text",
+      "optional": true
+    },
+    "f08": {
+      "data_key": "buyer_name",
+      "label": "Buyer / customer legal name",
+      "type": "text",
+      "optional": false
+    },
+    "f09": {
+      "data_key": "buyer_address",
+      "label": "Buyer / customer address",
+      "type": "text",
+      "optional": true
+    },
+    "f10": {
+      "data_key": "supplier_name",
+      "label": "Supplier legal name",
+      "type": "text",
+      "optional": false
+    },
+    "f11": {
+      "data_key": "supplier_address",
+      "label": "Supplier address",
+      "type": "text",
+      "optional": true
+    },
+    "f12": {
+      "data_key": "for_the_buyer_name",
+      "label": "For the buyer Name",
+      "type": "text",
+      "optional": true
+    },
+    "f13": {
+      "data_key": "for_the_buyer_designation",
+      "label": "For the buyer Position",
+      "type": "text",
+      "optional": true
+    },
+    "f14": {
+      "data_key": "for_the_buyer_date",
+      "label": "For the buyer Date",
+      "type": "text",
+      "optional": true
+    },
+    "f15": {
+      "data_key": "for_the_buyer_status",
+      "label": "For the buyer Decision / status",
+      "type": "text",
+      "optional": true
+    },
+    "f16": {
+      "data_key": "for_the_supplier_name",
+      "label": "For the supplier Name",
+      "type": "text",
+      "optional": true
+    },
+    "f17": {
+      "data_key": "for_the_supplier_designation",
+      "label": "For the supplier Position",
+      "type": "text",
+      "optional": true
+    },
+    "f18": {
+      "data_key": "for_the_supplier_date",
+      "label": "For the supplier Date",
+      "type": "text",
+      "optional": true
+    },
+    "f19": {
+      "data_key": "for_the_supplier_status",
+      "label": "For the supplier Decision / status",
+      "type": "text",
+      "optional": true
+    }
+  },
+  "sections": [
+    {
+      "token": "s01",
+      "data_key": "controlled_specification_and_certificates",
+      "heading": "1. Controlled specification and certificates",
+      "optional": true,
+      "kind": "contract_section",
+      "block_rule": "remove immediately preceding heading and marker paragraph if omitted; otherwise replace marker with styled paragraphs"
+    },
+    {
+      "token": "s02",
+      "data_key": "inspection_and_release",
+      "heading": "2. Inspection and release",
+      "optional": true,
+      "kind": "contract_section",
+      "block_rule": "remove immediately preceding heading and marker paragraph if omitted; otherwise replace marker with styled paragraphs"
+    },
+    {
+      "token": "s03",
+      "data_key": "deviations_and_acceptance",
+      "heading": "3. Deviations and acceptance",
+      "optional": true,
+      "kind": "contract_section",
+      "block_rule": "remove immediately preceding heading and marker paragraph if omitted; otherwise replace marker with styled paragraphs"
+    },
+    {
+      "token": "s04",
+      "data_key": "nonconformance_notification",
+      "heading": "4. Nonconformance notification",
+      "optional": true,
+      "kind": "contract_section",
+      "block_rule": "remove immediately preceding heading and marker paragraph if omitted; otherwise replace marker with styled paragraphs"
+    },
+    {
+      "token": "s05",
+      "data_key": "replacement_and_cost_allocation",
+      "heading": "5. Replacement and cost allocation",
+      "optional": true,
+      "kind": "contract_section",
+      "block_rule": "remove immediately preceding heading and marker paragraph if omitted; otherwise replace marker with styled paragraphs"
+    },
+    {
+      "token": "s06",
+      "data_key": "corrective_action_and_escalation",
+      "heading": "6. Corrective action and escalation",
+      "optional": true,
+      "kind": "contract_section",
+      "block_rule": "remove immediately preceding heading and marker paragraph if omitted; otherwise replace marker with styled paragraphs"
+    }
+  ],
+  "tables": [
+    {
+      "table_id": "t01",
+      "data_key": "schedule",
+      "heading": "Product quality requirements",
+      "columns": [
+        {
+          "token": "t01r01",
+          "field": "product_id",
+          "label": "Item / part"
+        },
+        {
+          "token": "t01r02",
+          "field": "revision",
+          "label": "Revision"
+        },
+        {
+          "token": "t01r03",
+          "field": "inspection_plan_id",
+          "label": "Inspection plan id"
+        },
+        {
+          "token": "t01r04",
+          "field": "certificate_type",
+          "label": "Certificate type"
+        }
+      ],
+      "optional": false,
+      "repeat_row_index": 1,
+      "repeat_header": true,
+      "rule": "clone prototype row per supplied record; replace each short token with column field; remove heading and table if optional and empty"
+    },
+    {
+      "table_id": "t02",
+      "data_key": "remedies",
+      "heading": "Remedy and evidence matrix",
+      "columns": [
+        {
+          "token": "t02r01",
+          "field": "defect_class",
+          "label": "Defect class"
+        },
+        {
+          "token": "t02r02",
+          "field": "remedy_type",
+          "label": "Remedy type"
+        },
+        {
+          "token": "t02r03",
+          "field": "trigger_event",
+          "label": "Trigger event"
+        },
+        {
+          "token": "t02r04",
+          "field": "due_days",
+          "label": "Due days"
+        },
+        {
+          "token": "t02r05",
+          "field": "evidence_required",
+          "label": "Evidence required"
+        }
+      ],
+      "optional": true,
+      "repeat_row_index": 1,
+      "repeat_header": true,
+      "rule": "clone prototype row per supplied record; replace each short token with column field; remove heading and table if optional and empty"
+    }
+  ],
+  "maturity": "layout_ready_content_not_bound",
+  "variant_name": "Inspection and corrective action annexes",
+  "knowledge_profile_id": "G06",
+  "candidate_family_ids": [
+    "GD05",
+    "GD06",
+    "GD07",
+    "GD08",
+    "GD09",
+    "GD10",
+    "EX01"
+  ],
+  "refined_variant_ids": [
+    "GD05-V01",
+    "GD05-V02",
+    "GD05-V03",
+    "GD06-V01",
+    "GD06-V02",
+    "GD07-V01",
+    "GD07-V02",
+    "GD08-V01",
+    "GD08-V02"
+  ],
+  "structure_focus_variant_ids": [
+    "GD05-V01",
+    "GD06-V01",
+    "GD07-V01",
+    "GD08-V01"
+  ],
+  "selection_note": "Document-level candidates/focus are advisory, not allowed-combination rules. The engine selects explicit compatible clauses, binds and routes them to sections. Focus does not authorize unverified variants.",
+  "source_profile_status": "pilot_content_specified",
+  "path": "templates/contracts/G06/G06-B_Supplier_Quality_Assurance_Agreement.docx",
+  "sha256": "c3ddf4a86cb35e381f03853ec2287611e224e8e0bf5ec7d4bab007a8aa99c981"
+}

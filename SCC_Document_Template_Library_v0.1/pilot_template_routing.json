@@ -1,0 +1,167 @@
+{
+  "status": "proposed, structurally checked",
+  "scope": "Explicit routing of the selected pilot clause instances only. This is not business applicability logic, nor a full assembly of all contract content. Schedule field bindings and cross-document rules remain engine work.",
+  "routes": [
+    {
+      "pack_id": "PK-GOODS",
+      "document_id": "G-MSA",
+      "template_id": "G01-C",
+      "clause_routes": []
+    },
+    {
+      "pack_id": "PK-GOODS",
+      "document_id": "G-QAA",
+      "template_id": "G06-B",
+      "clause_routes": [
+        {
+          "clause_instance_id": "PK-GOODS-CL03",
+          "variant_id": "GD05-V01",
+          "section_key": "inspection_and_release"
+        },
+        {
+          "clause_instance_id": "PK-GOODS-CL04",
+          "variant_id": "GD06-V01",
+          "section_key": "nonconformance_notification"
+        },
+        {
+          "clause_instance_id": "PK-GOODS-CL05",
+          "variant_id": "GD07-V01",
+          "section_key": "replacement_and_cost_allocation"
+        },
+        {
+          "clause_instance_id": "PK-GOODS-CL06",
+          "variant_id": "GD08-V01",
+          "section_key": "controlled_specification_and_certificates"
+        }
+      ]
+    },
+    {
+      "pack_id": "PK-GOODS",
+      "document_id": "G-PRICE",
+      "template_id": "C01-B",
+      "clause_routes": [
+        {
+          "clause_instance_id": "PK-GOODS-CL01",
+          "variant_id": "GD01-V01",
+          "section_key": "price_applicability_event"
+        }
+      ]
+    },
+    {
+      "pack_id": "PK-GOODS",
+      "document_id": "G-AMEND",
+      "template_id": "L01-B",
+      "clause_routes": [
+        {
+          "clause_instance_id": "PK-GOODS-CL02",
+          "variant_id": "RC07-V01",
+          "section_key": "scope_of_revised_rows"
+        }
+      ]
+    },
+    {
+      "pack_id": "PK-GOODS",
+      "document_id": "G-REBATE",
+      "template_id": "C03-B",
+      "clause_routes": [
+        {
+          "clause_instance_id": "PK-GOODS-CL07",
+          "variant_id": "RC01-V01",
+          "section_key": "threshold_and_rate"
+        },
+        {
+          "clause_instance_id": "PK-GOODS-CL08",
+          "variant_id": "RC02-V01",
+          "section_key": "credit_settlement_and_exceptions"
+        },
+        {
+          "clause_instance_id": "PK-GOODS-CL09",
+          "variant_id": "RC10-V01",
+          "section_key": "credit_settlement_and_exceptions"
+        }
+      ]
+    },
+    {
+      "pack_id": "PK-SERVICE",
+      "document_id": "S-MSA",
+      "template_id": "S01-B",
+      "clause_routes": []
+    },
+    {
+      "pack_id": "PK-SERVICE",
+      "document_id": "S-SOW",
+      "template_id": "S02-B",
+      "clause_routes": [
+        {
+          "clause_instance_id": "PK-SERVICE-CL03",
+          "variant_id": "SV07-V01",
+          "section_key": "coverage_shifts_and_qualifications"
+        }
+      ]
+    },
+    {
+      "pack_id": "PK-SERVICE",
+      "document_id": "S-NCAMC",
+      "template_id": "S05-B",
+      "clause_routes": [
+        {
+          "clause_instance_id": "PK-SERVICE-CL02",
+          "variant_id": "SV02-V01",
+          "section_key": "labor_hours_and_eligibility"
+        }
+      ]
+    },
+    {
+      "pack_id": "PK-SERVICE",
+      "document_id": "S-RATE",
+      "template_id": "C02-B",
+      "clause_routes": [
+        {
+          "clause_instance_id": "PK-SERVICE-CL01",
+          "variant_id": "SV01-V01",
+          "section_key": "rate_applicability_and_unit"
+        }
+      ]
+    },
+    {
+      "pack_id": "PK-SERVICE",
+      "document_id": "S-SLA",
+      "template_id": "S03-B",
+      "clause_routes": [
+        {
+          "clause_instance_id": "PK-SERVICE-CL04",
+          "variant_id": "SV06-V01",
+          "section_key": "availability_metric_definition"
+        }
+      ]
+    },
+    {
+      "pack_id": "PK-EQUIPMENT",
+      "document_id": "W-PURCHASE",
+      "template_id": "G05-B",
+      "clause_routes": []
+    },
+    {
+      "pack_id": "PK-EQUIPMENT",
+      "document_id": "W-WARRANTY",
+      "template_id": "C05-B",
+      "clause_routes": [
+        {
+          "clause_instance_id": "PK-EQUIPMENT-CL01",
+          "variant_id": "RC03-V01",
+          "section_key": "asset_coverage_and_start_event"
+        },
+        {
+          "clause_instance_id": "PK-EQUIPMENT-CL02",
+          "variant_id": "RC04-V01",
+          "section_key": "repair_replacement_or_settlement"
+        },
+        {
+          "clause_instance_id": "PK-EQUIPMENT-CL03",
+          "variant_id": "RC10-V01",
+          "section_key": "repair_replacement_or_settlement"
+        }
+      ]
+    }
+  ]
+}

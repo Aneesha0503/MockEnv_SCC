@@ -1,0 +1,6 @@
+# SERVICE EXCEPTION APPROVAL
+$title | $date
+Work order: $work_order_id
+Authorized hours: $approved_hours
+Approval evidence: $entry_lines
+The following substitute/offsite entries were authorized based on the described work evidence.

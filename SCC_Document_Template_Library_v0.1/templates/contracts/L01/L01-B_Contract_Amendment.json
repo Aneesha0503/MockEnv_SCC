@@ -1,0 +1,209 @@
+{
+  "schema_version": "1.0",
+  "template_id": "L01-B",
+  "profile_id": "L01",
+  "variant_code": "B",
+  "category": "contract",
+  "title": "Contract Amendment",
+  "theme": "letter",
+  "intended_context": "Prospective schedule-specific change; retrospective changes require explicit compatible variant",
+  "fields": {
+    "f01": {
+      "data_key": "issuer_name",
+      "label": "Issuing organization",
+      "type": "text",
+      "optional": false
+    },
+    "f02": {
+      "data_key": "document_id",
+      "label": "Amendment no.",
+      "type": "text",
+      "optional": false
+    },
+    "f03": {
+      "data_key": "parent_contract_id",
+      "label": "Agreement reference",
+      "type": "text",
+      "optional": false
+    },
+    "f04": {
+      "data_key": "issued_on",
+      "label": "Issued on",
+      "type": "text",
+      "optional": false
+    },
+    "f05": {
+      "data_key": "effective_from",
+      "label": "Effective date",
+      "type": "text",
+      "optional": false
+    },
+    "f06": {
+      "data_key": "buyer_name",
+      "label": "Buyer / customer legal name",
+      "type": "text",
+      "optional": false
+    },
+    "f07": {
+      "data_key": "buyer_address",
+      "label": "Buyer / customer address",
+      "type": "text",
+      "optional": true
+    },
+    "f08": {
+      "data_key": "supplier_name",
+      "label": "Supplier legal name",
+      "type": "text",
+      "optional": false
+    },
+    "f09": {
+      "data_key": "supplier_address",
+      "label": "Supplier address",
+      "type": "text",
+      "optional": true
+    },
+    "f10": {
+      "data_key": "for_the_buyer_name",
+      "label": "For the buyer Name",
+      "type": "text",
+      "optional": true
+    },
+    "f11": {
+      "data_key": "for_the_buyer_designation",
+      "label": "For the buyer Position",
+      "type": "text",
+      "optional": true
+    },
+    "f12": {
+      "data_key": "for_the_buyer_date",
+      "label": "For the buyer Date",
+      "type": "text",
+      "optional": true
+    },
+    "f13": {
+      "data_key": "for_the_buyer_status",
+      "label": "For the buyer Decision / status",
+      "type": "text",
+      "optional": true
+    },
+    "f14": {
+      "data_key": "for_the_supplier_name",
+      "label": "For the supplier Name",
+      "type": "text",
+      "optional": true
+    },
+    "f15": {
+      "data_key": "for_the_supplier_designation",
+      "label": "For the supplier Position",
+      "type": "text",
+      "optional": true
+    },
+    "f16": {
+      "data_key": "for_the_supplier_date",
+      "label": "For the supplier Date",
+      "type": "text",
+      "optional": true
+    },
+    "f17": {
+      "data_key": "for_the_supplier_status",
+      "label": "For the supplier Decision / status",
+      "type": "text",
+      "optional": true
+    }
+  },
+  "sections": [
+    {
+      "token": "s01",
+      "data_key": "background_and_referenced_instrument",
+      "heading": "1. Background and referenced instrument",
+      "optional": true,
+      "kind": "contract_section",
+      "block_rule": "remove immediately preceding heading and marker paragraph if omitted; otherwise replace marker with styled paragraphs"
+    },
+    {
+      "token": "s02",
+      "data_key": "scope_of_revised_rows",
+      "heading": "2. Scope of revised rows",
+      "optional": true,
+      "kind": "contract_section",
+      "block_rule": "remove immediately preceding heading and marker paragraph if omitted; otherwise replace marker with styled paragraphs"
+    },
+    {
+      "token": "s03",
+      "data_key": "effective_event_and_approval",
+      "heading": "3. Effective event and approval",
+      "optional": true,
+      "kind": "contract_section",
+      "block_rule": "remove immediately preceding heading and marker paragraph if omitted; otherwise replace marker with styled paragraphs"
+    },
+    {
+      "token": "s04",
+      "data_key": "unchanged_terms_and_exceptions",
+      "heading": "4. Unchanged terms and exceptions",
+      "optional": true,
+      "kind": "contract_section",
+      "block_rule": "remove immediately preceding heading and marker paragraph if omitted; otherwise replace marker with styled paragraphs"
+    }
+  ],
+  "tables": [
+    {
+      "table_id": "t01",
+      "data_key": "schedule",
+      "heading": "Authorized schedule replacement",
+      "columns": [
+        {
+          "token": "t01r01",
+          "field": "row_ref",
+          "label": "Row ref"
+        },
+        {
+          "token": "t01r02",
+          "field": "scope_id",
+          "label": "Scope id"
+        },
+        {
+          "token": "t01r03",
+          "field": "prior_value",
+          "label": "Prior value"
+        },
+        {
+          "token": "t01r04",
+          "field": "new_value",
+          "label": "New value"
+        },
+        {
+          "token": "t01r05",
+          "field": "applicability_event",
+          "label": "Applicability event"
+        },
+        {
+          "token": "t01r06",
+          "field": "effective_from",
+          "label": "Effective from"
+        }
+      ],
+      "optional": false,
+      "repeat_row_index": 1,
+      "repeat_header": true,
+      "rule": "clone prototype row per supplied record; replace each short token with column field; remove heading and table if optional and empty"
+    }
+  ],
+  "maturity": "layout_ready_content_not_bound",
+  "variant_name": "Schedule revision letter",
+  "knowledge_profile_id": "L01",
+  "candidate_family_ids": [
+    "RC07"
+  ],
+  "refined_variant_ids": [
+    "RC07-V01",
+    "RC07-V02"
+  ],
+  "structure_focus_variant_ids": [
+    "RC07-V01",
+    "RC07-V02"
+  ],
+  "selection_note": "Document-level candidates/focus are advisory, not allowed-combination rules. The engine selects explicit compatible clauses, binds and routes them to sections. Focus does not authorize unverified variants.",
+  "source_profile_status": "pilot_content_specified",
+  "path": "templates/contracts/L01/L01-B_Contract_Amendment.docx",
+  "sha256": "a651b23efdd6f0e43eb0112b018e18414609bd062e4ee6c254946b112c134781"
+}

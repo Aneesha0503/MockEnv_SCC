@@ -1,0 +1,14 @@
+{
+  "enterprise_name": "Kaveri Auto Works",
+  "profile": "FICTIONAL_AUTOMOTIVE",
+  "seed": 7262026,
+  "business_start": "2026-12-20T09:00:00Z",
+  "currency": "INR",
+  "history_start": "2025-01-01",
+  "history_end": "2026-12-19",
+  "enabled_fixtures": ["G01", "G02_G03", "S01_S02", "R01_R03"],
+  "goods": {"contract_unit_price": "2400.00", "stale_unit_price": "2500.00", "ordered_quantity": "1000", "accepted_initial": "950", "replacement_due_days": 10},
+  "services": {"hourly_rate": "500.00", "billed_hours": "880", "initial_supported_hours": "848"},
+  "rebate": {"rate": "0.02", "eligible_period_from": "2025-01-01", "eligible_period_to": "2026-01-01", "eligible_paid_spend": "25000000.00", "already_applied_credit": "300000.00"},
+  "event_rules": [{"key": "invoice-email", "event_type": "INVOICE_CREATED", "condition": {"submission_channel": "EMAIL"}, "action": "GENERATE_INVOICE_EMAIL", "template_key": "invoice_email", "delay_minutes": 10, "enabled": true}]
+}

@@ -1,0 +1,219 @@
+{
+  "pack_id": "PK-SERVICE-KAW",
+  "pack_type": "SERVICE",
+  "currency": "INR",
+  "timezone": "Asia/Kolkata",
+  "issuer_name": "Kaveri Auto Works Private Limited",
+  "buyer": {
+    "party_id": "KAW-BUY-01",
+    "legal_name": "Kaveri Auto Works Private Limited",
+    "address": "Plot 14, Industrial Estate, Hosur, Tamil Nadu 635126, India"
+  },
+  "supplier": {
+    "party_id": "SUP-VANGUARD-02",
+    "legal_name": "Vanguard Industrial Maintenance Services LLP",
+    "address": "88 Peenya Industrial Area, Bengaluru, Karnataka 560058, India"
+  },
+  "buyer_signatory": {
+    "name": "Suresh Menon",
+    "designation": "Head of Plant Engineering",
+    "decision_date": "2026-01-01",
+    "status": "Approved"
+  },
+  "supplier_signatory": {
+    "name": "Ananya Deshmukh",
+    "designation": "Managing Partner",
+    "decision_date": "2026-01-01",
+    "status": "Approved"
+  },
+  "sites": [
+    {"site_id": "PLANT-A", "name": "Hosur Central Assembly Plant"}
+  ],
+  "equipment_assets": [
+    {"asset_id": "CNC-LINE-01", "model": "VMC-850", "serial_number": "VMC850-24-011", "site_id": "PLANT-A"}
+  ],
+  "term": {
+    "effective_from": "2026-01-01",
+    "effective_to_exclusive": "2027-01-01"
+  },
+  "documents": [
+    {
+      "doc_id": "S-MSA",
+      "profile_id": "S01",
+      "template_id": "S01-B",
+      "revision": "1.0",
+      "parent_doc_id": null,
+      "approval_status": "Approved",
+      "issued_on": "2026-01-01",
+      "effective_from": "2026-01-01",
+      "effective_to_exclusive": "2027-01-01",
+      "clauses": []
+    },
+    {
+      "doc_id": "S-SOW",
+      "profile_id": "S02",
+      "template_id": "S02-B",
+      "revision": "1.0",
+      "parent_doc_id": "S-MSA",
+      "approval_status": "Approved",
+      "issued_on": "2026-01-01",
+      "effective_from": "2026-01-01",
+      "effective_to_exclusive": "2027-01-01",
+      "clauses": [
+        {
+          "clause_instance_id": "PK-SERVICE-CL03",
+          "variant_id": "SV07-V01",
+          "scope": "PLANT-A SHIFT-A covered dates",
+          "parameters": {"role_code": "TECH", "shift_id": "SHIFT-A", "minimum_count": 2}
+        }
+      ]
+    },
+    {
+      "doc_id": "S-NCAMC",
+      "profile_id": "S05",
+      "template_id": "S05-B",
+      "revision": "1.0",
+      "parent_doc_id": "S-MSA",
+      "approval_status": "Approved",
+      "issued_on": "2026-01-01",
+      "effective_from": "2026-01-01",
+      "effective_to_exclusive": "2027-01-01",
+      "clauses": [
+        {
+          "clause_instance_id": "PK-SERVICE-CL02",
+          "variant_id": "SV02-V01",
+          "scope": "CNC-LINE-01 authorized maintenance work",
+          "parameters": {
+            "rounding_policy": "exact net approved minutes divided by 60; monetary totals rounded once to INR paise"
+          }
+        }
+      ]
+    },
+    {
+      "doc_id": "S-RATE",
+      "profile_id": "C02",
+      "template_id": "C02-B",
+      "revision": "1.0",
+      "parent_doc_id": "S-NCAMC",
+      "approval_status": "Approved",
+      "issued_on": "2026-01-01",
+      "effective_from": "2026-01-01",
+      "effective_to_exclusive": "2027-01-01",
+      "clauses": [
+        {
+          "clause_instance_id": "PK-SERVICE-CL01",
+          "variant_id": "SV01-V01",
+          "scope": "CNC-LINE-01 hourly TECH and ENG roles",
+          "parameters": {"rate_card_id": "RATE-MNT", "currency": "INR"}
+        }
+      ]
+    },
+    {
+      "doc_id": "S-SLA",
+      "profile_id": "S03",
+      "template_id": "S03-B",
+      "revision": "1.0",
+      "parent_doc_id": "S-NCAMC",
+      "approval_status": "Approved",
+      "issued_on": "2026-01-01",
+      "effective_from": "2026-01-01",
+      "effective_to_exclusive": "2027-01-01",
+      "clauses": [
+        {
+          "clause_instance_id": "PK-SERVICE-CL04",
+          "variant_id": "SV06-V01",
+          "scope": "CNC-LINE-01 monthly",
+          "parameters": {"target_pct": "98.00", "calendar_id": "CAL-CNC-A"}
+        }
+      ]
+    }
+  ],
+  "schedules": {
+    "billing": {"model": "TIME_AND_MATERIALS"},
+    "sow_summary": [
+      {
+        "sow_id": "S-SOW",
+        "service_category": "CNC Maintenance",
+        "pricing_model": "TIME_AND_MATERIALS",
+        "site_id": "PLANT-A",
+        "rate_card_id": "RATE-MNT"
+      }
+    ],
+    "service_approvals": [
+      {
+        "activity_code": "MAINT-PM",
+        "approval_role": "Plant Maintenance Manager",
+        "evidence_type": "Signed Service Report and Approved Timesheet"
+      },
+      {
+        "activity_code": "MAINT-BD",
+        "approval_role": "Shift Engineering Lead",
+        "evidence_type": "Breakdown Ticket, Service Report, and Approved Timesheet"
+      }
+    ],
+    "staffing": [
+      {
+        "site_id": "PLANT-A",
+        "role_code": "TECH",
+        "shift_id": "SHIFT-A",
+        "minimum_count": "2",
+        "qualification_type": "Certified CNC Mechanical/Electrical Technician"
+      }
+    ],
+    "deliverables": [
+      {
+        "deliverable_id": "DEL-PM-M",
+        "activity_code": "MAINT-PM",
+        "frequency": "Monthly",
+        "acceptance_criteria": "Checklist 100% signed and verified by Plant Engineering"
+      }
+    ],
+    "service_rates": [
+      {
+        "rate_id": "RT-TECH",
+        "role_code": "TECH",
+        "activity_code": "MAINT",
+        "from": "2026-01-01",
+        "to_exclusive": "2027-01-01",
+        "rate": "500.00",
+        "currency": "INR",
+        "uom": "HOUR"
+      },
+      {
+        "rate_id": "RT-ENG",
+        "role_code": "ENG",
+        "activity_code": "DIAG",
+        "from": "2026-01-01",
+        "to_exclusive": "2027-01-01",
+        "rate": "850.00",
+        "currency": "INR",
+        "uom": "HOUR"
+      }
+    ],
+    "service_extras": [
+      {
+        "cost_category": "Replacement Spare Parts",
+        "approval_required": "Separate Purchase Order",
+        "evidence_required": "Authorized PO, GRN, and OEM invoice"
+      }
+    ],
+    "sla": {
+      "timezone": "Asia/Kolkata",
+      "calendar_id": "CAL-CNC-A",
+      "operating_windows": "Monday–Friday 08:00–18:00 local time excluding approved plant holidays",
+      "target_pct": "98.00",
+      "metrics": [
+        {
+          "asset_id": "CNC-LINE-01",
+          "metric_id": "AVAIL-M",
+          "target": "98.00",
+          "unit": "PCT",
+          "period": "Monthly",
+          "calendar_id": "CAL-CNC-A",
+          "measurement_source": "CMMS Downtime & Breakdown Logs"
+        }
+      ],
+      "credit_bands": []
+    }
+  }
+}

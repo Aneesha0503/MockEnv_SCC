@@ -1,0 +1,272 @@
+{
+  "schema_version": "1.0",
+  "template_id": "S04-B",
+  "profile_id": "S04",
+  "variant_code": "B",
+  "category": "contract",
+  "title": "Comprehensive Maintenance Contract",
+  "theme": "corporate",
+  "intended_context": "Comprehensive asset coverage configuration",
+  "fields": {
+    "f01": {
+      "data_key": "issuer_name",
+      "label": "Issuing organization",
+      "type": "text",
+      "optional": false
+    },
+    "f02": {
+      "data_key": "document_id",
+      "label": "Agreement / document no.",
+      "type": "text",
+      "optional": false
+    },
+    "f03": {
+      "data_key": "document_version",
+      "label": "Revision",
+      "type": "text",
+      "optional": false
+    },
+    "f04": {
+      "data_key": "parent_contract_id",
+      "label": "Parent / framework reference",
+      "type": "text",
+      "optional": true
+    },
+    "f05": {
+      "data_key": "issued_on",
+      "label": "Issue date",
+      "type": "text",
+      "optional": false
+    },
+    "f06": {
+      "data_key": "effective_from",
+      "label": "Effective from",
+      "type": "text",
+      "optional": false
+    },
+    "f07": {
+      "data_key": "effective_to",
+      "label": "Effective to",
+      "type": "text",
+      "optional": true
+    },
+    "f08": {
+      "data_key": "buyer_name",
+      "label": "Buyer / customer legal name",
+      "type": "text",
+      "optional": false
+    },
+    "f09": {
+      "data_key": "buyer_address",
+      "label": "Buyer / customer address",
+      "type": "text",
+      "optional": true
+    },
+    "f10": {
+      "data_key": "supplier_name",
+      "label": "Supplier legal name",
+      "type": "text",
+      "optional": false
+    },
+    "f11": {
+      "data_key": "supplier_address",
+      "label": "Supplier address",
+      "type": "text",
+      "optional": true
+    },
+    "f12": {
+      "data_key": "for_the_buyer_name",
+      "label": "For the buyer Name",
+      "type": "text",
+      "optional": true
+    },
+    "f13": {
+      "data_key": "for_the_buyer_designation",
+      "label": "For the buyer Position",
+      "type": "text",
+      "optional": true
+    },
+    "f14": {
+      "data_key": "for_the_buyer_date",
+      "label": "For the buyer Date",
+      "type": "text",
+      "optional": true
+    },
+    "f15": {
+      "data_key": "for_the_buyer_status",
+      "label": "For the buyer Decision / status",
+      "type": "text",
+      "optional": true
+    },
+    "f16": {
+      "data_key": "for_the_supplier_name",
+      "label": "For the supplier Name",
+      "type": "text",
+      "optional": true
+    },
+    "f17": {
+      "data_key": "for_the_supplier_designation",
+      "label": "For the supplier Position",
+      "type": "text",
+      "optional": true
+    },
+    "f18": {
+      "data_key": "for_the_supplier_date",
+      "label": "For the supplier Date",
+      "type": "text",
+      "optional": true
+    },
+    "f19": {
+      "data_key": "for_the_supplier_status",
+      "label": "For the supplier Decision / status",
+      "type": "text",
+      "optional": true
+    }
+  },
+  "sections": [
+    {
+      "token": "s01",
+      "data_key": "service_coverage_and_term",
+      "heading": "1. Service coverage and term",
+      "optional": true,
+      "kind": "contract_section",
+      "block_rule": "remove immediately preceding heading and marker paragraph if omitted; otherwise replace marker with styled paragraphs"
+    },
+    {
+      "token": "s02",
+      "data_key": "preventive_maintenance",
+      "heading": "2. Preventive maintenance",
+      "optional": true,
+      "kind": "contract_section",
+      "block_rule": "remove immediately preceding heading and marker paragraph if omitted; otherwise replace marker with styled paragraphs"
+    },
+    {
+      "token": "s03",
+      "data_key": "breakdown_restoration",
+      "heading": "3. Breakdown restoration",
+      "optional": true,
+      "kind": "contract_section",
+      "block_rule": "remove immediately preceding heading and marker paragraph if omitted; otherwise replace marker with styled paragraphs"
+    },
+    {
+      "token": "s04",
+      "data_key": "labor_and_spare_parts_inclusion",
+      "heading": "4. Labor and spare-parts inclusion",
+      "optional": true,
+      "kind": "contract_section",
+      "block_rule": "remove immediately preceding heading and marker paragraph if omitted; otherwise replace marker with styled paragraphs"
+    },
+    {
+      "token": "s05",
+      "data_key": "evidence_and_acceptance",
+      "heading": "5. Evidence and acceptance",
+      "optional": true,
+      "kind": "contract_section",
+      "block_rule": "remove immediately preceding heading and marker paragraph if omitted; otherwise replace marker with styled paragraphs"
+    },
+    {
+      "token": "s06",
+      "data_key": "fixed_fee_and_exclusions",
+      "heading": "6. Fixed fee and exclusions",
+      "optional": true,
+      "kind": "contract_section",
+      "block_rule": "remove immediately preceding heading and marker paragraph if omitted; otherwise replace marker with styled paragraphs"
+    }
+  ],
+  "tables": [
+    {
+      "table_id": "t01",
+      "data_key": "schedule",
+      "heading": "Covered asset register",
+      "columns": [
+        {
+          "token": "t01r01",
+          "field": "asset_id",
+          "label": "Asset id"
+        },
+        {
+          "token": "t01r02",
+          "field": "site_id",
+          "label": "Site"
+        },
+        {
+          "token": "t01r03",
+          "field": "pm_interval",
+          "label": "Pm interval"
+        },
+        {
+          "token": "t01r04",
+          "field": "service_scope",
+          "label": "Service scope"
+        },
+        {
+          "token": "t01r05",
+          "field": "annual_fee",
+          "label": "Annual fee"
+        },
+        {
+          "token": "t01r06",
+          "field": "currency",
+          "label": "Currency"
+        }
+      ],
+      "optional": false,
+      "repeat_row_index": 1,
+      "repeat_header": true,
+      "rule": "clone prototype row per supplied record; replace each short token with column field; remove heading and table if optional and empty"
+    },
+    {
+      "table_id": "t02",
+      "data_key": "parts",
+      "heading": "Parts coverage matrix",
+      "columns": [
+        {
+          "token": "t02r01",
+          "field": "asset_class",
+          "label": "Asset class"
+        },
+        {
+          "token": "t02r02",
+          "field": "part_category",
+          "label": "Part category"
+        },
+        {
+          "token": "t02r03",
+          "field": "coverage_status",
+          "label": "Coverage status"
+        },
+        {
+          "token": "t02r04",
+          "field": "evidence_required",
+          "label": "Evidence required"
+        }
+      ],
+      "optional": false,
+      "repeat_row_index": 1,
+      "repeat_header": true,
+      "rule": "clone prototype row per supplied record; replace each short token with column field; remove heading and table if optional and empty"
+    }
+  ],
+  "maturity": "layout_ready_content_not_bound",
+  "variant_name": "Asset coverage and exclusions matrix",
+  "knowledge_profile_id": "S04",
+  "candidate_family_ids": [
+    "SV03",
+    "SV04",
+    "SV05",
+    "SV06",
+    "SV08",
+    "SV09",
+    "RC04"
+  ],
+  "refined_variant_ids": [
+    "SV06-V01",
+    "SV06-V02",
+    "RC04-V01"
+  ],
+  "structure_focus_variant_ids": [],
+  "selection_note": "Document-level candidates/focus are advisory, not allowed-combination rules. The engine selects explicit compatible clauses, binds and routes them to sections. Focus does not authorize unverified variants.",
+  "source_profile_status": "candidate_template_not_pilot_validated",
+  "path": "templates/contracts/S04/S04-B_Comprehensive_Maintenance_Contract.docx",
+  "sha256": "ffe8b9dba8a35521e34af5d66a78bd129f66d3c198ff97fd817c17822fafa7cd"
+}

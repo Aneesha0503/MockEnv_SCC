@@ -1,0 +1,6 @@
+# SUPPLIER REJECTION AND REPLACEMENT NOTICE
+$title | $date
+Request: $request_id | Original receipt: $receipt_id
+Replace quantity: $quantity | Reason: $reason
+Requested completion date: $due_on
+Please reference this notice when supplying replacements; new goods require acceptance.

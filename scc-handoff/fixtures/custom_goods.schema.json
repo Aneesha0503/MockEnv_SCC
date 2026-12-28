@@ -1,0 +1,22 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"Stage 05 Custom goods preset",
+  "type":"object","additionalProperties":false,
+  "required":["mode","plant_id","supplier_id","quantity","accepted_quantity","contract_price","po_price","invoice_price","replacement_days","business_start","seed","email_enabled","email_delay_minutes"],
+  "properties":{
+    "mode":{"const":"CUSTOM_GOODS"},
+    "plant_id":{"enum":["PL-01","PL-02"]},
+    "supplier_id":{"const":"SUP-001"},
+    "quantity":{"type":"integer","minimum":1,"maximum":100000},
+    "accepted_quantity":{"type":"integer","minimum":0,"maximum":100000},
+    "contract_price":{"$ref":"#/$defs/price"},
+    "po_price":{"$ref":"#/$defs/price"},
+    "invoice_price":{"$ref":"#/$defs/price"},
+    "replacement_days":{"type":"integer","minimum":1,"maximum":90},
+    "business_start":{"type":"string","format":"date-time"},
+    "seed":{"type":"integer","minimum":0,"maximum":2147483647},
+    "email_enabled":{"type":"boolean"},
+    "email_delay_minutes":{"type":"integer","minimum":0,"maximum":1440}
+  },
+  "$defs":{"price":{"type":"string","pattern":"^[0-9]{1,7}(\\.[0-9]{1,4})?$"}}
+}

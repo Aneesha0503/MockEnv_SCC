@@ -1,0 +1,17 @@
+# AMENDMENT — COMPONENT PRICE UPDATE
+Synthetic agreement — for testing only
+Agreement: $contract_id | New version: $version_id | Executed: $date
+Buyer: $buyer | Supplier: $supplier
+Applies $effective_from through $effective_to (end exclusive).
+
+## 1. Prior version and amended provision
+This amendment supersedes the price provision of version $prior_version for the material listed below. Orders issued before the effective date retain their previously applicable pricing; orders issued on or after that date use the revised rate.
+## Schedule A — Revised price
+Item: $item_id
+Unit of measure: $uom
+Previous unit price: INR $prior_price
+Revised unit price: INR $unit_price
+## 2. Continuing conditions
+All other provisions continue unless expressly changed by this amendment. Replacement deadline: $replacement_days calendar days after valid notice. Payment term: $payment_days days subject to $payment_eligibility. Delivery target: $delivery_target. The original agreement remains available for inspection.
+## 3. Execution
+Synthetic authorization by both parties; not a legally operative agreement.

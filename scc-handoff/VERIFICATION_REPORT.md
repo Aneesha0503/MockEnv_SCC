@@ -1,0 +1,10 @@
+# Handoff authoring verification (not application acceptance)
+Executed in the artifact authoring environment:
+- python fixtures/build_fixtures.py: generated 386 source/private input rows, 55 document recipes, 8 scheduled business event definitions.
+- python verification/check_fixtures.py: PASS canonical JSON Schema; static SQL/fixture column mapping and FK targets; arithmetic of G01, G02/G03, S01/S02, R01/R03 and template target links. 41 staged tables total: 27 in Stage 01 (includes control metadata and email/replacement structure), 8 in Stage 03, 4 in Stage 04, 2 optional in Stage 06. This is not the prior 88-table catalog.
+- python verification/render_reference.py --out /tmp/scc-reference-render: rendered all 55 PDFs successfully. Sample PDFs included. Extracted text from amendment confirms executed/effective dates, revised INR 2400 vs prior 2500, continuing terms.
+- Direct reference renderer check: repeated render of same template/params yielded identical PDF bytes with deterministic metadata; EML attachment bytes round-trip matched exact example invoice PDF.
+- python verification/validate_config.py: valid default accepted; tests manually invoked valid and invalid canonical/custom configs including invalid accepted quantity; PASS.
+- Python syntax compilation for reference scripts and fixture compiler: PASS.
+
+Not executed: real PostgreSQL migrations, DB constraints under runtime transactions, FastAPI/React app, live API smoke script, actual browser flows, concurrency/restarts. PostgreSQL server/client and Docker were not available in artifact environment. No claim of completed implementation or verified live system. DDL parser only checks field/FK mapping, not SQL grammar execution. The coding agent must implement and execute per ROADMAP and TEST_MATRIX. Any defect found in SQL or fixtures should be corrected narrowly, with documented rationale and updated test results. The reference generator uses deterministic illustrative fixtures; user-configurable custom generation is Stage 05, not already implemented.

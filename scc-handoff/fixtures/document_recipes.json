@@ -1,0 +1,1502 @@
+[
+  {
+    "stage": 1,
+    "id": "DOC-CV-001",
+    "logical_key": "DOC-CV-001",
+    "version_no": 1,
+    "template_key": "supply",
+    "issued_on": "2025-12-20",
+    "title": "Brake Component Supply Agreement",
+    "targets": [
+      {
+        "target_kind": "CONTRACT_VERSION",
+        "target_id": "CV-001"
+      }
+    ],
+    "params": {
+      "title": "Brake Component Supply Agreement",
+      "date": "2025-12-20",
+      "contract_id": "CON-001",
+      "version_id": "CV-001",
+      "buyer": "Kaveri Auto Works",
+      "supplier": "Apex Braking Components",
+      "effective_from": "2026-01-01",
+      "effective_to": "2026-12-01",
+      "item_id": "MAT-001",
+      "unit_price": "2500.00",
+      "uom": "EA",
+      "replacement_days": 10,
+      "delivery_target": "98%",
+      "payment_eligibility": "accepted quantities only",
+      "payment_days": 30
+    }
+  },
+  {
+    "stage": 1,
+    "id": "DOC-CV-002",
+    "logical_key": "DOC-CV-002",
+    "version_no": 1,
+    "template_key": "amendment",
+    "issued_on": "2026-11-25",
+    "title": "Brake Component Supply Agreement",
+    "targets": [
+      {
+        "target_kind": "CONTRACT_VERSION",
+        "target_id": "CV-002"
+      }
+    ],
+    "params": {
+      "title": "Brake Component Supply Agreement",
+      "date": "2026-11-25",
+      "contract_id": "CON-001",
+      "version_id": "CV-002",
+      "buyer": "Kaveri Auto Works",
+      "supplier": "Apex Braking Components",
+      "effective_from": "2026-12-01",
+      "effective_to": "2027-01-01",
+      "item_id": "MAT-001",
+      "unit_price": "2400.00",
+      "uom": "EA",
+      "prior_price": "2500.00",
+      "prior_version": "CV-001",
+      "replacement_days": 10,
+      "delivery_target": "98%",
+      "payment_eligibility": "accepted quantities only",
+      "payment_days": 30
+    }
+  },
+  {
+    "stage": 1,
+    "id": "DOC-PO-1001",
+    "logical_key": "DOC-PO-1001",
+    "version_no": 1,
+    "template_key": "purchase_order",
+    "issued_on": "2026-12-03",
+    "title": "Purchase Order PO-1001",
+    "targets": [
+      {
+        "target_kind": "PO",
+        "target_id": "PO-1001"
+      }
+    ],
+    "params": {
+      "title": "Purchase Order PO-1001",
+      "date": "2026-12-03",
+      "po_id": "PO-1001",
+      "supplier_id": "SUP-001",
+      "version_id": "CV-001",
+      "item_id": "MAT-001",
+      "quantity": "1000",
+      "uom": "EA",
+      "unit_price": "2500.00",
+      "due_on": "2026-12-10"
+    }
+  },
+  {
+    "stage": 1,
+    "id": "DOC-QI-GR-1001",
+    "logical_key": "DOC-QI-GR-1001",
+    "version_no": 1,
+    "template_key": "inspection",
+    "issued_on": "2026-12-10",
+    "title": "Inspection GR-1001",
+    "targets": [
+      {
+        "target_kind": "RECEIPT",
+        "target_id": "GR-1001"
+      },
+      {
+        "target_kind": "INSPECTION",
+        "target_id": "QI-GR-1001"
+      }
+    ],
+    "params": {
+      "title": "Inspection GR-1001",
+      "date": "2026-12-10",
+      "receipt_id": "GR-1001",
+      "po_line_id": "PO-1001-1",
+      "received": "1000",
+      "accepted": "1000",
+      "rejected": "0",
+      "reason": "Accepted"
+    }
+  },
+  {
+    "stage": 1,
+    "id": "DOC-INV-1001",
+    "logical_key": "DOC-INV-1001",
+    "version_no": 1,
+    "template_key": "invoice",
+    "issued_on": "2026-12-11",
+    "title": "Invoice INV-1001",
+    "targets": [
+      {
+        "target_kind": "INVOICE",
+        "target_id": "INV-1001"
+      }
+    ],
+    "params": {
+      "title": "Invoice INV-1001",
+      "date": "2026-12-11",
+      "invoice_id": "INV-1001",
+      "po_id": "PO-1001",
+      "quantity": "1000",
+      "unit_price": "2500.00",
+      "total": "2500000.00",
+      "channel": "PORTAL"
+    }
+  },
+  {
+    "stage": 2,
+    "id": "DOC-CV-003",
+    "logical_key": "DOC-CV-003",
+    "version_no": 1,
+    "template_key": "supply",
+    "issued_on": "2025-12-20",
+    "title": "Brake Component Supply Agreement — Powertrain",
+    "targets": [
+      {
+        "target_kind": "CONTRACT_VERSION",
+        "target_id": "CV-003"
+      }
+    ],
+    "params": {
+      "title": "Brake Component Supply Agreement — Powertrain",
+      "date": "2025-12-20",
+      "contract_id": "CON-002",
+      "version_id": "CV-003",
+      "buyer": "Kaveri Auto Works",
+      "supplier": "Apex Braking Components",
+      "effective_from": "2026-01-01",
+      "effective_to": "2027-01-01",
+      "item_id": "MAT-001",
+      "unit_price": "2500.00",
+      "uom": "EA",
+      "replacement_days": 10,
+      "delivery_target": "98%",
+      "payment_eligibility": "accepted quantities only",
+      "payment_days": 30
+    }
+  },
+  {
+    "stage": 2,
+    "id": "DOC-PO-1002",
+    "logical_key": "DOC-PO-1002",
+    "version_no": 1,
+    "template_key": "purchase_order",
+    "issued_on": "2026-12-05",
+    "title": "Purchase Order PO-1002",
+    "targets": [
+      {
+        "target_kind": "PO",
+        "target_id": "PO-1002"
+      }
+    ],
+    "params": {
+      "title": "Purchase Order PO-1002",
+      "date": "2026-12-05",
+      "po_id": "PO-1002",
+      "supplier_id": "SUP-001",
+      "version_id": "CV-003",
+      "item_id": "MAT-001",
+      "quantity": "1000",
+      "uom": "EA",
+      "unit_price": "2500.00",
+      "due_on": "2026-12-15"
+    }
+  },
+  {
+    "stage": 2,
+    "id": "DOC-QI-GR-1002",
+    "logical_key": "DOC-QI-GR-1002",
+    "version_no": 1,
+    "template_key": "inspection",
+    "issued_on": "2026-12-16",
+    "title": "Inspection GR-1002",
+    "targets": [
+      {
+        "target_kind": "RECEIPT",
+        "target_id": "GR-1002"
+      },
+      {
+        "target_kind": "INSPECTION",
+        "target_id": "QI-GR-1002"
+      }
+    ],
+    "params": {
+      "title": "Inspection GR-1002",
+      "date": "2026-12-16",
+      "receipt_id": "GR-1002",
+      "po_line_id": "PO-1002-1",
+      "received": "1000",
+      "accepted": "950",
+      "rejected": "50",
+      "reason": "Surface defects"
+    }
+  },
+  {
+    "stage": 2,
+    "id": "DOC-RR-1002",
+    "logical_key": "DOC-RR-1002",
+    "version_no": 1,
+    "template_key": "replacement_notice",
+    "issued_on": "2026-12-16",
+    "title": "Supplier rejection notice",
+    "targets": [
+      {
+        "target_kind": "REPLACEMENT",
+        "target_id": "RR-1002"
+      },
+      {
+        "target_kind": "INSPECTION",
+        "target_id": "QI-GR-1002"
+      }
+    ],
+    "params": {
+      "title": "Supplier rejection notice",
+      "date": "2026-12-16",
+      "request_id": "RR-1002",
+      "receipt_id": "GR-1002",
+      "quantity": "50",
+      "due_on": "2026-12-26",
+      "reason": "Surface defects"
+    }
+  },
+  {
+    "stage": 3,
+    "id": "DOC-CV-004",
+    "logical_key": "DOC-CV-004",
+    "version_no": 1,
+    "template_key": "services",
+    "issued_on": "2025-12-20",
+    "title": "Plant Maintenance Services Agreement",
+    "targets": [
+      {
+        "target_kind": "CONTRACT_VERSION",
+        "target_id": "CV-004"
+      }
+    ],
+    "params": {
+      "title": "Plant Maintenance Services Agreement",
+      "date": "2025-12-20",
+      "contract_id": "CON-003",
+      "version_id": "CV-004",
+      "buyer": "Kaveri Auto Works",
+      "supplier": "Precision Plant Services",
+      "effective_from": "2026-01-01",
+      "effective_to": "2027-01-01",
+      "item_id": "SVC-001",
+      "unit_price": "500.00",
+      "uom": "HOUR",
+      "payment_eligibility": "approved supported billable hours; authorized substitution and offsite work permitted",
+      "payment_days": 30,
+      "role": "Maintenance Technician"
+    }
+  },
+  {
+    "stage": 3,
+    "id": "DOC-PO-2001",
+    "logical_key": "DOC-PO-2001",
+    "version_no": 1,
+    "template_key": "purchase_order",
+    "issued_on": "2026-10-25",
+    "title": "Purchase Order PO-2001",
+    "targets": [
+      {
+        "target_kind": "PO",
+        "target_id": "PO-2001"
+      }
+    ],
+    "params": {
+      "title": "Purchase Order PO-2001",
+      "date": "2026-10-25",
+      "po_id": "PO-2001",
+      "supplier_id": "SUP-002",
+      "version_id": "CV-004",
+      "item_id": "SVC-001",
+      "quantity": "880",
+      "uom": "HOUR",
+      "unit_price": "500.00",
+      "due_on": "2026-11-30"
+    }
+  },
+  {
+    "stage": 3,
+    "id": "DOC-INV-2001",
+    "logical_key": "DOC-INV-2001",
+    "version_no": 1,
+    "template_key": "invoice",
+    "issued_on": "2026-12-02",
+    "title": "Invoice INV-2001",
+    "targets": [
+      {
+        "target_kind": "INVOICE",
+        "target_id": "INV-2001"
+      }
+    ],
+    "params": {
+      "title": "Invoice INV-2001",
+      "date": "2026-12-02",
+      "invoice_id": "INV-2001",
+      "po_id": "PO-2001",
+      "quantity": "880",
+      "unit_price": "500.00",
+      "total": "440000.00",
+      "channel": "PORTAL"
+    }
+  },
+  {
+    "stage": 3,
+    "id": "DOC-COMP-001",
+    "logical_key": "DOC-COMP-001",
+    "version_no": 1,
+    "template_key": "service_completion",
+    "issued_on": "2026-11-30",
+    "title": "Maintenance completion report",
+    "targets": [
+      {
+        "target_kind": "WORK_ORDER",
+        "target_id": "WO-001"
+      }
+    ],
+    "params": {
+      "title": "Maintenance completion report",
+      "date": "2026-11-30",
+      "work_order_id": "WO-001",
+      "asset_id": "AS-001",
+      "summary": "Preventive maintenance and support completed.",
+      "accepted_by": "Maintenance Supervisor"
+    }
+  },
+  {
+    "stage": 3,
+    "id": "DOC-TIME-001",
+    "logical_key": "DOC-TIME-001",
+    "version_no": 1,
+    "template_key": "timesheet",
+    "issued_on": "2026-11-30",
+    "title": "Approved timesheet rollup",
+    "targets": [
+      {
+        "target_kind": "WORK_ORDER",
+        "target_id": "WO-001"
+      }
+    ],
+    "params": {
+      "title": "Approved timesheet rollup",
+      "date": "2026-11-30",
+      "work_order_id": "WO-001",
+      "approved_hours": "848.00",
+      "entry_lines": "TE-0001 | RES-001 | 2026-11-01 | 8.00 | approved\nTE-0002 | RES-002 | 2026-11-01 | 8.00 | approved\nTE-0003 | RES-003 | 2026-11-01 | 8.00 | approved\nTE-0004 | RES-004 | 2026-11-01 | 8.00 | approved\nTE-0005 | RES-005 | 2026-11-01 | 8.00 | approved\nTE-0006 | RES-001 | 2026-11-02 | 8.00 | approved\nTE-0007 | RES-002 | 2026-11-02 | 8.00 | approved\nTE-0008 | RES-003 | 2026-11-02 | 8.00 | approved\nTE-0009 | RES-004 | 2026-11-02 | 8.00 | approved\nTE-0010 | RES-005 | 2026-11-02 | 8.00 | approved\nTE-0011 | RES-001 | 2026-11-03 | 8.00 | approved\nTE-0012 | RES-002 | 2026-11-03 | 8.00 | approved\nTE-0013 | RES-003 | 2026-11-03 | 8.00 | approved\nTE-0014 | RES-004 | 2026-11-03 | 8.00 | approved\nTE-0015 | RES-005 | 2026-11-03 | 8.00 | approved\nTE-0016 | RES-001 | 2026-11-04 | 8.00 | approved\nTE-0017 | RES-002 | 2026-11-04 | 8.00 | approved\nTE-0018 | RES-003 | 2026-11-04 | 8.00 | approved\nTE-0019 | RES-004 | 2026-11-04 | 8.00 | approved\nTE-0020 | RES-005 | 2026-11-04 | 8.00 | approved\nTE-0021 | RES-001 | 2026-11-05 | 8.00 | approved\nTE-0022 | RES-002 | 2026-11-05 | 8.00 | approved\nTE-0023 | RES-003 | 2026-11-05 | 8.00 | approved\nTE-0024 | RES-004 | 2026-11-05 | 8.00 | approved\nTE-0025 | RES-005 | 2026-11-05 | 8.00 | approved\nTE-0026 | RES-001 | 2026-11-06 | 8.00 | approved\nTE-0027 | RES-002 | 2026-11-06 | 8.00 | approved\nTE-0028 | RES-003 | 2026-11-06 | 8.00 | approved\nTE-0029 | RES-004 | 2026-11-06 | 8.00 | approved\nTE-0030 | RES-005 | 2026-11-06 | 8.00 | approved\nTE-0031 | RES-001 | 2026-11-07 | 8.00 | approved\nTE-0032 | RES-002 | 2026-11-07 | 8.00 | approved\nTE-0033 | RES-003 | 2026-11-07 | 8.00 | approved\nTE-0034 | RES-004 | 2026-11-07 | 8.00 | approved\nTE-0035 | RES-005 | 2026-11-07 | 8.00 | approved\nTE-0036 | RES-001 | 2026-11-08 | 8.00 | approved\nTE-0037 | RES-002 | 2026-11-08 | 8.00 | approved\nTE-0038 | RES-003 | 2026-11-08 | 8.00 | approved\nTE-0039 | RES-004 | 2026-11-08 | 8.00 | approved\nTE-0040 | RES-005 | 2026-11-08 | 8.00 | approved\nTE-0041 | RES-001 | 2026-11-09 | 8.00 | approved\nTE-0042 | RES-002 | 2026-11-09 | 8.00 | approved\nTE-0043 | RES-003 | 2026-11-09 | 8.00 | approved\nTE-0044 | RES-004 | 2026-11-09 | 8.00 | approved\nTE-0045 | RES-005 | 2026-11-09 | 8.00 | approved\nTE-0046 | RES-001 | 2026-11-10 | 8.00 | approved\nTE-0047 | RES-002 | 2026-11-10 | 8.00 | approved\nTE-0048 | RES-003 | 2026-11-10 | 8.00 | approved\nTE-0049 | RES-004 | 2026-11-10 | 8.00 | approved\nTE-0050 | RES-005 | 2026-11-10 | 8.00 | approved\nTE-0051 | RES-001 | 2026-11-11 | 8.00 | approved\nTE-0052 | RES-002 | 2026-11-11 | 8.00 | approved\nTE-0053 | RES-003 | 2026-11-11 | 8.00 | approved\nTE-0054 | RES-004 | 2026-11-11 | 8.00 | approved\nTE-0055 | RES-005 | 2026-11-11 | 8.00 | approved\nTE-0056 | RES-001 | 2026-11-12 | 8.00 | approved\nTE-0057 | RES-002 | 2026-11-12 | 8.00 | approved\nTE-0058 | RES-003 | 2026-11-12 | 8.00 | approved\nTE-0059 | RES-004 | 2026-11-12 | 8.00 | approved\nTE-0060 | RES-005 | 2026-11-12 | 8.00 | approved\nTE-0061 | RES-001 | 2026-11-13 | 8.00 | approved\nTE-0062 | RES-002 | 2026-11-13 | 8.00 | approved\nTE-0063 | RES-003 | 2026-11-13 | 8.00 | approved\nTE-0064 | RES-004 | 2026-11-13 | 8.00 | approved\nTE-0065 | RES-005 | 2026-11-13 | 8.00 | approved\nTE-0066 | RES-001 | 2026-11-14 | 8.00 | approved\nTE-0067 | RES-002 | 2026-11-14 | 8.00 | approved\nTE-0068 | RES-003 | 2026-11-14 | 8.00 | approved\nTE-0069 | RES-004 | 2026-11-14 | 8.00 | approved\nTE-0070 | RES-005 | 2026-11-14 | 8.00 | approved\nTE-0071 | RES-001 | 2026-11-15 | 8.00 | approved\nTE-0072 | RES-002 | 2026-11-15 | 8.00 | approved\nTE-0073 | RES-003 | 2026-11-15 | 8.00 | approved\nTE-0074 | RES-004 | 2026-11-15 | 8.00 | approved\nTE-0075 | RES-005 | 2026-11-15 | 8.00 | approved\nTE-0076 | RES-001 | 2026-11-16 | 8.00 | approved\nTE-0077 | RES-002 | 2026-11-16 | 8.00 | approved\nTE-0078 | RES-003 | 2026-11-16 | 8.00 | approved\nTE-0079 | RES-004 | 2026-11-16 | 8.00 | approved\nTE-0080 | RES-005 | 2026-11-16 | 8.00 | approved\nTE-0081 | RES-001 | 2026-11-17 | 8.00 | approved\nTE-0082 | RES-002 | 2026-11-17 | 8.00 | approved\nTE-0083 | RES-003 | 2026-11-17 | 8.00 | approved\nTE-0084 | RES-004 | 2026-11-17 | 8.00 | approved\nTE-0085 | RES-005 | 2026-11-17 | 8.00 | approved\nTE-0086 | RES-001 | 2026-11-18 | 8.00 | approved\nTE-0087 | RES-002 | 2026-11-18 | 8.00 | approved\nTE-0088 | RES-003 | 2026-11-18 | 8.00 | approved\nTE-0089 | RES-004 | 2026-11-18 | 8.00 | approved\nTE-0090 | RES-005 | 2026-11-18 | 8.00 | approved\nTE-0091 | RES-001 | 2026-11-19 | 8.00 | approved\nTE-0092 | RES-002 | 2026-11-19 | 8.00 | approved\nTE-0093 | RES-003 | 2026-11-19 | 8.00 | approved\nTE-0094 | RES-004 | 2026-11-19 | 8.00 | approved\nTE-0095 | RES-005 | 2026-11-19 | 8.00 | approved\nTE-0096 | RES-001 | 2026-11-20 | 8.00 | approved\nTE-0097 | RES-002 | 2026-11-20 | 8.00 | approved\nTE-0098 | RES-003 | 2026-11-20 | 8.00 | approved\nTE-0099 | RES-004 | 2026-11-20 | 8.00 | approved\nTE-0100 | RES-005 | 2026-11-20 | 8.00 | approved\nTE-0101 | RES-001 | 2026-11-21 | 8.00 | approved\nTE-0102 | RES-002 | 2026-11-21 | 8.00 | approved\nTE-0103 | RES-003 | 2026-11-21 | 8.00 | approved\nTE-0104 | RES-004 | 2026-11-21 | 8.00 | approved\nTE-0105 | RES-005 | 2026-11-21 | 8.00 | approved\nTE-0106 | RES-001 | 2026-11-22 | 8.00 | approved"
+    }
+  },
+  {
+    "stage": 4,
+    "id": "DOC-CV-005",
+    "logical_key": "DOC-CV-005",
+    "version_no": 1,
+    "template_key": "rebate",
+    "issued_on": "2024-12-20",
+    "title": "Steel Supply and Annual Rebate Agreement",
+    "targets": [
+      {
+        "target_kind": "CONTRACT_VERSION",
+        "target_id": "CV-005"
+      }
+    ],
+    "params": {
+      "title": "Steel Supply and Annual Rebate Agreement",
+      "date": "2024-12-20",
+      "contract_id": "CON-004",
+      "version_id": "CV-005",
+      "buyer": "Kaveri Auto Works",
+      "supplier": "Titan Steel Supply",
+      "effective_from": "2025-01-01",
+      "effective_to": "2027-01-01",
+      "item_id": "MAT-002",
+      "unit_price": "100.00",
+      "uom": "KG",
+      "rate": "2%",
+      "period_from": "2025-01-01",
+      "period_to": "2026-01-01",
+      "due_on": "2026-03-31",
+      "basis": "net paid eligible steel spend for period; exclude returns, credits, taxes and non-steel lines"
+    }
+  },
+  {
+    "stage": 4,
+    "id": "DOC-PO-3001",
+    "logical_key": "DOC-PO-3001",
+    "version_no": 1,
+    "template_key": "purchase_order",
+    "issued_on": "2025-01-01",
+    "title": "Purchase Order PO-3001",
+    "targets": [
+      {
+        "target_kind": "PO",
+        "target_id": "PO-3001"
+      }
+    ],
+    "params": {
+      "title": "Purchase Order PO-3001",
+      "date": "2025-01-01",
+      "po_id": "PO-3001",
+      "supplier_id": "SUP-003",
+      "version_id": "CV-005",
+      "item_id": "MAT-002",
+      "quantity": "20000",
+      "uom": "KG",
+      "unit_price": "100.00",
+      "due_on": "2025-01-05"
+    }
+  },
+  {
+    "stage": 4,
+    "id": "DOC-QI-GR-3001",
+    "logical_key": "DOC-QI-GR-3001",
+    "version_no": 1,
+    "template_key": "inspection",
+    "issued_on": "2025-01-05",
+    "title": "Inspection GR-3001",
+    "targets": [
+      {
+        "target_kind": "RECEIPT",
+        "target_id": "GR-3001"
+      },
+      {
+        "target_kind": "INSPECTION",
+        "target_id": "QI-GR-3001"
+      }
+    ],
+    "params": {
+      "title": "Inspection GR-3001",
+      "date": "2025-01-05",
+      "receipt_id": "GR-3001",
+      "po_line_id": "PO-3001-1",
+      "received": "20000",
+      "accepted": "20000",
+      "rejected": "0",
+      "reason": "Accepted"
+    }
+  },
+  {
+    "stage": 4,
+    "id": "DOC-INV-3001",
+    "logical_key": "DOC-INV-3001",
+    "version_no": 1,
+    "template_key": "invoice",
+    "issued_on": "2025-01-10",
+    "title": "Invoice INV-3001",
+    "targets": [
+      {
+        "target_kind": "INVOICE",
+        "target_id": "INV-3001"
+      }
+    ],
+    "params": {
+      "title": "Invoice INV-3001",
+      "date": "2025-01-10",
+      "invoice_id": "INV-3001",
+      "po_id": "PO-3001",
+      "quantity": "20000",
+      "unit_price": "100.00",
+      "total": "2000000.00",
+      "channel": "PORTAL"
+    }
+  },
+  {
+    "stage": 4,
+    "id": "DOC-PO-3002",
+    "logical_key": "DOC-PO-3002",
+    "version_no": 1,
+    "template_key": "purchase_order",
+    "issued_on": "2025-02-01",
+    "title": "Purchase Order PO-3002",
+    "targets": [
+      {
+        "target_kind": "PO",
+        "target_id": "PO-3002"
+      }
+    ],
+    "params": {
+      "title": "Purchase Order PO-3002",
+      "date": "2025-02-01",
+      "po_id": "PO-3002",
+      "supplier_id": "SUP-003",
+      "version_id": "CV-005",
+      "item_id": "MAT-002",
+      "quantity": "20000",
+      "uom": "KG",
+      "unit_price": "100.00",
+      "due_on": "2025-02-05"
+    }
+  },
+  {
+    "stage": 4,
+    "id": "DOC-QI-GR-3002",
+    "logical_key": "DOC-QI-GR-3002",
+    "version_no": 1,
+    "template_key": "inspection",
+    "issued_on": "2025-02-05",
+    "title": "Inspection GR-3002",
+    "targets": [
+      {
+        "target_kind": "RECEIPT",
+        "target_id": "GR-3002"
+      },
+      {
+        "target_kind": "INSPECTION",
+        "target_id": "QI-GR-3002"
+      }
+    ],
+    "params": {
+      "title": "Inspection GR-3002",
+      "date": "2025-02-05",
+      "receipt_id": "GR-3002",
+      "po_line_id": "PO-3002-1",
+      "received": "20000",
+      "accepted": "20000",
+      "rejected": "0",
+      "reason": "Accepted"
+    }
+  },
+  {
+    "stage": 4,
+    "id": "DOC-INV-3002",
+    "logical_key": "DOC-INV-3002",
+    "version_no": 1,
+    "template_key": "invoice",
+    "issued_on": "2025-02-10",
+    "title": "Invoice INV-3002",
+    "targets": [
+      {
+        "target_kind": "INVOICE",
+        "target_id": "INV-3002"
+      }
+    ],
+    "params": {
+      "title": "Invoice INV-3002",
+      "date": "2025-02-10",
+      "invoice_id": "INV-3002",
+      "po_id": "PO-3002",
+      "quantity": "20000",
+      "unit_price": "100.00",
+      "total": "2000000.00",
+      "channel": "PORTAL"
+    }
+  },
+  {
+    "stage": 4,
+    "id": "DOC-PO-3003",
+    "logical_key": "DOC-PO-3003",
+    "version_no": 1,
+    "template_key": "purchase_order",
+    "issued_on": "2025-03-01",
+    "title": "Purchase Order PO-3003",
+    "targets": [
+      {
+        "target_kind": "PO",
+        "target_id": "PO-3003"
+      }
+    ],
+    "params": {
+      "title": "Purchase Order PO-3003",
+      "date": "2025-03-01",
+      "po_id": "PO-3003",
+      "supplier_id": "SUP-003",
+      "version_id": "CV-005",
+      "item_id": "MAT-002",
+      "quantity": "20000",
+      "uom": "KG",
+      "unit_price": "100.00",
+      "due_on": "2025-03-05"
+    }
+  },
+  {
+    "stage": 4,
+    "id": "DOC-QI-GR-3003",
+    "logical_key": "DOC-QI-GR-3003",
+    "version_no": 1,
+    "template_key": "inspection",
+    "issued_on": "2025-03-05",
+    "title": "Inspection GR-3003",
+    "targets": [
+      {
+        "target_kind": "RECEIPT",
+        "target_id": "GR-3003"
+      },
+      {
+        "target_kind": "INSPECTION",
+        "target_id": "QI-GR-3003"
+      }
+    ],
+    "params": {
+      "title": "Inspection GR-3003",
+      "date": "2025-03-05",
+      "receipt_id": "GR-3003",
+      "po_line_id": "PO-3003-1",
+      "received": "20000",
+      "accepted": "20000",
+      "rejected": "0",
+      "reason": "Accepted"
+    }
+  },
+  {
+    "stage": 4,
+    "id": "DOC-INV-3003",
+    "logical_key": "DOC-INV-3003",
+    "version_no": 1,
+    "template_key": "invoice",
+    "issued_on": "2025-03-10",
+    "title": "Invoice INV-3003",
+    "targets": [
+      {
+        "target_kind": "INVOICE",
+        "target_id": "INV-3003"
+      }
+    ],
+    "params": {
+      "title": "Invoice INV-3003",
+      "date": "2025-03-10",
+      "invoice_id": "INV-3003",
+      "po_id": "PO-3003",
+      "quantity": "20000",
+      "unit_price": "100.00",
+      "total": "2000000.00",
+      "channel": "PORTAL"
+    }
+  },
+  {
+    "stage": 4,
+    "id": "DOC-PO-3004",
+    "logical_key": "DOC-PO-3004",
+    "version_no": 1,
+    "template_key": "purchase_order",
+    "issued_on": "2025-04-01",
+    "title": "Purchase Order PO-3004",
+    "targets": [
+      {
+        "target_kind": "PO",
+        "target_id": "PO-3004"
+      }
+    ],
+    "params": {
+      "title": "Purchase Order PO-3004",
+      "date": "2025-04-01",
+      "po_id": "PO-3004",
+      "supplier_id": "SUP-003",
+      "version_id": "CV-005",
+      "item_id": "MAT-002",
+      "quantity": "20000",
+      "uom": "KG",
+      "unit_price": "100.00",
+      "due_on": "2025-04-05"
+    }
+  },
+  {
+    "stage": 4,
+    "id": "DOC-QI-GR-3004",
+    "logical_key": "DOC-QI-GR-3004",
+    "version_no": 1,
+    "template_key": "inspection",
+    "issued_on": "2025-04-05",
+    "title": "Inspection GR-3004",
+    "targets": [
+      {
+        "target_kind": "RECEIPT",
+        "target_id": "GR-3004"
+      },
+      {
+        "target_kind": "INSPECTION",
+        "target_id": "QI-GR-3004"
+      }
+    ],
+    "params": {
+      "title": "Inspection GR-3004",
+      "date": "2025-04-05",
+      "receipt_id": "GR-3004",
+      "po_line_id": "PO-3004-1",
+      "received": "20000",
+      "accepted": "20000",
+      "rejected": "0",
+      "reason": "Accepted"
+    }
+  },
+  {
+    "stage": 4,
+    "id": "DOC-INV-3004",
+    "logical_key": "DOC-INV-3004",
+    "version_no": 1,
+    "template_key": "invoice",
+    "issued_on": "2025-04-10",
+    "title": "Invoice INV-3004",
+    "targets": [
+      {
+        "target_kind": "INVOICE",
+        "target_id": "INV-3004"
+      }
+    ],
+    "params": {
+      "title": "Invoice INV-3004",
+      "date": "2025-04-10",
+      "invoice_id": "INV-3004",
+      "po_id": "PO-3004",
+      "quantity": "20000",
+      "unit_price": "100.00",
+      "total": "2000000.00",
+      "channel": "PORTAL"
+    }
+  },
+  {
+    "stage": 4,
+    "id": "DOC-PO-3005",
+    "logical_key": "DOC-PO-3005",
+    "version_no": 1,
+    "template_key": "purchase_order",
+    "issued_on": "2025-05-01",
+    "title": "Purchase Order PO-3005",
+    "targets": [
+      {
+        "target_kind": "PO",
+        "target_id": "PO-3005"
+      }
+    ],
+    "params": {
+      "title": "Purchase Order PO-3005",
+      "date": "2025-05-01",
+      "po_id": "PO-3005",
+      "supplier_id": "SUP-003",
+      "version_id": "CV-005",
+      "item_id": "MAT-002",
+      "quantity": "20000",
+      "uom": "KG",
+      "unit_price": "100.00",
+      "due_on": "2025-05-05"
+    }
+  },
+  {
+    "stage": 4,
+    "id": "DOC-QI-GR-3005",
+    "logical_key": "DOC-QI-GR-3005",
+    "version_no": 1,
+    "template_key": "inspection",
+    "issued_on": "2025-05-05",
+    "title": "Inspection GR-3005",
+    "targets": [
+      {
+        "target_kind": "RECEIPT",
+        "target_id": "GR-3005"
+      },
+      {
+        "target_kind": "INSPECTION",
+        "target_id": "QI-GR-3005"
+      }
+    ],
+    "params": {
+      "title": "Inspection GR-3005",
+      "date": "2025-05-05",
+      "receipt_id": "GR-3005",
+      "po_line_id": "PO-3005-1",
+      "received": "20000",
+      "accepted": "20000",
+      "rejected": "0",
+      "reason": "Accepted"
+    }
+  },
+  {
+    "stage": 4,
+    "id": "DOC-INV-3005",
+    "logical_key": "DOC-INV-3005",
+    "version_no": 1,
+    "template_key": "invoice",
+    "issued_on": "2025-05-10",
+    "title": "Invoice INV-3005",
+    "targets": [
+      {
+        "target_kind": "INVOICE",
+        "target_id": "INV-3005"
+      }
+    ],
+    "params": {
+      "title": "Invoice INV-3005",
+      "date": "2025-05-10",
+      "invoice_id": "INV-3005",
+      "po_id": "PO-3005",
+      "quantity": "20000",
+      "unit_price": "100.00",
+      "total": "2000000.00",
+      "channel": "PORTAL"
+    }
+  },
+  {
+    "stage": 4,
+    "id": "DOC-PO-3006",
+    "logical_key": "DOC-PO-3006",
+    "version_no": 1,
+    "template_key": "purchase_order",
+    "issued_on": "2025-06-01",
+    "title": "Purchase Order PO-3006",
+    "targets": [
+      {
+        "target_kind": "PO",
+        "target_id": "PO-3006"
+      }
+    ],
+    "params": {
+      "title": "Purchase Order PO-3006",
+      "date": "2025-06-01",
+      "po_id": "PO-3006",
+      "supplier_id": "SUP-003",
+      "version_id": "CV-005",
+      "item_id": "MAT-002",
+      "quantity": "20000",
+      "uom": "KG",
+      "unit_price": "100.00",
+      "due_on": "2025-06-05"
+    }
+  },
+  {
+    "stage": 4,
+    "id": "DOC-QI-GR-3006",
+    "logical_key": "DOC-QI-GR-3006",
+    "version_no": 1,
+    "template_key": "inspection",
+    "issued_on": "2025-06-05",
+    "title": "Inspection GR-3006",
+    "targets": [
+      {
+        "target_kind": "RECEIPT",
+        "target_id": "GR-3006"
+      },
+      {
+        "target_kind": "INSPECTION",
+        "target_id": "QI-GR-3006"
+      }
+    ],
+    "params": {
+      "title": "Inspection GR-3006",
+      "date": "2025-06-05",
+      "receipt_id": "GR-3006",
+      "po_line_id": "PO-3006-1",
+      "received": "20000",
+      "accepted": "20000",
+      "rejected": "0",
+      "reason": "Accepted"
+    }
+  },
+  {
+    "stage": 4,
+    "id": "DOC-INV-3006",
+    "logical_key": "DOC-INV-3006",
+    "version_no": 1,
+    "template_key": "invoice",
+    "issued_on": "2025-06-10",
+    "title": "Invoice INV-3006",
+    "targets": [
+      {
+        "target_kind": "INVOICE",
+        "target_id": "INV-3006"
+      }
+    ],
+    "params": {
+      "title": "Invoice INV-3006",
+      "date": "2025-06-10",
+      "invoice_id": "INV-3006",
+      "po_id": "PO-3006",
+      "quantity": "20000",
+      "unit_price": "100.00",
+      "total": "2000000.00",
+      "channel": "PORTAL"
+    }
+  },
+  {
+    "stage": 4,
+    "id": "DOC-PO-3007",
+    "logical_key": "DOC-PO-3007",
+    "version_no": 1,
+    "template_key": "purchase_order",
+    "issued_on": "2025-07-01",
+    "title": "Purchase Order PO-3007",
+    "targets": [
+      {
+        "target_kind": "PO",
+        "target_id": "PO-3007"
+      }
+    ],
+    "params": {
+      "title": "Purchase Order PO-3007",
+      "date": "2025-07-01",
+      "po_id": "PO-3007",
+      "supplier_id": "SUP-003",
+      "version_id": "CV-005",
+      "item_id": "MAT-002",
+      "quantity": "20000",
+      "uom": "KG",
+      "unit_price": "100.00",
+      "due_on": "2025-07-05"
+    }
+  },
+  {
+    "stage": 4,
+    "id": "DOC-QI-GR-3007",
+    "logical_key": "DOC-QI-GR-3007",
+    "version_no": 1,
+    "template_key": "inspection",
+    "issued_on": "2025-07-05",
+    "title": "Inspection GR-3007",
+    "targets": [
+      {
+        "target_kind": "RECEIPT",
+        "target_id": "GR-3007"
+      },
+      {
+        "target_kind": "INSPECTION",
+        "target_id": "QI-GR-3007"
+      }
+    ],
+    "params": {
+      "title": "Inspection GR-3007",
+      "date": "2025-07-05",
+      "receipt_id": "GR-3007",
+      "po_line_id": "PO-3007-1",
+      "received": "20000",
+      "accepted": "20000",
+      "rejected": "0",
+      "reason": "Accepted"
+    }
+  },
+  {
+    "stage": 4,
+    "id": "DOC-INV-3007",
+    "logical_key": "DOC-INV-3007",
+    "version_no": 1,
+    "template_key": "invoice",
+    "issued_on": "2025-07-10",
+    "title": "Invoice INV-3007",
+    "targets": [
+      {
+        "target_kind": "INVOICE",
+        "target_id": "INV-3007"
+      }
+    ],
+    "params": {
+      "title": "Invoice INV-3007",
+      "date": "2025-07-10",
+      "invoice_id": "INV-3007",
+      "po_id": "PO-3007",
+      "quantity": "20000",
+      "unit_price": "100.00",
+      "total": "2000000.00",
+      "channel": "PORTAL"
+    }
+  },
+  {
+    "stage": 4,
+    "id": "DOC-PO-3008",
+    "logical_key": "DOC-PO-3008",
+    "version_no": 1,
+    "template_key": "purchase_order",
+    "issued_on": "2025-08-01",
+    "title": "Purchase Order PO-3008",
+    "targets": [
+      {
+        "target_kind": "PO",
+        "target_id": "PO-3008"
+      }
+    ],
+    "params": {
+      "title": "Purchase Order PO-3008",
+      "date": "2025-08-01",
+      "po_id": "PO-3008",
+      "supplier_id": "SUP-003",
+      "version_id": "CV-005",
+      "item_id": "MAT-002",
+      "quantity": "20000",
+      "uom": "KG",
+      "unit_price": "100.00",
+      "due_on": "2025-08-05"
+    }
+  },
+  {
+    "stage": 4,
+    "id": "DOC-QI-GR-3008",
+    "logical_key": "DOC-QI-GR-3008",
+    "version_no": 1,
+    "template_key": "inspection",
+    "issued_on": "2025-08-05",
+    "title": "Inspection GR-3008",
+    "targets": [
+      {
+        "target_kind": "RECEIPT",
+        "target_id": "GR-3008"
+      },
+      {
+        "target_kind": "INSPECTION",
+        "target_id": "QI-GR-3008"
+      }
+    ],
+    "params": {
+      "title": "Inspection GR-3008",
+      "date": "2025-08-05",
+      "receipt_id": "GR-3008",
+      "po_line_id": "PO-3008-1",
+      "received": "20000",
+      "accepted": "20000",
+      "rejected": "0",
+      "reason": "Accepted"
+    }
+  },
+  {
+    "stage": 4,
+    "id": "DOC-INV-3008",
+    "logical_key": "DOC-INV-3008",
+    "version_no": 1,
+    "template_key": "invoice",
+    "issued_on": "2025-08-10",
+    "title": "Invoice INV-3008",
+    "targets": [
+      {
+        "target_kind": "INVOICE",
+        "target_id": "INV-3008"
+      }
+    ],
+    "params": {
+      "title": "Invoice INV-3008",
+      "date": "2025-08-10",
+      "invoice_id": "INV-3008",
+      "po_id": "PO-3008",
+      "quantity": "20000",
+      "unit_price": "100.00",
+      "total": "2000000.00",
+      "channel": "PORTAL"
+    }
+  },
+  {
+    "stage": 4,
+    "id": "DOC-PO-3009",
+    "logical_key": "DOC-PO-3009",
+    "version_no": 1,
+    "template_key": "purchase_order",
+    "issued_on": "2025-09-01",
+    "title": "Purchase Order PO-3009",
+    "targets": [
+      {
+        "target_kind": "PO",
+        "target_id": "PO-3009"
+      }
+    ],
+    "params": {
+      "title": "Purchase Order PO-3009",
+      "date": "2025-09-01",
+      "po_id": "PO-3009",
+      "supplier_id": "SUP-003",
+      "version_id": "CV-005",
+      "item_id": "MAT-002",
+      "quantity": "20000",
+      "uom": "KG",
+      "unit_price": "100.00",
+      "due_on": "2025-09-05"
+    }
+  },
+  {
+    "stage": 4,
+    "id": "DOC-QI-GR-3009",
+    "logical_key": "DOC-QI-GR-3009",
+    "version_no": 1,
+    "template_key": "inspection",
+    "issued_on": "2025-09-05",
+    "title": "Inspection GR-3009",
+    "targets": [
+      {
+        "target_kind": "RECEIPT",
+        "target_id": "GR-3009"
+      },
+      {
+        "target_kind": "INSPECTION",
+        "target_id": "QI-GR-3009"
+      }
+    ],
+    "params": {
+      "title": "Inspection GR-3009",
+      "date": "2025-09-05",
+      "receipt_id": "GR-3009",
+      "po_line_id": "PO-3009-1",
+      "received": "20000",
+      "accepted": "20000",
+      "rejected": "0",
+      "reason": "Accepted"
+    }
+  },
+  {
+    "stage": 4,
+    "id": "DOC-INV-3009",
+    "logical_key": "DOC-INV-3009",
+    "version_no": 1,
+    "template_key": "invoice",
+    "issued_on": "2025-09-10",
+    "title": "Invoice INV-3009",
+    "targets": [
+      {
+        "target_kind": "INVOICE",
+        "target_id": "INV-3009"
+      }
+    ],
+    "params": {
+      "title": "Invoice INV-3009",
+      "date": "2025-09-10",
+      "invoice_id": "INV-3009",
+      "po_id": "PO-3009",
+      "quantity": "20000",
+      "unit_price": "100.00",
+      "total": "2000000.00",
+      "channel": "PORTAL"
+    }
+  },
+  {
+    "stage": 4,
+    "id": "DOC-PO-3010",
+    "logical_key": "DOC-PO-3010",
+    "version_no": 1,
+    "template_key": "purchase_order",
+    "issued_on": "2025-10-01",
+    "title": "Purchase Order PO-3010",
+    "targets": [
+      {
+        "target_kind": "PO",
+        "target_id": "PO-3010"
+      }
+    ],
+    "params": {
+      "title": "Purchase Order PO-3010",
+      "date": "2025-10-01",
+      "po_id": "PO-3010",
+      "supplier_id": "SUP-003",
+      "version_id": "CV-005",
+      "item_id": "MAT-002",
+      "quantity": "20000",
+      "uom": "KG",
+      "unit_price": "100.00",
+      "due_on": "2025-10-05"
+    }
+  },
+  {
+    "stage": 4,
+    "id": "DOC-QI-GR-3010",
+    "logical_key": "DOC-QI-GR-3010",
+    "version_no": 1,
+    "template_key": "inspection",
+    "issued_on": "2025-10-05",
+    "title": "Inspection GR-3010",
+    "targets": [
+      {
+        "target_kind": "RECEIPT",
+        "target_id": "GR-3010"
+      },
+      {
+        "target_kind": "INSPECTION",
+        "target_id": "QI-GR-3010"
+      }
+    ],
+    "params": {
+      "title": "Inspection GR-3010",
+      "date": "2025-10-05",
+      "receipt_id": "GR-3010",
+      "po_line_id": "PO-3010-1",
+      "received": "20000",
+      "accepted": "20000",
+      "rejected": "0",
+      "reason": "Accepted"
+    }
+  },
+  {
+    "stage": 4,
+    "id": "DOC-INV-3010",
+    "logical_key": "DOC-INV-3010",
+    "version_no": 1,
+    "template_key": "invoice",
+    "issued_on": "2025-10-10",
+    "title": "Invoice INV-3010",
+    "targets": [
+      {
+        "target_kind": "INVOICE",
+        "target_id": "INV-3010"
+      }
+    ],
+    "params": {
+      "title": "Invoice INV-3010",
+      "date": "2025-10-10",
+      "invoice_id": "INV-3010",
+      "po_id": "PO-3010",
+      "quantity": "20000",
+      "unit_price": "100.00",
+      "total": "2000000.00",
+      "channel": "PORTAL"
+    }
+  },
+  {
+    "stage": 4,
+    "id": "DOC-PO-3011",
+    "logical_key": "DOC-PO-3011",
+    "version_no": 1,
+    "template_key": "purchase_order",
+    "issued_on": "2025-11-01",
+    "title": "Purchase Order PO-3011",
+    "targets": [
+      {
+        "target_kind": "PO",
+        "target_id": "PO-3011"
+      }
+    ],
+    "params": {
+      "title": "Purchase Order PO-3011",
+      "date": "2025-11-01",
+      "po_id": "PO-3011",
+      "supplier_id": "SUP-003",
+      "version_id": "CV-005",
+      "item_id": "MAT-002",
+      "quantity": "20000",
+      "uom": "KG",
+      "unit_price": "100.00",
+      "due_on": "2025-11-05"
+    }
+  },
+  {
+    "stage": 4,
+    "id": "DOC-QI-GR-3011",
+    "logical_key": "DOC-QI-GR-3011",
+    "version_no": 1,
+    "template_key": "inspection",
+    "issued_on": "2025-11-05",
+    "title": "Inspection GR-3011",
+    "targets": [
+      {
+        "target_kind": "RECEIPT",
+        "target_id": "GR-3011"
+      },
+      {
+        "target_kind": "INSPECTION",
+        "target_id": "QI-GR-3011"
+      }
+    ],
+    "params": {
+      "title": "Inspection GR-3011",
+      "date": "2025-11-05",
+      "receipt_id": "GR-3011",
+      "po_line_id": "PO-3011-1",
+      "received": "20000",
+      "accepted": "20000",
+      "rejected": "0",
+      "reason": "Accepted"
+    }
+  },
+  {
+    "stage": 4,
+    "id": "DOC-INV-3011",
+    "logical_key": "DOC-INV-3011",
+    "version_no": 1,
+    "template_key": "invoice",
+    "issued_on": "2025-11-10",
+    "title": "Invoice INV-3011",
+    "targets": [
+      {
+        "target_kind": "INVOICE",
+        "target_id": "INV-3011"
+      }
+    ],
+    "params": {
+      "title": "Invoice INV-3011",
+      "date": "2025-11-10",
+      "invoice_id": "INV-3011",
+      "po_id": "PO-3011",
+      "quantity": "20000",
+      "unit_price": "100.00",
+      "total": "2000000.00",
+      "channel": "PORTAL"
+    }
+  },
+  {
+    "stage": 4,
+    "id": "DOC-PO-3012",
+    "logical_key": "DOC-PO-3012",
+    "version_no": 1,
+    "template_key": "purchase_order",
+    "issued_on": "2025-12-01",
+    "title": "Purchase Order PO-3012",
+    "targets": [
+      {
+        "target_kind": "PO",
+        "target_id": "PO-3012"
+      }
+    ],
+    "params": {
+      "title": "Purchase Order PO-3012",
+      "date": "2025-12-01",
+      "po_id": "PO-3012",
+      "supplier_id": "SUP-003",
+      "version_id": "CV-005",
+      "item_id": "MAT-002",
+      "quantity": "30000",
+      "uom": "KG",
+      "unit_price": "100.00",
+      "due_on": "2025-12-05"
+    }
+  },
+  {
+    "stage": 4,
+    "id": "DOC-QI-GR-3012",
+    "logical_key": "DOC-QI-GR-3012",
+    "version_no": 1,
+    "template_key": "inspection",
+    "issued_on": "2025-12-05",
+    "title": "Inspection GR-3012",
+    "targets": [
+      {
+        "target_kind": "RECEIPT",
+        "target_id": "GR-3012"
+      },
+      {
+        "target_kind": "INSPECTION",
+        "target_id": "QI-GR-3012"
+      }
+    ],
+    "params": {
+      "title": "Inspection GR-3012",
+      "date": "2025-12-05",
+      "receipt_id": "GR-3012",
+      "po_line_id": "PO-3012-1",
+      "received": "30000",
+      "accepted": "30000",
+      "rejected": "0",
+      "reason": "Accepted"
+    }
+  },
+  {
+    "stage": 4,
+    "id": "DOC-INV-3012",
+    "logical_key": "DOC-INV-3012",
+    "version_no": 1,
+    "template_key": "invoice",
+    "issued_on": "2025-12-10",
+    "title": "Invoice INV-3012",
+    "targets": [
+      {
+        "target_kind": "INVOICE",
+        "target_id": "INV-3012"
+      }
+    ],
+    "params": {
+      "title": "Invoice INV-3012",
+      "date": "2025-12-10",
+      "invoice_id": "INV-3012",
+      "po_id": "PO-3012",
+      "quantity": "30000",
+      "unit_price": "100.00",
+      "total": "3000000.00",
+      "channel": "PORTAL"
+    }
+  },
+  {
+    "stage": 4,
+    "id": "DOC-PO-3013",
+    "logical_key": "DOC-PO-3013",
+    "version_no": 1,
+    "template_key": "purchase_order",
+    "issued_on": "2026-12-01",
+    "title": "Purchase Order PO-3013",
+    "targets": [
+      {
+        "target_kind": "PO",
+        "target_id": "PO-3013"
+      }
+    ],
+    "params": {
+      "title": "Purchase Order PO-3013",
+      "date": "2026-12-01",
+      "po_id": "PO-3013",
+      "supplier_id": "SUP-003",
+      "version_id": "CV-005",
+      "item_id": "MAT-002",
+      "quantity": "20000",
+      "uom": "KG",
+      "unit_price": "100.00",
+      "due_on": "2026-12-05"
+    }
+  },
+  {
+    "stage": 4,
+    "id": "DOC-QI-GR-3013",
+    "logical_key": "DOC-QI-GR-3013",
+    "version_no": 1,
+    "template_key": "inspection",
+    "issued_on": "2026-12-05",
+    "title": "Inspection GR-3013",
+    "targets": [
+      {
+        "target_kind": "RECEIPT",
+        "target_id": "GR-3013"
+      },
+      {
+        "target_kind": "INSPECTION",
+        "target_id": "QI-GR-3013"
+      }
+    ],
+    "params": {
+      "title": "Inspection GR-3013",
+      "date": "2026-12-05",
+      "receipt_id": "GR-3013",
+      "po_line_id": "PO-3013-1",
+      "received": "20000",
+      "accepted": "20000",
+      "rejected": "0",
+      "reason": "Accepted"
+    }
+  },
+  {
+    "stage": 4,
+    "id": "DOC-INV-3013",
+    "logical_key": "DOC-INV-3013",
+    "version_no": 1,
+    "template_key": "invoice",
+    "issued_on": "2026-12-08",
+    "title": "Invoice INV-3013",
+    "targets": [
+      {
+        "target_kind": "INVOICE",
+        "target_id": "INV-3013"
+      }
+    ],
+    "params": {
+      "title": "Invoice INV-3013",
+      "date": "2026-12-08",
+      "invoice_id": "INV-3013",
+      "po_id": "PO-3013",
+      "quantity": "20000",
+      "unit_price": "100.00",
+      "total": "2000000.00",
+      "channel": "PORTAL"
+    }
+  },
+  {
+    "stage": 4,
+    "id": "DOC-CR-3001",
+    "logical_key": "DOC-CR-3001",
+    "version_no": 1,
+    "template_key": "credit",
+    "issued_on": "2026-12-10",
+    "title": "Credit Note CR-3001",
+    "targets": [
+      {
+        "target_kind": "CREDIT",
+        "target_id": "CR-3001"
+      }
+    ],
+    "params": {
+      "title": "Credit Note CR-3001",
+      "date": "2026-12-10",
+      "credit_id": "CR-3001",
+      "supplier_id": "SUP-003",
+      "amount": "300000.00",
+      "reason": "Partial annual rebate"
+    }
+  }
+]
