@@ -40,15 +40,11 @@ def test_settings(tmp_path_factory: pytest.TempPathFactory) -> Settings:
     db_url = _get_test_db_url()
     db_name = _get_test_db_name()
     source_key = os.environ.get("SOURCE_API_KEY", "test-source-key-stage01-only")
-    admin_key = os.environ.get("ADMIN_API_KEY", "test-admin-key-stage01-only")
-    if source_key == admin_key:
-        admin_key = f"{admin_key}-admin"
     storage_root = tmp_path_factory.mktemp("kaw_mock_storage")
     settings = Settings(
         mock_db_url=db_url,
         mock_db_name=db_name,
         source_api_key=source_key,
-        admin_api_key=admin_key,
         storage_root=storage_root.resolve(),
         handoff_dir=HANDOFF_DIR.resolve(),
         frontend_origins=("http://127.0.0.1:5173",),

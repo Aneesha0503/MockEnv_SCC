@@ -1,0 +1,509 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SCC v4 Source-Side Enterprise Generation Configuration",
+  "description": "Multinational, multi-currency configuration catalog aligned with SCC Canonical Data Schema v4.0.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "meta",
+    "clock_and_horizon",
+    "enterprise_scale",
+    "suppliers",
+    "contracts_and_amendments",
+    "commercial_catalog",
+    "procurement_and_fulfillment",
+    "quality_and_warranty",
+    "maintenance_and_eam",
+    "finance_fx_and_recovery",
+    "trade_and_tariffs",
+    "risk_and_sanctions",
+    "source_systems_and_events",
+    "scenarios_and_injection"
+  ],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "config_version",
+        "profile",
+        "seed",
+        "tenant_key",
+        "enterprise_name",
+        "headquarters_country",
+        "headquarters_timezone",
+        "reporting_currency",
+        "default_language",
+        "generation_batch_size",
+        "replace_previous_run",
+        "max_storage_mb"
+      ],
+      "properties": {
+        "config_version": { "type": "string", "minLength": 1 },
+        "profile": { "enum": ["smoke_mini", "dev_balanced", "v4_full_scale", "custom"] },
+        "seed": { "type": "integer", "minimum": 0, "maximum": 2147483647 },
+        "tenant_key": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{1,63}$" },
+        "enterprise_name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "headquarters_country": { "$ref": "#/$defs/iso_country" },
+        "headquarters_timezone": { "type": "string", "minLength": 3, "maxLength": 64 },
+        "reporting_currency": { "$ref": "#/$defs/iso_currency" },
+        "default_language": { "type": "string", "minLength": 2, "maxLength": 16 },
+        "generation_batch_size": { "type": "integer", "minimum": 10, "maximum": 5000 },
+        "replace_previous_run": { "type": "boolean" },
+        "max_storage_mb": { "type": "integer", "minimum": 10, "maximum": 10240 }
+      }
+    },
+    "clock_and_horizon": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "business_start",
+        "history_start",
+        "history_end",
+        "snapshot_as_of",
+        "interval_convention",
+        "use_site_local_calendars",
+        "holiday_calendar_countries"
+      ],
+      "properties": {
+        "business_start": { "type": "string", "format": "date-time" },
+        "history_start": { "type": "string", "format": "date" },
+        "history_end": { "type": "string", "format": "date" },
+        "snapshot_as_of": { "type": "string", "format": "date-time" },
+        "interval_convention": { "const": "[from,to)" },
+        "use_site_local_calendars": { "type": "boolean" },
+        "holiday_calendar_countries": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/iso_country" }
+        }
+      }
+    },
+    "enterprise_scale": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "countries_count",
+        "regions",
+        "buyer_legal_entities_count",
+        "business_units_count",
+        "sites_count",
+        "site_type_mix",
+        "cost_centres_per_entity",
+        "product_programs_count",
+        "procurement_categories_count",
+        "currencies_enabled",
+        "languages_enabled"
+      ],
+      "properties": {
+        "countries_count": { "type": "integer", "minimum": 1, "maximum": 100 },
+        "regions": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "enum": ["NA", "EMEA", "APAC", "LATAM"] }
+        },
+        "buyer_legal_entities_count": { "type": "integer", "minimum": 1, "maximum": 200 },
+        "business_units_count": { "type": "integer", "minimum": 1, "maximum": 100 },
+        "sites_count": { "type": "integer", "minimum": 1, "maximum": 1000 },
+        "site_type_mix": { "$ref": "#/$defs/ratio_map" },
+        "cost_centres_per_entity": { "$ref": "#/$defs/int_range" },
+        "product_programs_count": { "type": "integer", "minimum": 1, "maximum": 100 },
+        "procurement_categories_count": { "type": "integer", "minimum": 1, "maximum": 200 },
+        "currencies_enabled": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/iso_currency" }
+        },
+        "languages_enabled": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 2, "maxLength": 16 }
+        }
+      }
+    },
+    "suppliers": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "supplier_groups_count",
+        "legal_entities_per_group",
+        "sites_per_legal_entity",
+        "categories_per_supplier",
+        "cross_border_supplier_ratio",
+        "multi_buyer_supplier_ratio",
+        "subcontractor_tier_ratio",
+        "duplicate_erp_id_ratio",
+        "category_change_over_time_ratio",
+        "expired_cert_ratio",
+        "revoked_cert_ratio",
+        "parent_subsidiary_risk_ratio",
+        "lifecycle_status_mix",
+        "contacts_per_supplier"
+      ],
+      "properties": {
+        "supplier_groups_count": { "type": "integer", "minimum": 1, "maximum": 50000 },
+        "legal_entities_per_group": { "$ref": "#/$defs/int_range" },
+        "sites_per_legal_entity": { "$ref": "#/$defs/int_range" },
+        "categories_per_supplier": { "$ref": "#/$defs/int_range" },
+        "cross_border_supplier_ratio": { "$ref": "#/$defs/ratio" },
+        "multi_buyer_supplier_ratio": { "$ref": "#/$defs/ratio" },
+        "subcontractor_tier_ratio": { "$ref": "#/$defs/ratio" },
+        "duplicate_erp_id_ratio": { "$ref": "#/$defs/ratio" },
+        "category_change_over_time_ratio": { "$ref": "#/$defs/ratio" },
+        "expired_cert_ratio": { "$ref": "#/$defs/ratio" },
+        "revoked_cert_ratio": { "$ref": "#/$defs/ratio" },
+        "parent_subsidiary_risk_ratio": { "$ref": "#/$defs/ratio" },
+        "lifecycle_status_mix": { "$ref": "#/$defs/ratio_map" },
+        "contacts_per_supplier": { "$ref": "#/$defs/int_range" }
+      }
+    },
+    "contracts_and_amendments": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "min_contracts_per_supplier",
+        "max_contracts_per_supplier",
+        "contract_family_mix",
+        "line_type_mix",
+        "lines_per_contract",
+        "multi_entity_contract_ratio",
+        "multi_site_contract_ratio",
+        "amendments_per_contract",
+        "amendment_status_mix",
+        "unauthorized_signatory_ratio",
+        "mid_month_effective_amendment_ratio",
+        "pricing_method_mix",
+        "renewal_option_ratio",
+        "payment_terms_net_days_choices",
+        "retainage_contract_ratio",
+        "rebate_program_ratio"
+      ],
+      "properties": {
+        "min_contracts_per_supplier": { "type": "integer", "minimum": 1, "maximum": 20 },
+        "max_contracts_per_supplier": { "type": "integer", "minimum": 1, "maximum": 30 },
+        "contract_family_mix": { "$ref": "#/$defs/ratio_map" },
+        "line_type_mix": { "$ref": "#/$defs/ratio_map" },
+        "lines_per_contract": { "$ref": "#/$defs/int_range" },
+        "multi_entity_contract_ratio": { "$ref": "#/$defs/ratio" },
+        "multi_site_contract_ratio": { "$ref": "#/$defs/ratio" },
+        "amendments_per_contract": { "$ref": "#/$defs/int_range" },
+        "amendment_status_mix": { "$ref": "#/$defs/ratio_map" },
+        "unauthorized_signatory_ratio": { "$ref": "#/$defs/ratio" },
+        "mid_month_effective_amendment_ratio": { "$ref": "#/$defs/ratio" },
+        "pricing_method_mix": { "$ref": "#/$defs/ratio_map" },
+        "renewal_option_ratio": { "$ref": "#/$defs/ratio" },
+        "payment_terms_net_days_choices": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "integer", "minimum": 0, "maximum": 180 }
+        },
+        "retainage_contract_ratio": { "$ref": "#/$defs/ratio" },
+        "rebate_program_ratio": { "$ref": "#/$defs/ratio" }
+      }
+    },
+    "commercial_catalog": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "goods_items_count",
+        "service_items_count",
+        "commodities_count",
+        "uom_conversions_enabled",
+        "indexation_benchmarks"
+      ],
+      "properties": {
+        "goods_items_count": { "type": "integer", "minimum": 5, "maximum": 50000 },
+        "service_items_count": { "type": "integer", "minimum": 2, "maximum": 5000 },
+        "commodities_count": { "type": "integer", "minimum": 2, "maximum": 500 },
+        "uom_conversions_enabled": { "type": "boolean" },
+        "indexation_benchmarks": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 2 }
+        }
+      }
+    },
+    "procurement_and_fulfillment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pos_per_contract_per_year",
+        "po_lines_per_po",
+        "po_change_order_ratio",
+        "split_delivery_ratio",
+        "short_delivery_ratio",
+        "late_delivery_ratio",
+        "late_delivery_days_range",
+        "rejection_return_ratio",
+        "service_entry_sla_breach_ratio",
+        "quantity_tolerance_pct",
+        "price_tolerance_pct"
+      ],
+      "properties": {
+        "pos_per_contract_per_year": { "$ref": "#/$defs/int_range" },
+        "po_lines_per_po": { "$ref": "#/$defs/int_range" },
+        "po_change_order_ratio": { "$ref": "#/$defs/ratio" },
+        "split_delivery_ratio": { "$ref": "#/$defs/ratio" },
+        "short_delivery_ratio": { "$ref": "#/$defs/ratio" },
+        "late_delivery_ratio": { "$ref": "#/$defs/ratio" },
+        "late_delivery_days_range": { "$ref": "#/$defs/int_range" },
+        "rejection_return_ratio": { "$ref": "#/$defs/ratio" },
+        "service_entry_sla_breach_ratio": { "$ref": "#/$defs/ratio" },
+        "quantity_tolerance_pct": { "$ref": "#/$defs/decimal_str" },
+        "price_tolerance_pct": { "$ref": "#/$defs/decimal_str" }
+      }
+    },
+    "quality_and_warranty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "inspection_rate",
+        "ncr_rate_on_inspected",
+        "capa_required_on_ncr_ratio",
+        "warranty_claim_rate",
+        "warranty_replacement_billed_ratio",
+        "warranty_duration_months_choices",
+        "replacement_due_days_range",
+        "certificate_types"
+      ],
+      "properties": {
+        "inspection_rate": { "$ref": "#/$defs/ratio" },
+        "ncr_rate_on_inspected": { "$ref": "#/$defs/ratio" },
+        "capa_required_on_ncr_ratio": { "$ref": "#/$defs/ratio" },
+        "warranty_claim_rate": { "$ref": "#/$defs/ratio" },
+        "warranty_replacement_billed_ratio": { "$ref": "#/$defs/ratio" },
+        "warranty_duration_months_choices": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "integer", "minimum": 1, "maximum": 120 }
+        },
+        "replacement_due_days_range": { "$ref": "#/$defs/int_range" },
+        "certificate_types": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 2 }
+        }
+      }
+    },
+    "maintenance_and_eam": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "assets_per_plant",
+        "pm_plans_per_asset",
+        "work_orders_per_contract_per_month",
+        "uncompleted_pm_billed_ratio",
+        "missing_task_evidence_ratio",
+        "tech_done_without_contract_accept_ratio",
+        "downtime_event_rate"
+      ],
+      "properties": {
+        "assets_per_plant": { "$ref": "#/$defs/int_range" },
+        "pm_plans_per_asset": { "$ref": "#/$defs/int_range" },
+        "work_orders_per_contract_per_month": { "$ref": "#/$defs/int_range" },
+        "uncompleted_pm_billed_ratio": { "$ref": "#/$defs/ratio" },
+        "missing_task_evidence_ratio": { "$ref": "#/$defs/ratio" },
+        "tech_done_without_contract_accept_ratio": { "$ref": "#/$defs/ratio" },
+        "downtime_event_rate": { "$ref": "#/$defs/ratio" }
+      }
+    },
+    "finance_fx_and_recovery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stale_price_invoice_ratio",
+        "overbilled_qty_invoice_ratio",
+        "duplicate_invoice_ratio",
+        "invoice_hold_ratio",
+        "credit_entitlement_overdue_ratio",
+        "credit_partial_application_ratio",
+        "payment_run_frequency_days",
+        "fx_providers",
+        "fx_rate_types",
+        "fx_rounding_mode",
+        "fx_mismatch_ratio",
+        "fx_republished_correction_ratio",
+        "rounding_decimal_places"
+      ],
+      "properties": {
+        "stale_price_invoice_ratio": { "$ref": "#/$defs/ratio" },
+        "overbilled_qty_invoice_ratio": { "$ref": "#/$defs/ratio" },
+        "duplicate_invoice_ratio": { "$ref": "#/$defs/ratio" },
+        "invoice_hold_ratio": { "$ref": "#/$defs/ratio" },
+        "credit_entitlement_overdue_ratio": { "$ref": "#/$defs/ratio" },
+        "credit_partial_application_ratio": { "$ref": "#/$defs/ratio" },
+        "payment_run_frequency_days": { "type": "integer", "minimum": 1, "maximum": 30 },
+        "fx_providers": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 2 }
+        },
+        "fx_rate_types": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "enum": ["SPOT", "AVG_MONTHLY", "FIXING_PREV_DAY", "CONTRACT_FIXED"] }
+        },
+        "fx_rounding_mode": { "enum": ["ROUND_HALF_UP", "ROUND_HALF_EVEN", "ROUND_DOWN"] },
+        "fx_mismatch_ratio": { "$ref": "#/$defs/ratio" },
+        "fx_republished_correction_ratio": { "$ref": "#/$defs/ratio" },
+        "rounding_decimal_places": { "type": "integer", "minimum": 0, "maximum": 4 }
+      }
+    },
+    "trade_and_tariffs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cross_border_shipment_ratio",
+        "hs_code_systems",
+        "tariff_measure_count",
+        "unsupported_tariff_surcharge_ratio",
+        "incoterms_enabled",
+        "origin_preference_programs"
+      ],
+      "properties": {
+        "cross_border_shipment_ratio": { "$ref": "#/$defs/ratio" },
+        "hs_code_systems": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "enum": ["HTS_US", "CN_EU", "HS_GLOBAL"] }
+        },
+        "tariff_measure_count": { "type": "integer", "minimum": 1, "maximum": 500 },
+        "unsupported_tariff_surcharge_ratio": { "$ref": "#/$defs/ratio" },
+        "incoterms_enabled": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "enum": ["EXW", "FCA", "FAS", "FOB", "CFR", "CIF", "CPT", "CIP", "DAP", "DPU", "DDP"] }
+        },
+        "origin_preference_programs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 2 }
+        }
+      }
+    },
+    "risk_and_sanctions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "screening_sources",
+        "potential_sanctions_match_ratio",
+        "false_positive_common_name_ratio",
+        "beneficial_ownership_depth",
+        "sanctions_list_refresh_days"
+      ],
+      "properties": {
+        "screening_sources": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 2 }
+        },
+        "potential_sanctions_match_ratio": { "$ref": "#/$defs/ratio" },
+        "false_positive_common_name_ratio": { "$ref": "#/$defs/ratio" },
+        "beneficial_ownership_depth": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "sanctions_list_refresh_days": { "type": "integer", "minimum": 1, "maximum": 30 }
+      }
+    },
+    "source_systems_and_events": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "connectors",
+        "generate_documents",
+        "document_formats",
+        "dms_document_replacement_ratio",
+        "duplicate_webhook_ratio",
+        "late_event_ratio",
+        "email_thread_generation_rate",
+        "max_generated_documents"
+      ],
+      "properties": {
+        "connectors": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 2 }
+        },
+        "generate_documents": { "type": "boolean" },
+        "document_formats": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "enum": ["PDF", "DOCX", "EML", "CSV", "JSON"] }
+        },
+        "dms_document_replacement_ratio": { "$ref": "#/$defs/ratio" },
+        "duplicate_webhook_ratio": { "$ref": "#/$defs/ratio" },
+        "late_event_ratio": { "$ref": "#/$defs/ratio" },
+        "email_thread_generation_rate": { "$ref": "#/$defs/ratio" },
+        "max_generated_documents": { "type": "integer", "minimum": 0, "maximum": 50000 }
+      }
+    },
+    "scenarios_and_injection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled_core_scenarios",
+        "enabled_cross_cutting",
+        "isolate_scenario_entities",
+        "exception_mix_ratio",
+        "authorized_exception_ratio",
+        "incomplete_evidence_ratio",
+        "expected_outcomes_in_isolated_fixtures_only"
+      ],
+      "properties": {
+        "enabled_core_scenarios": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": ["C01", "G02", "S07", "A01", "E03", "E04", "E01", "G03", "S03", "Q02", "L02", "M01", "A03", "R02"]
+          }
+        },
+        "enabled_cross_cutting": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": ["X01", "X02", "X03", "X04", "X05", "X06", "X07", "X08", "X09", "X10", "X11", "X12", "X13", "X14", "X15"]
+          }
+        },
+        "isolate_scenario_entities": { "type": "boolean" },
+        "exception_mix_ratio": { "$ref": "#/$defs/ratio" },
+        "authorized_exception_ratio": { "$ref": "#/$defs/ratio" },
+        "incomplete_evidence_ratio": { "$ref": "#/$defs/ratio" },
+        "expected_outcomes_in_isolated_fixtures_only": { "const": true }
+      }
+    }
+  },
+  "$defs": {
+    "iso_country": { "type": "string", "pattern": "^[A-Z]{2}$" },
+    "iso_currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+    "decimal_str": { "type": "string", "pattern": "^[0-9]{1,8}(\\.[0-9]{1,4})?$" },
+    "ratio": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+    "int_range": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "prefixItems": [
+        { "type": "integer", "minimum": 0 },
+        { "type": "integer", "minimum": 0 }
+      ]
+    },
+    "ratio_map": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+    }
+  }
+}

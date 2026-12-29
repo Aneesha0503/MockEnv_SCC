@@ -1,11 +1,15 @@
-"""Bearer token authentication with strict source/admin role separation."""
+"""Bearer token authentication enforcing distinct SOURCE_API_KEY (read-only) and ADMIN_API_KEY (admin/mutations).
+
+Controlled by MOCK_AUTH_ENABLED (default: true). When disabled explicitly in local development,
+requests are allowed without tokens for convenient UI browsing.
+"""
 
 from __future__ import annotations
 
 import hmac
 from typing import Literal
 
-from fastapi import Depends, Request
+from fastapi import Request
 
 from app.errors import ApiError
 from app.settings import Settings
@@ -24,25 +28,38 @@ def _extract_bearer_token(request: Request) -> str:
 
 
 def _identify_role(token: str, settings: Settings) -> Role:
-    if hmac.compare_digest(token, settings.admin_api_key):
+    if settings.admin_api_key and hmac.compare_digest(token, settings.admin_api_key):
         return "admin"
-    if hmac.compare_digest(token, settings.source_api_key):
+    if settings.source_api_key and hmac.compare_digest(token, settings.source_api_key):
         return "source"
     raise ApiError(401, "UNAUTHORIZED", "Invalid API token")
 
 
 def require_source_or_admin_read(request: Request) -> Role:
-    """Read-only source APIs accept SOURCE_API_KEY or explicit admin read token."""
+    """Enforce read-only SOURCE_API_KEY or ADMIN_API_KEY when MOCK_AUTH_ENABLED=true."""
     settings: Settings = request.app.state.settings
+    if not settings.auth_enabled:
+        auth = request.headers.get("Authorization")
+        if not auth:
+            return "source"
+        return _identify_role(_extract_bearer_token(request), settings)
     token = _extract_bearer_token(request)
     return _identify_role(token, settings)
 
 
 def require_admin(request: Request) -> Role:
-    """Control/admin endpoints require ADMIN_API_KEY; SOURCE_API_KEY gets 403."""
+    """Enforce ADMIN_API_KEY when MOCK_AUTH_ENABLED=true; reject SOURCE_API_KEY with 403."""
     settings: Settings = request.app.state.settings
+    if not settings.auth_enabled:
+        auth = request.headers.get("Authorization")
+        if not auth:
+            return "admin"
+        role = _identify_role(_extract_bearer_token(request), settings)
+        if role != "admin":
+            raise ApiError(403, "FORBIDDEN", "Admin API token required for this endpoint")
+        return role
     token = _extract_bearer_token(request)
     role = _identify_role(token, settings)
     if role != "admin":
-        raise ApiError(403, "FORBIDDEN", "Admin token required for this endpoint")
+        raise ApiError(403, "FORBIDDEN", "Source read-only token is not permitted on admin endpoints")
     return role

@@ -21,13 +21,12 @@ from migrations.sql_loader import split_sql_statements
 HANDOFF_DIR = Path(__file__).resolve().parents[2] / "scc-handoff"
 
 
-def test_settings_rejects_identical_tokens_and_prod_db(tmp_path: Path) -> None:
+def test_settings_rejects_empty_source_token_and_prod_db(tmp_path: Path) -> None:
     with pytest.raises(SettingsError):
         Settings(
             mock_db_url="postgresql+psycopg://u:p@127.0.0.1:5432/scc_mock",
             mock_db_name="scc_mock",
-            source_api_key="same-token",
-            admin_api_key="same-token",
+            source_api_key="",
             storage_root=tmp_path / "storage",
             handoff_dir=HANDOFF_DIR,
             frontend_origins=("http://127.0.0.1:5173",),
@@ -41,7 +40,6 @@ def test_settings_rejects_identical_tokens_and_prod_db(tmp_path: Path) -> None:
             mock_db_url="postgresql+psycopg://u:p@127.0.0.1:5432/production",
             mock_db_name="production",
             source_api_key="src-tok",
-            admin_api_key="adm-tok",
             storage_root=tmp_path / "storage",
             handoff_dir=HANDOFF_DIR,
             frontend_origins=("http://127.0.0.1:5173",),

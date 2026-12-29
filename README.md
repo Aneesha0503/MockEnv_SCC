@@ -1,76 +1,62 @@
-# Kaveri Auto Works — SCC Mock Manufacturing Enterprise Environment
+# SCC v4 — Mock Multinational Automotive Enterprise Environment
 
-Independent, synthetic manufacturing enterprise environment providing mock source-system evidence and control tooling for the Supplier Contract Control (SCC) platform.
-
-> **Authoritative baseline:** [`scc-handoff/`](scc-handoff/README_FIRST.md) governs the schema, fixtures, templates, API contracts, and staged roadmap. Earlier Phase 01 design documents under `docs/` are preserved as superseded historical references.
->
-> **Current implemented baseline:** **Stage 05** (Stages 01–04 core verticals + versioned config editing, `CUSTOM_GOODS` generator, template revisions, and incremental cursor hardening). Fictional enterprise **Kaveri Auto Works** (`KAW`), INR pre-tax only. No SCC compliance verification, findings, or obligation extraction is implemented here.
+Independent, deterministic, multi-currency mock manufacturing enterprise environment aligned with the **SCC Canonical Data Schema v4.0** (`v4- final/`).
 
 ## Quick Start (Docker Compose)
-
-1. Copy `.env.example` to `.env` and set **two distinct** random values for `SOURCE_API_KEY` and `ADMIN_API_KEY`, plus a local `MOCK_DB_PASSWORD`:
+1. Copy `.env.example` to `.env` and set `MOCK_DB_PASSWORD`, `V4_APP_DB_PASSWORD`, `SOURCE_API_KEY`, and `ADMIN_API_KEY`:
    ```powershell
    Copy-Item .env.example .env
    ```
-   If local PostgreSQL already occupies port `5432`, set `MOCK_DB_HOST_PORT=5433` in `.env`.
+   - **`MOCK_AUTH_ENABLED=true` (default):** Enforces distinct Bearer tokens (`SOURCE_API_KEY` for read-only `/api/v1/v4/source/*`, `ADMIN_API_KEY` for `/api/v1/v4/*` & `/api/v1/admin/*` control/mutation endpoints).
+   - Set `MOCK_AUTH_ENABLED=false` in `.env` **only** if you want tokenless local UI browsing on `http://127.0.0.1:5173`.
 
-2. Start PostgreSQL, backend (runs Alembic `001_core` + `002_goods`), and frontend:
+2. Start PostgreSQL 17, backend, and frontend:
    ```powershell
    docker compose up --build -d
    ```
 
-3. Open the Control Center UI:
-   - **UI:** `http://127.0.0.1:5173`
-   - **Backend API:** `http://127.0.0.1:8080`
+3. Endpoints & UI:
+   - **Control Center:** `http://127.0.0.1:5173`
+   - **Interactive v4 SVG ERD:** `http://127.0.0.1:5173/v4-erd.html`
+   - **Backend OpenAPI docs:** `http://127.0.0.1:8080/docs`
    - **Health check:** `http://127.0.0.1:8080/healthz`
-   - **OpenAPI docs:** `http://127.0.0.1:8080/docs`
 
-4. Unlock the UI by pasting your `ADMIN_API_KEY` (stored strictly in browser memory — never persisted to local storage).
+## Architecture Summary
+- **13 Source-Side Enterprise Schemas · 149 Canonical Tables** (`scc_v4_mock`): `platform`, `organisation`, `commercial`, `supplier`, `document`, `contract`, `procurement`, `quality`, `maintenance`, `finance` (incl. multi-currency FX), `trade` (HS/tariffs/origin), `risk` (sanctions screening & depth-2 beneficial ownership), and `communication`.
+- **Single Authoritative Synthetic Clock:** `public.v4_simulation_state` (`current_business_time`, RLS-protected). Generators, event mutations, and clock-tick transitions never stamp host `datetime.now()`.
+- **Database Security & RLS:** `147/149` canonical tables enforce `ENABLE` + `FORCE ROW LEVEL SECURITY`. All typed read-only source APIs execute under the non-superuser, `NOBYPASSRLS`, `SELECT`-only role **`scc_app`**. Owner role (`scc_mock`) is used exclusively for migrations, resets, generation, and event execution.
+- **SCC-owned schemas intentionally excluded** (`integration`, `mapping`, `obligation`, `evidence`, `assurance`, `monitoring`, `configuration`, `analytics`).
+- **Strict Goods vs. Service Separation:** Physical goods (`master_supply`, `framework`) flow through `procurement.goods_receipts`; non-goods (`maintenance`, `logistics`, `it_saas`, `msa_sow`, `construction_capex`) flow exclusively through `procurement.service_entries`.
+- **Realistic Multi-Format Documents:** Real `.pdf`, `.docx`, `.eml`, and `.json` files stored under `./storage/v4/current_run/` with verified SHA-256 digests, bilingual executive headers for non-English jurisdictions, US industrial tax exemption certificates, and genuine new-byte DMS replacements.
+- **Isolated Golden Scenario Manifest:** Zero scenario IDs (`S07`, `G02`, `A01`, etc.) in live enterprise business keys; expectations reside strictly in `storage/v4/isolated_fixtures/expected_outcomes.json` (never exposed via source APIs).
+- **14-section Multinational Configuration Catalog:** Presets `dev_balanced` (default, `< 200 MB`, replaces previous run), `smoke_mini`, and `v4_full_scale`.
+- **Parameterized, Repeatable, Idempotent Event Engine:** 10 triggers (`EXECUTE_AMENDMENT`, `POST_GOODS_RECEIPT`, `SUBMIT_INVOICE`, `COMPLETE_PM_WORK_ORDER`, `ISSUE_WARRANTY_CLAIM`, `REPUBLISH_FX_RATE`, `EXPIRE_SUPPLIER_CERT`, `INGEST_SANCTIONS_MATCH`, `REPLACE_DMS_DOCUMENT`, `MARK_CREDIT_OVERDUE`) + `POST /api/v1/v4/clock/advance` with automatic past-due cert/credit transitions.
 
-5. Click **Initialize Stage 01** on the Overview page to populate the canonical goods scenario (`SUP-001`, `CON-001`, `CV-001`, `CV-002`, `PO-1001`, `GR-1001`, `QI-GR-1001`, `INV-1001`, and 5 deterministic PDFs).
+## Typed Read-Only v4 Source APIs (`/api/v1/v4/source/*`)
+Authenticated via `SOURCE_API_KEY`, backed by read-only `NOBYPASSRLS` role `scc_app`:
+- `/suppliers`, `/suppliers/{id}`
+- `/contracts`, `/contracts/{id}`
+- `/purchase-orders`, `/purchase-orders/{id}`
+- `/goods-receipts`, `/service-entries`
+- `/invoices`, `/invoices/{id}`, `/credit-entitlements`, `/fx-rates`
+- `/work-orders`, `/inspections`, `/tariff-measures`, `/screening-matches`, `/messages`
+- `/documents`, `/documents/{id}/download` (with `X-Content-SHA256`)
+- `/changes?cursor=...&limit=...` (replayable incremental change stream)
 
-## Verification Commands
+## Key Paths
+- `backend/migrations_v4/sql/` — v4 physical PostgreSQL DDL (`000_bootstrap.sql` – `007_runtime_role_and_sim_state.sql`)
+- `backend/app/v4/` — config schema, presets, validator, generator (`master_data.py`, `doc_renderer.py`, `contracts.py`, `scenarios.py`, `orchestrator.py`), event engine (`events.py`), DB setup (`db_setup.py`), and ERD generator
+- `backend/app/api/v4_source.py` — typed read-only source-system APIs (`scc_app` role)
+- `backend/app/api/v4_admin.py` — admin config, generation, browse, event execution, and clock endpoints
+- `backend/tests/test_v4_audit_exit.py` — automated Manager Round 2 Exit Checklist suite
+- `frontend/` — React + TypeScript Control Center UI + `public/v4-erd.html`
+- `v4- final/` — target v4.0 logical architecture & schema reference package
 
-### Reference package checks
+## Verification
+Run against a **disposable test DB (`scc_v4_test`)** so live `scc_v4_mock` storage paths are never overwritten:
 ```powershell
-python scc-handoff/verification/check_fixtures.py
-python scc-handoff/verification/validate_config.py
-python scc-handoff/verification/render_reference.py --out ./tmp/reference-pdfs
+$env:TEST_V4_DB_URL="postgresql+psycopg://scc_mock:<password>@127.0.0.1:5433/scc_v4_test"
+$env:TEST_V4_DB_NAME="scc_v4_test"
+$env:V4_APP_DB_PASSWORD="scc_app_local_readonly"
+backend\.venv\Scripts\pytest.exe -v backend\tests\test_v4_schema_and_generator.py backend\tests\test_v4_events.py backend\tests\test_v4_audit_exit.py
 ```
-
-### Backend pytest suite (requires disposable PostgreSQL)
-```powershell
-cd backend
-$env:TEST_MOCK_DB_URL="postgresql+psycopg://scc_mock:<password>@127.0.0.1:5432/scc_mock"
-$env:TEST_MOCK_DB_NAME="scc_mock"
-pytest -v
-```
-
-### Live smoke test (disposable mock environment only)
-```powershell
-$env:SOURCE_API_KEY="<your-source-key>"
-$env:ADMIN_API_KEY="<your-admin-key>"
-python scc-handoff/verification/smoke_live.py --stage 5 --reset
-```
-
-### Frontend build
-```powershell
-cd frontend
-npm install
-npm run build
-```
-
-## Reset Safety
-
-- Destructive reset (`POST /api/v1/admin/reset`) requires:
-  - `ADMIN_API_KEY` bearer token (`SOURCE_API_KEY` receives `403`).
-  - Matching `expected_epoch`.
-  - Exact confirmation string `"RESET KAW MOCK"`.
-  - Connected `current_database()` strictly matching `MOCK_DB_NAME` (forbidden DB names such as `postgres`, `prod`, `production` are always rejected).
-- Only files under `STORAGE_ROOT/epoch_<N>/` are removed during reset.
-- Never point `MOCK_DB_URL` at any non-mock database.
-
-## Stage Boundaries
-
-- **Implemented:** Stage 01 (`001_core` + `002_goods`), Stage 02 (quality/replacements, events, clock, EML mailbox), Stage 03 (`003_services`, EAM/WFM/SES), Stage 04 (`004_recovery`, claims/settlements/credits/applications), and Stage 05 (config versioning, `CUSTOM_GOODS` generator, protected template revisions, incremental cursor hardening).
-- **Deferred (optional):** Stage 06 (`005_optional.sql`, supplemental scenarios `G04/G05`, `S03/S04`, `R02`, background volume).

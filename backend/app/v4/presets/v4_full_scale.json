@@ -1,0 +1,211 @@
+{
+  "meta": {
+    "config_version": "4.0.0",
+    "profile": "v4_full_scale",
+    "seed": 20260401,
+    "tenant_key": "global-auto-full",
+    "enterprise_name": "Apex Global Automotive Corp.",
+    "headquarters_country": "US",
+    "headquarters_timezone": "America/Detroit",
+    "reporting_currency": "USD",
+    "default_language": "en-US",
+    "generation_batch_size": 500,
+    "replace_previous_run": true,
+    "max_storage_mb": 4096
+  },
+  "clock_and_horizon": {
+    "business_start": "2026-01-01T00:00:00Z",
+    "history_start": "2024-01-01",
+    "history_end": "2026-12-31",
+    "snapshot_as_of": "2026-06-30T23:59:59Z",
+    "interval_convention": "[from,to)",
+    "use_site_local_calendars": true,
+    "holiday_calendar_countries": [
+      "US", "CA", "MX", "BR", "AR", "DE", "FR", "GB", "ES", "IT",
+      "NL", "BE", "PL", "CZ", "HU", "RO", "SE", "AT", "CH", "TR",
+      "JP", "KR", "CN", "IN", "TH", "VN", "MY", "ID", "AU", "ZA",
+      "MA", "SG"
+    ]
+  },
+  "enterprise_scale": {
+    "countries_count": 32,
+    "regions": ["NA", "EMEA", "APAC", "LATAM"],
+    "buyer_legal_entities_count": 55,
+    "business_units_count": 12,
+    "sites_count": 220,
+    "site_type_mix": {
+      "plant": 0.35,
+      "warehouse": 0.25,
+      "rd_center": 0.10,
+      "service_center": 0.15,
+      "corporate_office": 0.10,
+      "project_site": 0.05
+    },
+    "cost_centres_per_entity": [4, 12],
+    "product_programs_count": 18,
+    "procurement_categories_count": 45,
+    "currencies_enabled": [
+      "USD", "EUR", "MXN", "JPY", "INR", "CNY", "GBP", "BRL",
+      "KRW", "CAD", "CHF", "PLN", "CZK", "THB", "VND"
+    ],
+    "languages_enabled": ["en", "de", "es", "ja", "zh", "pt", "fr", "ko", "hi"]
+  },
+  "suppliers": {
+    "supplier_groups_count": 10000,
+    "legal_entities_per_group": [1, 4],
+    "sites_per_legal_entity": [1, 5],
+    "categories_per_supplier": [1, 4],
+    "cross_border_supplier_ratio": 0.40,
+    "multi_buyer_supplier_ratio": 0.55,
+    "subcontractor_tier_ratio": 0.15,
+    "duplicate_erp_id_ratio": 0.08,
+    "category_change_over_time_ratio": 0.06,
+    "expired_cert_ratio": 0.05,
+    "revoked_cert_ratio": 0.01,
+    "parent_subsidiary_risk_ratio": 0.03,
+    "lifecycle_status_mix": {
+      "active": 0.85,
+      "onboarding": 0.05,
+      "probation": 0.04,
+      "suspended": 0.03,
+      "inactive": 0.03
+    },
+    "contacts_per_supplier": [1, 4]
+  },
+  "contracts_and_amendments": {
+    "min_contracts_per_supplier": 3,
+    "max_contracts_per_supplier": 6,
+    "contract_family_mix": {
+      "master_supply": 0.30,
+      "framework": 0.20,
+      "msa_sow": 0.20,
+      "maintenance": 0.12,
+      "logistics": 0.08,
+      "it_saas": 0.05,
+      "construction_capex": 0.05
+    },
+    "line_type_mix": {
+      "goods": 0.50,
+      "service": 0.25,
+      "hybrid_deliverable": 0.10,
+      "milestone": 0.07,
+      "subscription": 0.05,
+      "capacity": 0.03
+    },
+    "lines_per_contract": [2, 12],
+    "multi_entity_contract_ratio": 0.30,
+    "multi_site_contract_ratio": 0.55,
+    "amendments_per_contract": [0, 6],
+    "amendment_status_mix": {
+      "executed": 0.72,
+      "draft_unsigned": 0.12,
+      "pending_approval": 0.06,
+      "rejected": 0.04,
+      "disputed": 0.03,
+      "superseded": 0.03
+    },
+    "unauthorized_signatory_ratio": 0.02,
+    "mid_month_effective_amendment_ratio": 0.25,
+    "pricing_method_mix": {
+      "unit": 0.40,
+      "fixed": 0.20,
+      "tiered": 0.12,
+      "indexed": 0.10,
+      "cost_plus": 0.05,
+      "milestone": 0.08,
+      "rate_card": 0.05
+    },
+    "renewal_option_ratio": 0.45,
+    "payment_terms_net_days_choices": [15, 30, 45, 60, 90],
+    "retainage_contract_ratio": 0.10,
+    "rebate_program_ratio": 0.18
+  },
+  "commercial_catalog": {
+    "goods_items_count": 5000,
+    "service_items_count": 500,
+    "commodities_count": 60,
+    "uom_conversions_enabled": true,
+    "indexation_benchmarks": ["STEEL_HRC", "ALUMINUM_LME", "COPPER_COMEX", "RESIN_PP", "CPI_US", "DIESEL_DOE"]
+  },
+  "procurement_and_fulfillment": {
+    "pos_per_contract_per_year": [2, 12],
+    "po_lines_per_po": [1, 8],
+    "po_change_order_ratio": 0.12,
+    "split_delivery_ratio": 0.22,
+    "short_delivery_ratio": 0.08,
+    "late_delivery_ratio": 0.10,
+    "late_delivery_days_range": [2, 28],
+    "rejection_return_ratio": 0.05,
+    "service_entry_sla_breach_ratio": 0.08,
+    "quantity_tolerance_pct": "2.00",
+    "price_tolerance_pct": "0.50"
+  },
+  "quality_and_warranty": {
+    "inspection_rate": 0.65,
+    "ncr_rate_on_inspected": 0.06,
+    "capa_required_on_ncr_ratio": 0.70,
+    "warranty_claim_rate": 0.04,
+    "warranty_replacement_billed_ratio": 0.18,
+    "warranty_duration_months_choices": [12, 24, 36, 60],
+    "replacement_due_days_range": [7, 21],
+    "certificate_types": ["IATF_16949", "ISO_9001", "ISO_14001", "ISO_45001", "AS9100", "TISAX"]
+  },
+  "maintenance_and_eam": {
+    "assets_per_plant": [15, 60],
+    "pm_plans_per_asset": [1, 3],
+    "work_orders_per_contract_per_month": [1, 6],
+    "uncompleted_pm_billed_ratio": 0.10,
+    "missing_task_evidence_ratio": 0.08,
+    "tech_done_without_contract_accept_ratio": 0.12,
+    "downtime_event_rate": 0.08
+  },
+  "finance_fx_and_recovery": {
+    "stale_price_invoice_ratio": 0.08,
+    "overbilled_qty_invoice_ratio": 0.06,
+    "duplicate_invoice_ratio": 0.01,
+    "invoice_hold_ratio": 0.05,
+    "credit_entitlement_overdue_ratio": 0.20,
+    "credit_partial_application_ratio": 0.25,
+    "payment_run_frequency_days": 7,
+    "fx_providers": ["ECB_REF", "FED_H10", "REUTERS_WM", "INTERNAL_TREASURY"],
+    "fx_rate_types": ["SPOT", "AVG_MONTHLY", "FIXING_PREV_DAY", "CONTRACT_FIXED"],
+    "fx_rounding_mode": "ROUND_HALF_UP",
+    "fx_mismatch_ratio": 0.08,
+    "fx_republished_correction_ratio": 0.03,
+    "rounding_decimal_places": 2
+  },
+  "trade_and_tariffs": {
+    "cross_border_shipment_ratio": 0.35,
+    "hs_code_systems": ["HTS_US", "CN_EU", "HS_GLOBAL"],
+    "tariff_measure_count": 120,
+    "unsupported_tariff_surcharge_ratio": 0.10,
+    "incoterms_enabled": ["EXW", "FCA", "FOB", "CIF", "DAP", "DDP"],
+    "origin_preference_programs": ["USMCA", "EU_FTA", "MFN", "SECTION_301"]
+  },
+  "risk_and_sanctions": {
+    "screening_sources": ["OFAC_SDN", "EU_CONSOL", "UN_SC", "BIS_ENTITY", "UK_OFSI"],
+    "potential_sanctions_match_ratio": 0.005,
+    "false_positive_common_name_ratio": 0.015,
+    "beneficial_ownership_depth": 3,
+    "sanctions_list_refresh_days": 1
+  },
+  "source_systems_and_events": {
+    "connectors": ["ApexERP-NA", "ApexERP-EMEA", "ApexDMS", "ApexQMS", "ApexMail", "ApexEAM", "MockFXFeed", "MockTradeFeed", "MockSanctionsFeed"],
+    "generate_documents": true,
+    "document_formats": ["PDF", "DOCX", "EML", "CSV"],
+    "dms_document_replacement_ratio": 0.05,
+    "duplicate_webhook_ratio": 0.03,
+    "late_event_ratio": 0.04,
+    "email_thread_generation_rate": 0.35,
+    "max_generated_documents": 1000
+  },
+  "scenarios_and_injection": {
+    "enabled_core_scenarios": ["C01", "G02", "S07", "A01", "E03", "E04", "E01", "G03", "S03", "Q02", "L02", "M01", "A03", "R02"],
+    "enabled_cross_cutting": ["X01", "X02", "X03", "X04", "X05", "X06", "X07", "X08", "X09", "X10", "X11", "X12", "X13", "X14", "X15"],
+    "isolate_scenario_entities": true,
+    "exception_mix_ratio": 0.15,
+    "authorized_exception_ratio": 0.20,
+    "incomplete_evidence_ratio": 0.05,
+    "expected_outcomes_in_isolated_fixtures_only": true
+  }
+}

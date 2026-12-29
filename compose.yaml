@@ -22,7 +22,11 @@ services:
       dockerfile: backend/Dockerfile
     environment:
       MOCK_DB_URL: postgresql+psycopg://${MOCK_DB_USER:-scc_mock}:${MOCK_DB_PASSWORD:?Set MOCK_DB_PASSWORD in .env}@db:5432/${MOCK_DB_NAME:-scc_mock}
+      V4_DB_URL: postgresql+psycopg://${MOCK_DB_USER:-scc_mock}:${MOCK_DB_PASSWORD:?Set MOCK_DB_PASSWORD in .env}@db:5432/${V4_DB_NAME:-scc_v4_mock}
+      V4_APP_DB_PASSWORD: ${V4_APP_DB_PASSWORD:-scc_app_local_readonly}
+      V4_APP_DB_URL: postgresql+psycopg://scc_app:${V4_APP_DB_PASSWORD:-scc_app_local_readonly}@db:5432/${V4_DB_NAME:-scc_v4_mock}
       MOCK_DB_NAME: ${MOCK_DB_NAME:-scc_mock}
+      MOCK_AUTH_ENABLED: ${MOCK_AUTH_ENABLED:-true}
       SOURCE_API_KEY: ${SOURCE_API_KEY:?Set SOURCE_API_KEY in .env}
       ADMIN_API_KEY: ${ADMIN_API_KEY:?Set ADMIN_API_KEY in .env}
       STORAGE_ROOT: /app/storage

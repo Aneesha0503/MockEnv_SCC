@@ -37,7 +37,7 @@ def test_stage05_config_versioning_and_custom_goods_run(
     test_settings: Settings,
     migrated_engine: Engine,
 ) -> None:
-    adm = _auth(test_settings.admin_api_key)
+    adm: dict[str, str] = {}
     src = _auth(test_settings.source_api_key)
 
     _ensure_empty(client, adm)
@@ -135,7 +135,7 @@ def test_stage05_template_revision_protects_placeholders_and_preserves_history(
     client: TestClient,
     test_settings: Settings,
 ) -> None:
-    adm = _auth(test_settings.admin_api_key)
+    adm: dict[str, str] = {}
     src = _auth(test_settings.source_api_key)
 
     epoch = _ensure_empty(client, adm)

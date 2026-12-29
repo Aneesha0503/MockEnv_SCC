@@ -6,7 +6,6 @@ interface LayoutProps {
   activePage: NavPage;
   onSelectPage: (page: NavPage) => void;
   status: AdminStatus | null;
-  onSignOut: () => void;
   children: ReactNode;
 }
 
@@ -27,7 +26,7 @@ const PAGE_TITLES: Record<NavPage, string> = {
   explorer: "Enterprise Explorer",
 };
 
-export function Layout({ activePage, onSelectPage, status, onSignOut, children }: LayoutProps) {
+export function Layout({ activePage, onSelectPage, status, children }: LayoutProps) {
   return (
     <div className="app-shell">
       <aside className="sidebar">
@@ -49,11 +48,17 @@ export function Layout({ activePage, onSelectPage, status, onSignOut, children }
           ))}
         </nav>
         <div className="sidebar-footer">
-          <div>Fictional synthetic environment</div>
-          <div>Stage 05 active baseline</div>
-          <button type="button" className="btn btn-sm" onClick={onSignOut}>
-            Lock Session
-          </button>
+          <a
+            href="/v4-erd.html"
+            target="_blank"
+            rel="noreferrer"
+            className="btn btn-sm"
+            style={{ textAlign: "center", textDecoration: "none", display: "block", marginBottom: "0.5rem" }}
+          >
+            Open v4 Schema ERD ↗
+          </a>
+          <div>Multinational v4 source schema</div>
+          <div>13 domains · 149 tables</div>
         </div>
       </aside>
 

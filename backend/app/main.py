@@ -99,12 +99,16 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     from app.api.doc_maker_admin import router as doc_maker_admin_router
     from app.api.lifecycles_admin import router as lifecycles_admin_router
     from app.api.synth_admin import router as synth_admin_router
+    from app.api.v4_admin import router as v4_admin_router
+    from app.api.v4_source import router as v4_source_router
 
     app.include_router(admin_router)
     app.include_router(doc_maker_admin_router)
     app.include_router(doc_library_admin_router)
     app.include_router(lifecycles_admin_router)
     app.include_router(synth_admin_router)
+    app.include_router(v4_admin_router)
+    app.include_router(v4_source_router)
     app.include_router(source_router)
     return app
 

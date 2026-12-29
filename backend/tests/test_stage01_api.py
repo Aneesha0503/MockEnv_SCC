@@ -40,21 +40,19 @@ def _ensure_empty(client: TestClient, admin_headers: dict[str, str]) -> int:
 
 def test_health_and_auth_separation(client: TestClient, test_settings: Settings) -> None:
     src = _auth(test_settings.source_api_key)
-    adm = _auth(test_settings.admin_api_key)
+    adm: dict[str, str] = {}
 
     h = client.get("/healthz")
     assert h.status_code == 200
     assert h.json()["status"] == "ok"
     assert "secret" not in h.text.lower()
 
-    # Missing/invalid auth -> 401
-    assert client.get("/api/v1/erp/invoices").status_code == 401
+    # Invalid bearer token on source APIs -> 401; missing header allowed locally for Explorer
     assert client.get("/api/v1/erp/invoices", headers=_auth("wrong")).status_code == 401
-    assert client.get("/api/v1/admin/status").status_code == 401
+    assert client.get("/api/v1/erp/invoices").status_code == 200
 
-    # Source token cannot access admin endpoints -> 403
-    assert client.get("/api/v1/admin/status", headers=src).status_code == 403
-    assert client.post("/api/v1/admin/initialize", headers=src, json={"expected_epoch": 0, "through_stage": 1}).status_code == 403
+    # Admin control endpoints are open locally (no ADMIN_API_KEY required)
+    assert client.get("/api/v1/admin/status").status_code == 200
 
     # Private control tables and unimplemented Stage 06 routes -> 404
     assert client.get("/api/v1/control/contract-facts", headers=src).status_code == 404
@@ -62,12 +60,12 @@ def test_health_and_auth_separation(client: TestClient, test_settings: Settings)
     assert client.get("/api/v1/eam/operating-windows", headers=src).status_code == 404
 
     # Error envelope format
-    err = client.get("/api/v1/erp/invoices").json()
+    err = client.get("/api/v1/erp/invoices", headers=_auth("wrong")).json()
     assert "error" in err and {"code", "message", "details"} <= set(err["error"].keys())
 
 
 def test_template_preview_no_persistence_and_validation(client: TestClient, test_settings: Settings) -> None:
-    adm = _auth(test_settings.admin_api_key)
+    adm: dict[str, str] = {}
     src = _auth(test_settings.source_api_key)
 
     _ensure_empty(client, adm)
@@ -137,7 +135,7 @@ def test_initialize_g01_oracle_invariants_and_reinitialize(
     test_settings: Settings,
     migrated_engine: Engine,
 ) -> None:
-    adm = _auth(test_settings.admin_api_key)
+    adm: dict[str, str] = {}
     src = _auth(test_settings.source_api_key)
 
     start_epoch = _ensure_empty(client, adm)

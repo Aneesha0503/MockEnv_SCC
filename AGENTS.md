@@ -1,17 +1,19 @@
 # SCC Mock Manufacturing Enterprise Environment
 # Repository Agent Instructions
-For mock environment implementation, read
+For the target v4.0 architecture and logical schema design, read
+`v4- final/SCC_v4_Design_Package_README.md` (review/design only;
+not yet authorized for implementation or migration).
+
+For the currently running mock environment application, read
 `scc-handoff/AGENTS.md` and `scc-handoff/ROADMAP.md`.
+`scc-handoff/` remains the active runtime baseline (SQL migrations,
+fixtures, templates, API contracts) alongside
+`SCC_Contractual_Knowledge_Library_v0.2/` and
+`SCC_Document_Template_Library_v0.1/`.
 
-`scc-handoff/` is the authoritative implementation baseline
-(schema, fixtures, templates, API contracts, and staged
-roadmap). Earlier Phase 01 design documents under `docs/`
-are historical references and are superseded wherever they
-conflict with `scc-handoff/`.
-
-The engineering handoff governs the bounded implementation
-scope, database design, business fixtures, acceptance criteria
-and requested development stage.
+Earlier Phase 01 design documents, progress logs, retired `KAW`
+Excel schemas, and design snapshots have been moved to
+`archive/legacy_guidance/` as historical references only.
 ## 1. Role and Objective
 
 Act as a senior software engineer, enterprise architect,
@@ -47,9 +49,11 @@ architectural decisions or implementing functionality.
 
 Primary references:
 
-- docs/MOCK_ENVIRONMENT_SPECIFICATION.md
-- docs/references/SCC_finalized.md
-- docs/references/SCC_Technical_Architecture_Reference.md
+- `v4- final/SCC_v4_Design_Package_README.md` (target v4.0 logical design)
+- `scc-handoff/ROADMAP.md` (active running baseline)
+- `archive/legacy_guidance/docs/MOCK_ENVIRONMENT_SPECIFICATION.md` (historical)
+- `archive/legacy_guidance/docs/references/SCC_finalized.md` (historical)
+- `archive/legacy_guidance/docs/references/SCC_Technical_Architecture_Reference.md` (historical)
 
 Additional approved architecture, data model, implementation
 plan and decision documents should be consulted when available.

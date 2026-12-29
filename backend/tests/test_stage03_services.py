@@ -58,7 +58,7 @@ def test_stage03_services_lifecycle_and_oracle(
     test_settings: Settings,
     migrated_engine: Engine,
 ) -> None:
-    adm = _auth(test_settings.admin_api_key)
+    adm: dict[str, str] = {}
     src = _auth(test_settings.source_api_key)
 
     epoch = _reset_and_init_stage3(client, adm)
@@ -145,7 +145,7 @@ def test_stage03_invalid_wfm_event_rejected_and_rolled_back(
     test_settings: Settings,
     migrated_engine: Engine,
 ) -> None:
-    adm = _auth(test_settings.admin_api_key)
+    adm: dict[str, str] = {}
     epoch = _reset_and_init_stage3(client, adm)
     status = client.get("/api/v1/admin/status", headers=adm).json()
     run_id = status["run_id"]

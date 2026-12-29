@@ -45,13 +45,14 @@ class Settings:
     mock_db_url: str
     mock_db_name: str
     source_api_key: str
-    admin_api_key: str
     storage_root: Path
     handoff_dir: Path
     frontend_origins: tuple[str, ...]
     implemented_stage: int
     app_version: str
     allow_reset: bool
+    admin_api_key: str = ""
+    auth_enabled: bool = True
 
     def validate(self) -> None:
         if not self.mock_db_url or not self.mock_db_url.strip():
@@ -65,10 +66,10 @@ class Settings:
             )
         if not self.source_api_key or not self.source_api_key.strip():
             raise SettingsError("SOURCE_API_KEY must be set")
-        if not self.admin_api_key or not self.admin_api_key.strip():
-            raise SettingsError("ADMIN_API_KEY must be set")
-        if self.source_api_key == self.admin_api_key:
-            raise SettingsError("SOURCE_API_KEY and ADMIN_API_KEY must be distinct values")
+        if self.auth_enabled and (not self.admin_api_key or not self.admin_api_key.strip()):
+            raise SettingsError("ADMIN_API_KEY must be set when MOCK_AUTH_ENABLED is true")
+        if self.auth_enabled and self.admin_api_key.strip() == self.source_api_key.strip():
+            raise SettingsError("ADMIN_API_KEY and SOURCE_API_KEY must be distinct tokens")
         if self.implemented_stage < 1 or self.implemented_stage > 6:
             raise SettingsError("IMPLEMENTED_STAGE must be between 1 and 6")
         if not self.handoff_dir.is_dir():
@@ -96,6 +97,7 @@ def load_settings() -> Settings:
         mock_db_name=os.environ.get("MOCK_DB_NAME", "scc_mock").strip(),
         source_api_key=os.environ.get("SOURCE_API_KEY", "").strip(),
         admin_api_key=os.environ.get("ADMIN_API_KEY", "").strip(),
+        auth_enabled=_parse_bool(os.environ.get("MOCK_AUTH_ENABLED"), default=True),
         storage_root=Path(storage_raw).resolve() if storage_raw else _default_storage_root().resolve(),
         handoff_dir=Path(handoff_raw).resolve() if handoff_raw else _default_handoff_dir().resolve(),
         frontend_origins=origins,

@@ -58,7 +58,7 @@ def test_stage04_rebate_recovery_lifecycle_and_oracle(
     test_settings: Settings,
     migrated_engine: Engine,
 ) -> None:
-    adm = _auth(test_settings.admin_api_key)
+    adm: dict[str, str] = {}
     src = _auth(test_settings.source_api_key)
 
     epoch = _reset_and_init_stage4(client, adm)
@@ -134,7 +134,7 @@ def test_stage04_rejects_overapplication_and_wrong_supplier(
     test_settings: Settings,
     migrated_engine: Engine,
 ) -> None:
-    adm = _auth(test_settings.admin_api_key)
+    adm: dict[str, str] = {}
     epoch = _reset_and_init_stage4(client, adm)
     client.post(
         "/api/v1/admin/clock/advance",

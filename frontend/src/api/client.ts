@@ -457,4 +457,86 @@ export const api = {
     const suffix = qs.toString() ? `?${qs.toString()}` : "";
     return requestJson<Record<string, unknown>>(`/api/v1/admin/doc-library/generated${suffix}`, adminToken);
   },
+
+  getV4Schema: () =>
+    requestJson<Record<string, unknown>>("/api/v1/v4/config/schema", ""),
+
+  getV4Presets: () =>
+    requestJson<{ default: string; presets: string[] }>("/api/v1/v4/config/presets", ""),
+
+  getV4Preset: (presetName: string) =>
+    requestJson<{ preset: string; config_hash: string; config: Record<string, unknown> }>(
+      `/api/v1/v4/config/presets/${encodeURIComponent(presetName)}`,
+      "",
+    ),
+
+  validateV4Config: (config: Record<string, unknown>) =>
+    requestJson<{ valid: boolean; config_hash: string }>("/api/v1/v4/config/validate", "", {
+      method: "POST",
+      body: JSON.stringify(config),
+    }),
+
+  getV4SchemaStatus: () =>
+    requestJson<{ schemas: Record<string, number>; total_tables: number }>(
+      "/api/v1/v4/schema/status",
+      "",
+    ),
+
+  browseV4Domains: () =>
+    requestJson<{ domains: Array<{ schema: string; table_count: number }>; total_tables: number }>(
+      "/api/v1/v4/browse/domains",
+      "",
+    ),
+
+  browseV4Schema: (schema: string) =>
+    requestJson<{ schema: string; tables: Array<{ table: string; row_count: number }> }>(
+      `/api/v1/v4/browse/${encodeURIComponent(schema)}`,
+      "",
+    ),
+
+  browseV4Table: (schema: string, table: string, limit = 50, offset = 0) =>
+    requestJson<{
+      schema: string;
+      table: string;
+      tenant_id: string | null;
+      pagination: { total: number; limit: number; offset: number };
+      data: Array<Record<string, unknown>>;
+    }>(
+      `/api/v1/v4/browse/${encodeURIComponent(schema)}/${encodeURIComponent(table)}?limit=${limit}&offset=${offset}`,
+      "",
+    ),
+
+  generateV4Dataset: (preset: string, config?: Record<string, unknown>) =>
+    requestJson<{
+      tenant_id: string;
+      tenant_key: string;
+      profile: string;
+      seed: number;
+      config_hash: string;
+      storage_mb: number;
+      max_storage_mb: number;
+      counts: Record<string, number>;
+    }>("/api/v1/v4/generate", "", {
+      method: "POST",
+      body: JSON.stringify({ preset, config: config ?? null }),
+    }),
+
+  getV4Events: () =>
+    requestJson<{
+      events: Array<{ key: string; title: string; domain: string; scenario: string; description: string; status: string }>;
+      business_time: string;
+    }>("/api/v1/v4/events", ""),
+
+  executeV4Event: (eventKey: string) =>
+    requestJson<{ event_key: string; already_executed: boolean; outcome: string; details?: Record<string, unknown> }>(
+      `/api/v1/v4/events/${encodeURIComponent(eventKey)}/execute`,
+      "",
+      { method: "POST" },
+    ),
+
+  advanceV4Clock: (to: string) =>
+    requestJson<{ business_time: string; status: string }>("/api/v1/v4/clock/advance", "", {
+      method: "POST",
+      body: JSON.stringify({ to }),
+    }),
 };

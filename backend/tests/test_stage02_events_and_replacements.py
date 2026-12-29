@@ -48,7 +48,7 @@ def test_stage02_full_lifecycle_oracle_and_email_attachment(
     test_settings: Settings,
     migrated_engine: Engine,
 ) -> None:
-    adm = _auth(test_settings.admin_api_key)
+    adm: dict[str, str] = {}
     src = _auth(test_settings.source_api_key)
 
     epoch = _reset_and_init_stage2(client, adm)
@@ -215,7 +215,7 @@ def test_stage02_failed_event_rolls_back_and_records_error(
     test_settings: Settings,
     migrated_engine: Engine,
 ) -> None:
-    adm = _auth(test_settings.admin_api_key)
+    adm: dict[str, str] = {}
     epoch = _reset_and_init_stage2(client, adm)
 
     # Advance through all canonical replacements first (RR-1002 is now 50/50 fulfilled)
